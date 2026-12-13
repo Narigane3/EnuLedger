@@ -1,5 +1,15 @@
-import { Link } from '@inertiajs/react';
-import { BookOpen, FolderGit2, LayoutGrid, Search, Users } from 'lucide-react';
+import { Link, usePage } from '@inertiajs/react';
+import {
+    BookOpen,
+    Database,
+    FolderGit2,
+    LayoutGrid,
+    ListChecks,
+    Search,
+    Trash2,
+    Users,
+    UsersRound,
+} from 'lucide-react';
 import AppLogo from '@/components/app-logo';
 import { NavFooter } from '@/components/nav-footer';
 import { NavMain } from '@/components/nav-main';
@@ -14,9 +24,13 @@ import {
     SidebarMenuItem,
 } from '@/components/ui/sidebar';
 import { dashboard } from '@/routes';
+import { index as adminCatalogIndex } from '@/routes/admin/catalog';
+import { index as referentialsIndex } from '@/routes/admin/referentials';
+import { index as adminUsersIndex } from '@/routes/admin/users';
 import { index as catalogIndex } from '@/routes/catalog';
 import { index as charactersIndex } from '@/routes/characters';
-import type { NavItem } from '@/types';
+import { index as trashIndex } from '@/routes/trash';
+import type { Auth, NavItem } from '@/types';
 
 const mainNavItems: NavItem[] = [
     {
@@ -34,6 +48,29 @@ const mainNavItems: NavItem[] = [
         href: catalogIndex(),
         icon: Search,
     },
+    {
+        title: 'Corbeille',
+        href: trashIndex(),
+        icon: Trash2,
+    },
+];
+
+const adminNavItems: NavItem[] = [
+    {
+        title: 'Utilisateurs',
+        href: adminUsersIndex(),
+        icon: UsersRound,
+    },
+    {
+        title: 'Référentiels',
+        href: referentialsIndex(),
+        icon: ListChecks,
+    },
+    {
+        title: 'Catalogue (API)',
+        href: adminCatalogIndex(),
+        icon: Database,
+    },
 ];
 
 const footerNavItems: NavItem[] = [
@@ -50,6 +87,7 @@ const footerNavItems: NavItem[] = [
 ];
 
 export function AppSidebar() {
+    const { auth } = usePage<{ auth: Auth }>().props;
     return (
         <Sidebar collapsible="icon" variant="inset">
             <SidebarHeader>
@@ -66,6 +104,9 @@ export function AppSidebar() {
 
             <SidebarContent>
                 <NavMain items={mainNavItems} />
+                {auth.user.isAdmin && (
+                    <NavMain items={adminNavItems} label="Administration" />
+                )}
             </SidebarContent>
 
             <SidebarFooter>
