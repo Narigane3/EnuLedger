@@ -29,6 +29,12 @@ class CatalogCircuitBreaker
         }
     }
 
+    /** Read-only: end of the open period (0 when closed), for the administration page. */
+    public function openUntilTimestamp(): int
+    {
+        return (int) $this->cache()->get(self::OPEN_UNTIL, 0);
+    }
+
     public function recordFailure(): void
     {
         $cache = $this->cache();

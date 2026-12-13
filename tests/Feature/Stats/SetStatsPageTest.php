@@ -124,6 +124,7 @@ class SetStatsPageTest extends StatsTestCase
             return count(\DB::getQueryLog());
         };
 
+        $count(); // warm-up: the first request also loads the user's roles (shared isAdmin prop) once
         $few = $count();
 
         foreach (['cloak', 'amulet', 'belt', 'boots', 'weapon', 'shield'] as $slot) {

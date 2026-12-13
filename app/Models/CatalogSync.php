@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Carbon;
 
 /**
  * @property int $id
@@ -13,6 +14,8 @@ use Illuminate\Database\Eloquent\Model;
  * @property int $sets_count
  * @property int $api_calls
  * @property string|null $error
+ * @property Carbon|null $started_at
+ * @property Carbon|null $finished_at
  */
 #[Fillable(['game_version', 'status', 'items_count', 'sets_count', 'api_calls', 'error', 'started_at', 'finished_at'])]
 class CatalogSync extends Model

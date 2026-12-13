@@ -10,3 +10,6 @@ Artisan::command('inspire', function () {
 
 // One light call checks the game version; the full download only happens when it changed.
 Schedule::command('catalog:sync')->dailyAt('05:00')->withoutOverlapping();
+
+// Soft-deleted characters and sets are kept 30 days, then removed for good.
+Schedule::command('trash:purge')->dailyAt('04:30')->withoutOverlapping();
