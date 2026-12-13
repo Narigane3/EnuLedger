@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Actions\Catalog\LinkCatalogSlots;
 use App\Models\BreedClass;
 use App\Models\Server;
 use App\Models\Slot;
@@ -59,5 +60,8 @@ class ReferenceDataSeeder extends Seeder
                 'sort_order' => $order,
             ]);
         }
+
+        // A catalogue synced before the slots existed has no slot on its items: repair it.
+        app(LinkCatalogSlots::class)->handle();
     }
 }
