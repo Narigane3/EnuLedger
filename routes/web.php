@@ -1,5 +1,8 @@
 <?php
 
+use App\Http\Controllers\Admin\CatalogAdminController;
+use App\Http\Controllers\Admin\ReferenceController;
+use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Catalog\CatalogCompareController;
 use App\Http\Controllers\Catalog\CatalogController;
 use App\Http\Controllers\Catalog\CatalogImageController;
@@ -15,6 +18,7 @@ use App\Http\Controllers\Sets\SetItemController;
 use App\Http\Controllers\Sets\SetItemHistoryController;
 use App\Http\Controllers\Sets\SetItemTransferController;
 use App\Http\Controllers\Sets\SetStatsController;
+use App\Http\Controllers\Trash\TrashController;
 use Illuminate\Support\Facades\Route;
 
 Route::inertia('/', 'welcome')->name('home');
@@ -30,6 +34,25 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('catalog/panoplies/{gameSet}', [GameSetController::class, 'show'])->whereNumber('gameSet')->name('catalog.game-sets.show');
     Route::get('catalog/{catalogItem}', [CatalogController::class, 'show'])->whereNumber('catalogItem')->name('catalog.show');
     Route::get('catalog/{catalogItem}/image', CatalogImageController::class)->whereNumber('catalogItem')->name('catalog.image');
+
+    Route::get('trash', [TrashController::class, 'index'])->name('trash.index');
+    Route::post('trash/characters/{id}/restore', [TrashController::class, 'restoreCharacter'])->whereNumber('id')->name('trash.characters.restore');
+    Route::post('trash/sets/{id}/restore', [TrashController::class, 'restoreSet'])->whereNumber('id')->name('trash.sets.restore');
+
+    // Administration: the admin role is checked by the `role:admin` middleware (spatie/laravel-permission).
+    Route::middleware('role:admin')->prefix('admin')->name('admin.')->group(function () {
+        Route::get('users', [UserController::class, 'index'])->name('users.index');
+        Route::patch('users/{user}/role', [UserController::class, 'updateRole'])->name('users.role.update');
+        Route::delete('users/{user}', [UserController::class, 'destroy'])->name('users.destroy');
+
+        Route::get('referentials', [ReferenceController::class, 'index'])->name('referentials.index');
+        Route::post('referentials/{type}', [ReferenceController::class, 'store'])->whereIn('type', ['classes', 'servers', 'slots'])->name('referentials.store');
+        Route::patch('referentials/{type}/{id}', [ReferenceController::class, 'update'])->whereIn('type', ['classes', 'servers', 'slots'])->whereNumber('id')->name('referentials.update');
+        Route::delete('referentials/{type}/{id}', [ReferenceController::class, 'destroy'])->whereIn('type', ['classes', 'servers', 'slots'])->whereNumber('id')->name('referentials.destroy');
+
+        Route::get('catalog', [CatalogAdminController::class, 'index'])->name('catalog.index');
+        Route::post('catalog/sync', [CatalogAdminController::class, 'sync'])->name('catalog.sync');
+    });
 
     Route::post('characters/{character}/sets', [EquipmentSetController::class, 'store'])->name('characters.sets.store');
     Route::get('sets/compare', SetCompareController::class)->name('sets.compare');
