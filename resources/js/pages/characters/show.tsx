@@ -1,21 +1,27 @@
 import { Head, Link } from '@inertiajs/react';
 import Tag from '@/components/atoms/tag';
 import Heading from '@/components/heading';
+import LedgerSummary from '@/components/organisms/ledger-summary';
 import CreateSetForm from '@/components/organisms/create-set-form';
 import EquipmentSetList from '@/components/organisms/equipment-set-list';
 import DeleteCharacterDialog from '@/components/organisms/delete-character-dialog';
 import { Button } from '@/components/ui/button';
 import type { Character } from '@/domain/characters';
 import { describeCharacter } from '@/domain/characters';
+import type { Ledger, SetLedger } from '@/domain/ledger';
 import type { EquipmentSet } from '@/domain/sets';
 import { edit, index, show } from '@/routes/characters';
 
 export default function CharactersShow({
     character,
     sets,
+    ledger,
+    setLedgers,
 }: {
     character: Character;
     sets: EquipmentSet[];
+    ledger: Ledger;
+    setLedgers: SetLedger[];
 }) {
     return (
         <>
@@ -48,9 +54,16 @@ export default function CharactersShow({
 
                 <section className="space-y-4">
                     <h2 className="text-sm font-medium text-muted-foreground">
+                        Bilan économique
+                    </h2>
+                    <LedgerSummary ledger={ledger} />
+                </section>
+
+                <section className="space-y-4">
+                    <h2 className="text-sm font-medium text-muted-foreground">
                         Ensembles d&apos;équipement
                     </h2>
-                    <EquipmentSetList sets={sets} />
+                    <EquipmentSetList sets={sets} setLedgers={setLedgers} />
                     <CreateSetForm characterId={character.id} />
                 </section>
             </div>
