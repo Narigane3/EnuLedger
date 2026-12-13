@@ -1,0 +1,1068 @@
+{
+ "_links": {
+  "first": null,
+  "prev": null,
+  "next": null,
+  "last": null
+ },
+ "sets": [
+  {
+   "ankama_id": 1,
+   "name": "Panoplie du Bouftou",
+   "items": 8,
+   "level": 20,
+   "contains_cosmetics": false,
+   "contains_cosmetics_only": false,
+   "effects": {
+    "1": null,
+    "2": [
+     {
+      "int_minimum": 5,
+      "int_maximum": 0,
+      "type": {
+       "name": "Force",
+       "id": 45,
+       "is_meta": false,
+       "is_active": false
+      },
+      "ignore_int_min": false,
+      "ignore_int_max": true,
+      "formatted": "5 Force"
+     },
+     {
+      "int_minimum": 5,
+      "int_maximum": 0,
+      "type": {
+       "name": "Intelligence",
+       "id": 13,
+       "is_meta": false,
+       "is_active": false
+      },
+      "ignore_int_min": false,
+      "ignore_int_max": true,
+      "formatted": "5 Intelligence"
+     },
+     {
+      "int_minimum": 5,
+      "int_maximum": 0,
+      "type": {
+       "name": "Vitalité",
+       "id": 9,
+       "is_meta": false,
+       "is_active": false
+      },
+      "ignore_int_min": false,
+      "ignore_int_max": true,
+      "formatted": "5 Vitalité"
+     }
+    ],
+    "3": [
+     {
+      "int_minimum": 10,
+      "int_maximum": 0,
+      "type": {
+       "name": "Force",
+       "id": 45,
+       "is_meta": false,
+       "is_active": false
+      },
+      "ignore_int_min": false,
+      "ignore_int_max": true,
+      "formatted": "10 Force"
+     },
+     {
+      "int_minimum": 10,
+      "int_maximum": 0,
+      "type": {
+       "name": "Intelligence",
+       "id": 13,
+       "is_meta": false,
+       "is_active": false
+      },
+      "ignore_int_min": false,
+      "ignore_int_max": true,
+      "formatted": "10 Intelligence"
+     },
+     {
+      "int_minimum": 10,
+      "int_maximum": 0,
+      "type": {
+       "name": "Vitalité",
+       "id": 9,
+       "is_meta": false,
+       "is_active": false
+      },
+      "ignore_int_min": false,
+      "ignore_int_max": true,
+      "formatted": "10 Vitalité"
+     }
+    ],
+    "4": [
+     {
+      "int_minimum": 1,
+      "int_maximum": 0,
+      "type": {
+       "name": "Dommage Neutre",
+       "id": 49,
+       "is_meta": false,
+       "is_active": false
+      },
+      "ignore_int_min": false,
+      "ignore_int_max": true,
+      "formatted": "1 Dommage Neutre"
+     },
+     {
+      "int_minimum": 1,
+      "int_maximum": 0,
+      "type": {
+       "name": "Dommage Terre",
+       "id": 48,
+       "is_meta": false,
+       "is_active": false
+      },
+      "ignore_int_min": false,
+      "ignore_int_max": true,
+      "formatted": "1 Dommage Terre"
+     },
+     {
+      "int_minimum": 10,
+      "int_maximum": 0,
+      "type": {
+       "name": "Force",
+       "id": 45,
+       "is_meta": false,
+       "is_active": false
+      },
+      "ignore_int_min": false,
+      "ignore_int_max": true,
+      "formatted": "10 Force"
+     },
+     {
+      "int_minimum": 10,
+      "int_maximum": 0,
+      "type": {
+       "name": "Intelligence",
+       "id": 13,
+       "is_meta": false,
+       "is_active": false
+      },
+      "ignore_int_min": false,
+      "ignore_int_max": true,
+      "formatted": "10 Intelligence"
+     },
+     {
+      "int_minimum": 1,
+      "int_maximum": 0,
+      "type": {
+       "name": "Dommage Feu",
+       "id": 61,
+       "is_meta": false,
+       "is_active": false
+      },
+      "ignore_int_min": false,
+      "ignore_int_max": true,
+      "formatted": "1 Dommage Feu"
+     },
+     {
+      "int_minimum": 10,
+      "int_maximum": 0,
+      "type": {
+       "name": "Vitalité",
+       "id": 9,
+       "is_meta": false,
+       "is_active": false
+      },
+      "ignore_int_min": false,
+      "ignore_int_max": true,
+      "formatted": "10 Vitalité"
+     }
+    ],
+    "5": [
+     {
+      "int_minimum": 2,
+      "int_maximum": 0,
+      "type": {
+       "name": "Dommage Neutre",
+       "id": 49,
+       "is_meta": false,
+       "is_active": false
+      },
+      "ignore_int_min": false,
+      "ignore_int_max": true,
+      "formatted": "2 Dommages Neutre"
+     },
+     {
+      "int_minimum": 2,
+      "int_maximum": 0,
+      "type": {
+       "name": "Dommage Terre",
+       "id": 48,
+       "is_meta": false,
+       "is_active": false
+      },
+      "ignore_int_min": false,
+      "ignore_int_max": true,
+      "formatted": "2 Dommages Terre"
+     },
+     {
+      "int_minimum": 20,
+      "int_maximum": 0,
+      "type": {
+       "name": "Force",
+       "id": 45,
+       "is_meta": false,
+       "is_active": false
+      },
+      "ignore_int_min": false,
+      "ignore_int_max": true,
+      "formatted": "20 Force"
+     },
+     {
+      "int_minimum": 20,
+      "int_maximum": 0,
+      "type": {
+       "name": "Intelligence",
+       "id": 13,
+       "is_meta": false,
+       "is_active": false
+      },
+      "ignore_int_min": false,
+      "ignore_int_max": true,
+      "formatted": "20 Intelligence"
+     },
+     {
+      "int_minimum": 2,
+      "int_maximum": 0,
+      "type": {
+       "name": "Dommage Feu",
+       "id": 61,
+       "is_meta": false,
+       "is_active": false
+      },
+      "ignore_int_min": false,
+      "ignore_int_max": true,
+      "formatted": "2 Dommages Feu"
+     },
+     {
+      "int_minimum": 20,
+      "int_maximum": 0,
+      "type": {
+       "name": "Vitalité",
+       "id": 9,
+       "is_meta": false,
+       "is_active": false
+      },
+      "ignore_int_min": false,
+      "ignore_int_max": true,
+      "formatted": "20 Vitalité"
+     }
+    ],
+    "6": [
+     {
+      "int_minimum": 3,
+      "int_maximum": 0,
+      "type": {
+       "name": "Dommage Neutre",
+       "id": 49,
+       "is_meta": false,
+       "is_active": false
+      },
+      "ignore_int_min": false,
+      "ignore_int_max": true,
+      "formatted": "3 Dommages Neutre"
+     },
+     {
+      "int_minimum": 3,
+      "int_maximum": 0,
+      "type": {
+       "name": "Dommage Terre",
+       "id": 48,
+       "is_meta": false,
+       "is_active": false
+      },
+      "ignore_int_min": false,
+      "ignore_int_max": true,
+      "formatted": "3 Dommages Terre"
+     },
+     {
+      "int_minimum": 30,
+      "int_maximum": 0,
+      "type": {
+       "name": "Force",
+       "id": 45,
+       "is_meta": false,
+       "is_active": false
+      },
+      "ignore_int_min": false,
+      "ignore_int_max": true,
+      "formatted": "30 Force"
+     },
+     {
+      "int_minimum": 30,
+      "int_maximum": 0,
+      "type": {
+       "name": "Intelligence",
+       "id": 13,
+       "is_meta": false,
+       "is_active": false
+      },
+      "ignore_int_min": false,
+      "ignore_int_max": true,
+      "formatted": "30 Intelligence"
+     },
+     {
+      "int_minimum": 3,
+      "int_maximum": 0,
+      "type": {
+       "name": "Dommage Feu",
+       "id": 61,
+       "is_meta": false,
+       "is_active": false
+      },
+      "ignore_int_min": false,
+      "ignore_int_max": true,
+      "formatted": "3 Dommages Feu"
+     },
+     {
+      "int_minimum": 30,
+      "int_maximum": 0,
+      "type": {
+       "name": "Vitalité",
+       "id": 9,
+       "is_meta": false,
+       "is_active": false
+      },
+      "ignore_int_min": false,
+      "ignore_int_max": true,
+      "formatted": "30 Vitalité"
+     }
+    ],
+    "7": [
+     {
+      "int_minimum": 3,
+      "int_maximum": 0,
+      "type": {
+       "name": "Dommage Neutre",
+       "id": 49,
+       "is_meta": false,
+       "is_active": false
+      },
+      "ignore_int_min": false,
+      "ignore_int_max": true,
+      "formatted": "3 Dommages Neutre"
+     },
+     {
+      "int_minimum": 3,
+      "int_maximum": 0,
+      "type": {
+       "name": "Dommage Terre",
+       "id": 48,
+       "is_meta": false,
+       "is_active": false
+      },
+      "ignore_int_min": false,
+      "ignore_int_max": true,
+      "formatted": "3 Dommages Terre"
+     },
+     {
+      "int_minimum": 30,
+      "int_maximum": 0,
+      "type": {
+       "name": "Force",
+       "id": 45,
+       "is_meta": false,
+       "is_active": false
+      },
+      "ignore_int_min": false,
+      "ignore_int_max": true,
+      "formatted": "30 Force"
+     },
+     {
+      "int_minimum": 30,
+      "int_maximum": 0,
+      "type": {
+       "name": "Intelligence",
+       "id": 13,
+       "is_meta": false,
+       "is_active": false
+      },
+      "ignore_int_min": false,
+      "ignore_int_max": true,
+      "formatted": "30 Intelligence"
+     },
+     {
+      "int_minimum": 3,
+      "int_maximum": 0,
+      "type": {
+       "name": "Dommage Feu",
+       "id": 61,
+       "is_meta": false,
+       "is_active": false
+      },
+      "ignore_int_min": false,
+      "ignore_int_max": true,
+      "formatted": "3 Dommages Feu"
+     },
+     {
+      "int_minimum": 1,
+      "int_maximum": 0,
+      "type": {
+       "name": "PA",
+       "id": 12,
+       "is_meta": false,
+       "is_active": false
+      },
+      "ignore_int_min": false,
+      "ignore_int_max": true,
+      "formatted": "1 PA"
+     },
+     {
+      "int_minimum": 30,
+      "int_maximum": 0,
+      "type": {
+       "name": "Vitalité",
+       "id": 9,
+       "is_meta": false,
+       "is_active": false
+      },
+      "ignore_int_min": false,
+      "ignore_int_max": true,
+      "formatted": "30 Vitalité"
+     }
+    ],
+    "8": [
+     {
+      "int_minimum": 5,
+      "int_maximum": 0,
+      "type": {
+       "name": "Dommage Neutre",
+       "id": 49,
+       "is_meta": false,
+       "is_active": false
+      },
+      "ignore_int_min": false,
+      "ignore_int_max": true,
+      "formatted": "5 Dommages Neutre"
+     },
+     {
+      "int_minimum": 5,
+      "int_maximum": 0,
+      "type": {
+       "name": "Dommage Terre",
+       "id": 48,
+       "is_meta": false,
+       "is_active": false
+      },
+      "ignore_int_min": false,
+      "ignore_int_max": true,
+      "formatted": "5 Dommages Terre"
+     },
+     {
+      "int_minimum": 50,
+      "int_maximum": 0,
+      "type": {
+       "name": "Force",
+       "id": 45,
+       "is_meta": false,
+       "is_active": false
+      },
+      "ignore_int_min": false,
+      "ignore_int_max": true,
+      "formatted": "50 Force"
+     },
+     {
+      "int_minimum": 50,
+      "int_maximum": 0,
+      "type": {
+       "name": "Intelligence",
+       "id": 13,
+       "is_meta": false,
+       "is_active": false
+      },
+      "ignore_int_min": false,
+      "ignore_int_max": true,
+      "formatted": "50 Intelligence"
+     },
+     {
+      "int_minimum": 5,
+      "int_maximum": 0,
+      "type": {
+       "name": "Dommage Feu",
+       "id": 61,
+       "is_meta": false,
+       "is_active": false
+      },
+      "ignore_int_min": false,
+      "ignore_int_max": true,
+      "formatted": "5 Dommages Feu"
+     },
+     {
+      "int_minimum": 1,
+      "int_maximum": 0,
+      "type": {
+       "name": "PA",
+       "id": 12,
+       "is_meta": false,
+       "is_active": false
+      },
+      "ignore_int_min": false,
+      "ignore_int_max": true,
+      "formatted": "1 PA"
+     },
+     {
+      "int_minimum": 50,
+      "int_maximum": 0,
+      "type": {
+       "name": "Vitalité",
+       "id": 9,
+       "is_meta": false,
+       "is_active": false
+      },
+      "ignore_int_min": false,
+      "ignore_int_max": true,
+      "formatted": "50 Vitalité"
+     }
+    ]
+   },
+   "equipment_ids": [
+    2411,
+    2414,
+    2416,
+    2419,
+    2422,
+    2425,
+    2428,
+    18666
+   ]
+  },
+  {
+   "ankama_id": 63,
+   "name": "Panoplie en Mousse",
+   "items": 8,
+   "level": 25,
+   "contains_cosmetics": false,
+   "contains_cosmetics_only": false,
+   "effects": {
+    "1": null,
+    "2": [
+     {
+      "int_minimum": 5,
+      "int_maximum": 0,
+      "type": {
+       "name": "Vitalité",
+       "id": 9,
+       "is_meta": false,
+       "is_active": false
+      },
+      "ignore_int_min": false,
+      "ignore_int_max": true,
+      "formatted": "5 Vitalité"
+     },
+     {
+      "int_minimum": 5,
+      "int_maximum": 0,
+      "type": {
+       "name": "Chance",
+       "id": 22,
+       "is_meta": false,
+       "is_active": false
+      },
+      "ignore_int_min": false,
+      "ignore_int_max": true,
+      "formatted": "5 Chance"
+     },
+     {
+      "int_minimum": 5,
+      "int_maximum": 0,
+      "type": {
+       "name": "Agilité",
+       "id": 36,
+       "is_meta": false,
+       "is_active": false
+      },
+      "ignore_int_min": false,
+      "ignore_int_max": true,
+      "formatted": "5 Agilité"
+     }
+    ],
+    "3": [
+     {
+      "int_minimum": 10,
+      "int_maximum": 0,
+      "type": {
+       "name": "Vitalité",
+       "id": 9,
+       "is_meta": false,
+       "is_active": false
+      },
+      "ignore_int_min": false,
+      "ignore_int_max": true,
+      "formatted": "10 Vitalité"
+     },
+     {
+      "int_minimum": 10,
+      "int_maximum": 0,
+      "type": {
+       "name": "Chance",
+       "id": 22,
+       "is_meta": false,
+       "is_active": false
+      },
+      "ignore_int_min": false,
+      "ignore_int_max": true,
+      "formatted": "10 Chance"
+     },
+     {
+      "int_minimum": 10,
+      "int_maximum": 0,
+      "type": {
+       "name": "Agilité",
+       "id": 36,
+       "is_meta": false,
+       "is_active": false
+      },
+      "ignore_int_min": false,
+      "ignore_int_max": true,
+      "formatted": "10 Agilité"
+     }
+    ],
+    "4": [
+     {
+      "int_minimum": 10,
+      "int_maximum": 0,
+      "type": {
+       "name": "Vitalité",
+       "id": 9,
+       "is_meta": false,
+       "is_active": false
+      },
+      "ignore_int_min": false,
+      "ignore_int_max": true,
+      "formatted": "10 Vitalité"
+     },
+     {
+      "int_minimum": 10,
+      "int_maximum": 0,
+      "type": {
+       "name": "Chance",
+       "id": 22,
+       "is_meta": false,
+       "is_active": false
+      },
+      "ignore_int_min": false,
+      "ignore_int_max": true,
+      "formatted": "10 Chance"
+     },
+     {
+      "int_minimum": 10,
+      "int_maximum": 0,
+      "type": {
+       "name": "Agilité",
+       "id": 36,
+       "is_meta": false,
+       "is_active": false
+      },
+      "ignore_int_min": false,
+      "ignore_int_max": true,
+      "formatted": "10 Agilité"
+     },
+     {
+      "int_minimum": 1,
+      "int_maximum": 0,
+      "type": {
+       "name": "Dommage Eau",
+       "id": 27,
+       "is_meta": false,
+       "is_active": false
+      },
+      "ignore_int_min": false,
+      "ignore_int_max": true,
+      "formatted": "1 Dommage Eau"
+     },
+     {
+      "int_minimum": 1,
+      "int_maximum": 0,
+      "type": {
+       "name": "Dommage Air",
+       "id": 47,
+       "is_meta": false,
+       "is_active": false
+      },
+      "ignore_int_min": false,
+      "ignore_int_max": true,
+      "formatted": "1 Dommage Air"
+     },
+     {
+      "int_minimum": 1,
+      "int_maximum": 0,
+      "type": {
+       "name": "Fuite",
+       "id": 59,
+       "is_meta": false,
+       "is_active": false
+      },
+      "ignore_int_min": false,
+      "ignore_int_max": true,
+      "formatted": "1 Fuite"
+     }
+    ],
+    "5": [
+     {
+      "int_minimum": 20,
+      "int_maximum": 0,
+      "type": {
+       "name": "Vitalité",
+       "id": 9,
+       "is_meta": false,
+       "is_active": false
+      },
+      "ignore_int_min": false,
+      "ignore_int_max": true,
+      "formatted": "20 Vitalité"
+     },
+     {
+      "int_minimum": 20,
+      "int_maximum": 0,
+      "type": {
+       "name": "Chance",
+       "id": 22,
+       "is_meta": false,
+       "is_active": false
+      },
+      "ignore_int_min": false,
+      "ignore_int_max": true,
+      "formatted": "20 Chance"
+     },
+     {
+      "int_minimum": 20,
+      "int_maximum": 0,
+      "type": {
+       "name": "Agilité",
+       "id": 36,
+       "is_meta": false,
+       "is_active": false
+      },
+      "ignore_int_min": false,
+      "ignore_int_max": true,
+      "formatted": "20 Agilité"
+     },
+     {
+      "int_minimum": 2,
+      "int_maximum": 0,
+      "type": {
+       "name": "Dommage Eau",
+       "id": 27,
+       "is_meta": false,
+       "is_active": false
+      },
+      "ignore_int_min": false,
+      "ignore_int_max": true,
+      "formatted": "2 Dommages Eau"
+     },
+     {
+      "int_minimum": 2,
+      "int_maximum": 0,
+      "type": {
+       "name": "Dommage Air",
+       "id": 47,
+       "is_meta": false,
+       "is_active": false
+      },
+      "ignore_int_min": false,
+      "ignore_int_max": true,
+      "formatted": "2 Dommages Air"
+     },
+     {
+      "int_minimum": 2,
+      "int_maximum": 0,
+      "type": {
+       "name": "Fuite",
+       "id": 59,
+       "is_meta": false,
+       "is_active": false
+      },
+      "ignore_int_min": false,
+      "ignore_int_max": true,
+      "formatted": "2 Fuite"
+     }
+    ],
+    "6": [
+     {
+      "int_minimum": 30,
+      "int_maximum": 0,
+      "type": {
+       "name": "Vitalité",
+       "id": 9,
+       "is_meta": false,
+       "is_active": false
+      },
+      "ignore_int_min": false,
+      "ignore_int_max": true,
+      "formatted": "30 Vitalité"
+     },
+     {
+      "int_minimum": 30,
+      "int_maximum": 0,
+      "type": {
+       "name": "Chance",
+       "id": 22,
+       "is_meta": false,
+       "is_active": false
+      },
+      "ignore_int_min": false,
+      "ignore_int_max": true,
+      "formatted": "30 Chance"
+     },
+     {
+      "int_minimum": 30,
+      "int_maximum": 0,
+      "type": {
+       "name": "Agilité",
+       "id": 36,
+       "is_meta": false,
+       "is_active": false
+      },
+      "ignore_int_min": false,
+      "ignore_int_max": true,
+      "formatted": "30 Agilité"
+     },
+     {
+      "int_minimum": 3,
+      "int_maximum": 0,
+      "type": {
+       "name": "Fuite",
+       "id": 59,
+       "is_meta": false,
+       "is_active": false
+      },
+      "ignore_int_min": false,
+      "ignore_int_max": true,
+      "formatted": "3 Fuite"
+     },
+     {
+      "int_minimum": 3,
+      "int_maximum": 0,
+      "type": {
+       "name": "Dommage Eau",
+       "id": 27,
+       "is_meta": false,
+       "is_active": false
+      },
+      "ignore_int_min": false,
+      "ignore_int_max": true,
+      "formatted": "3 Dommages Eau"
+     },
+     {
+      "int_minimum": 3,
+      "int_maximum": 0,
+      "type": {
+       "name": "Dommage Air",
+       "id": 47,
+       "is_meta": false,
+       "is_active": false
+      },
+      "ignore_int_min": false,
+      "ignore_int_max": true,
+      "formatted": "3 Dommages Air"
+     }
+    ],
+    "7": [
+     {
+      "int_minimum": 30,
+      "int_maximum": 0,
+      "type": {
+       "name": "Vitalité",
+       "id": 9,
+       "is_meta": false,
+       "is_active": false
+      },
+      "ignore_int_min": false,
+      "ignore_int_max": true,
+      "formatted": "30 Vitalité"
+     },
+     {
+      "int_minimum": 30,
+      "int_maximum": 0,
+      "type": {
+       "name": "Chance",
+       "id": 22,
+       "is_meta": false,
+       "is_active": false
+      },
+      "ignore_int_min": false,
+      "ignore_int_max": true,
+      "formatted": "30 Chance"
+     },
+     {
+      "int_minimum": 30,
+      "int_maximum": 0,
+      "type": {
+       "name": "Agilité",
+       "id": 36,
+       "is_meta": false,
+       "is_active": false
+      },
+      "ignore_int_min": false,
+      "ignore_int_max": true,
+      "formatted": "30 Agilité"
+     },
+     {
+      "int_minimum": 3,
+      "int_maximum": 0,
+      "type": {
+       "name": "Fuite",
+       "id": 59,
+       "is_meta": false,
+       "is_active": false
+      },
+      "ignore_int_min": false,
+      "ignore_int_max": true,
+      "formatted": "3 Fuite"
+     },
+     {
+      "int_minimum": 3,
+      "int_maximum": 0,
+      "type": {
+       "name": "Dommage Eau",
+       "id": 27,
+       "is_meta": false,
+       "is_active": false
+      },
+      "ignore_int_min": false,
+      "ignore_int_max": true,
+      "formatted": "3 Dommages Eau"
+     },
+     {
+      "int_minimum": 3,
+      "int_maximum": 0,
+      "type": {
+       "name": "Dommage Air",
+       "id": 47,
+       "is_meta": false,
+       "is_active": false
+      },
+      "ignore_int_min": false,
+      "ignore_int_max": true,
+      "formatted": "3 Dommages Air"
+     },
+     {
+      "int_minimum": 1,
+      "int_maximum": 0,
+      "type": {
+       "name": "PA",
+       "id": 12,
+       "is_meta": false,
+       "is_active": false
+      },
+      "ignore_int_min": false,
+      "ignore_int_max": true,
+      "formatted": "1 PA"
+     }
+    ],
+    "8": [
+     {
+      "int_minimum": 1,
+      "int_maximum": 0,
+      "type": {
+       "name": "PA",
+       "id": 12,
+       "is_meta": false,
+       "is_active": false
+      },
+      "ignore_int_min": false,
+      "ignore_int_max": true,
+      "formatted": "1 PA"
+     },
+     {
+      "int_minimum": 50,
+      "int_maximum": 0,
+      "type": {
+       "name": "Vitalité",
+       "id": 9,
+       "is_meta": false,
+       "is_active": false
+      },
+      "ignore_int_min": false,
+      "ignore_int_max": true,
+      "formatted": "50 Vitalité"
+     },
+     {
+      "int_minimum": 50,
+      "int_maximum": 0,
+      "type": {
+       "name": "Chance",
+       "id": 22,
+       "is_meta": false,
+       "is_active": false
+      },
+      "ignore_int_min": false,
+      "ignore_int_max": true,
+      "formatted": "50 Chance"
+     },
+     {
+      "int_minimum": 50,
+      "int_maximum": 0,
+      "type": {
+       "name": "Agilité",
+       "id": 36,
+       "is_meta": false,
+       "is_active": false
+      },
+      "ignore_int_min": false,
+      "ignore_int_max": true,
+      "formatted": "50 Agilité"
+     },
+     {
+      "int_minimum": 5,
+      "int_maximum": 0,
+      "type": {
+       "name": "Fuite",
+       "id": 59,
+       "is_meta": false,
+       "is_active": false
+      },
+      "ignore_int_min": false,
+      "ignore_int_max": true,
+      "formatted": "5 Fuite"
+     },
+     {
+      "int_minimum": 5,
+      "int_maximum": 0,
+      "type": {
+       "name": "Dommage Eau",
+       "id": 27,
+       "is_meta": false,
+       "is_active": false
+      },
+      "ignore_int_min": false,
+      "ignore_int_max": true,
+      "formatted": "5 Dommages Eau"
+     },
+     {
+      "int_minimum": 5,
+      "int_maximum": 0,
+      "type": {
+       "name": "Dommage Air",
+       "id": 47,
+       "is_meta": false,
+       "is_active": false
+      },
+      "ignore_int_min": false,
+      "ignore_int_max": true,
+      "formatted": "5 Dommages Air"
+     }
+    ]
+   },
+   "equipment_ids": [
+    8253,
+    8254,
+    8255,
+    8256,
+    8257,
+    8258,
+    8259,
+    18659
+   ]
+  }
+ ]
+}

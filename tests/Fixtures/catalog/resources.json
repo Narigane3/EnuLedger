@@ -1,0 +1,762 @@
+{
+ "_links": {
+  "first": null,
+  "prev": null,
+  "next": null,
+  "last": null
+ },
+ "items": [
+  {
+   "ankama_id": 301,
+   "name": "Plume de Tofu",
+   "type": {
+    "name": "Plume",
+    "id": 13
+   },
+   "level": 36,
+   "image_urls": {
+    "icon": "https://api.dofusdu.de/dofus3/v1/img/item/53014-64.png",
+    "sd": "https://api.dofusdu.de/dofus3/v1/img/item/53014-128.png"
+   },
+   "description": "Les plumes de Tofu sont très utilisées en couture pour les rembourrages divers. Et surtout, n'oubliez pas, un kilopod de plumes de Tofu pèse autant qu'un kilopod de plomb.",
+   "pods": 1
+  },
+  {
+   "ankama_id": 303,
+   "name": "Bois de Frêne",
+   "type": {
+    "name": "Bois",
+    "id": 12
+   },
+   "level": 1,
+   "image_urls": {
+    "icon": "https://api.dofusdu.de/dofus3/v1/img/item/38017-64.png",
+    "sd": "https://api.dofusdu.de/dofus3/v1/img/item/38017-128.png"
+   },
+   "description": "Le Bois de Frêne n'est pas un bois de qualité, mais il est abondant et pousse relativement vite. Attention tout de même à ne pas le stocker près d'une forte source de chaleur, il est inflammable.",
+   "pods": 5
+  },
+  {
+   "ankama_id": 310,
+   "name": "Os de Chafer",
+   "type": {
+    "name": "Os",
+    "id": 2
+   },
+   "level": 5,
+   "image_urls": {
+    "icon": "https://api.dofusdu.de/dofus3/v1/img/item/47015-64.png",
+    "sd": "https://api.dofusdu.de/dofus3/v1/img/item/47015-128.png"
+   },
+   "description": "Cet os est presque incassable, mais il devient tout mou au contact de l'eau, ce qui facilite son utilisation par les alchimistes.",
+   "pods": 1
+  },
+  {
+   "ankama_id": 315,
+   "name": "Diamant",
+   "type": {
+    "name": "Pierre précieuse",
+    "id": 66
+   },
+   "level": 50,
+   "image_urls": {
+    "icon": "https://api.dofusdu.de/dofus3/v1/img/item/50025-64.png",
+    "sd": "https://api.dofusdu.de/dofus3/v1/img/item/50025-128.png"
+   },
+   "description": "Tous les bijoutiers d'Amakna raffolent de cette pierre qui demande une excellente dextérité pour être travaillée. Il faut souvent s'aventurer dans de dangereuses mines pour les trouver, mais heureusement, les diamants sont éternels.",
+   "recipe": [
+    {
+     "item_ankama_id": 543,
+     "item_subtype": "resources",
+     "quantity": 3
+    },
+    {
+     "item_ankama_id": 311,
+     "item_subtype": "resources",
+     "quantity": 10
+    }
+   ],
+   "pods": 5
+  },
+  {
+   "ankama_id": 383,
+   "name": "Corne de Boufton",
+   "type": {
+    "name": "Os",
+    "id": 2
+   },
+   "level": 26,
+   "image_urls": {
+    "icon": "https://api.dofusdu.de/dofus3/v1/img/item/47055-64.png",
+    "sd": "https://api.dofusdu.de/dofus3/v1/img/item/47055-128.png"
+   },
+   "description": "Les Cornes de Boufton sont luisantes et douces comme du cuir. Pour des raisons inconnues, les Osamodas les affectionnent particulièrement.",
+   "pods": 1
+  },
+  {
+   "ankama_id": 384,
+   "name": "Laine de Bouftou",
+   "type": {
+    "name": "Laine",
+    "id": 154
+   },
+   "level": 19,
+   "image_urls": {
+    "icon": "https://api.dofusdu.de/dofus3/v1/img/item/57056-64.png",
+    "sd": "https://api.dofusdu.de/dofus3/v1/img/item/57056-128.png"
+   },
+   "description": "Cette laine épaisse sent le Bwork qui se néglige. Elle est cependant très chaude et surtout, elle ne démange pas les peaux sensibles, ce que les Eniripsa ne manquent pas d'apprécier pour leurs sous-vêtements.",
+   "pods": 2
+  },
+  {
+   "ankama_id": 385,
+   "name": "Bave de Bouftou",
+   "type": {
+    "name": "Liquide",
+    "id": 72
+   },
+   "level": 7,
+   "image_urls": {
+    "icon": "https://api.dofusdu.de/dofus3/v1/img/item/15057-64.png",
+    "sd": "https://api.dofusdu.de/dofus3/v1/img/item/15057-128.png"
+   },
+   "description": "Cette bave purulente tire son odeur du fait que le Bouftou passe son temps à se lécher la laine, ce qui est également à l'origine de l'haleine exécrable du Bouftou.",
+   "pods": 1
+  },
+  {
+   "ankama_id": 387,
+   "name": "Défense du Sanglier",
+   "type": {
+    "name": "Os",
+    "id": 2
+   },
+   "level": 24,
+   "image_urls": {
+    "icon": "https://api.dofusdu.de/dofus3/v1/img/item/47059-64.png",
+    "sd": "https://api.dofusdu.de/dofus3/v1/img/item/47059-128.png"
+   },
+   "description": "Cette défense permet au Sanglier de se défendre et accessoirement de curer son groin débusqueur de glands. N'oubliez donc pas de la nettoyer à l'eau vive avant d'en faire de la poudre.",
+   "pods": 1
+  },
+  {
+   "ankama_id": 748,
+   "name": "Magnésite",
+   "type": {
+    "name": "Alliage",
+    "id": 153
+   },
+   "level": 60,
+   "image_urls": {
+    "icon": "https://api.dofusdu.de/dofus3/v1/img/item/40659-64.png",
+    "sd": "https://api.dofusdu.de/dofus3/v1/img/item/40659-128.png"
+   },
+   "description": "Cet alliage original est presque magique, il brille et vibre la nuit, ce qui peut être suffisant pour effrayer un Bwork un peu trop crédule.",
+   "recipe": [
+    {
+     "item_ankama_id": 441,
+     "item_subtype": "resources",
+     "quantity": 10
+    },
+    {
+     "item_ankama_id": 312,
+     "item_subtype": "resources",
+     "quantity": 10
+    },
+    {
+     "item_ankama_id": 442,
+     "item_subtype": "resources",
+     "quantity": 10
+    },
+    {
+     "item_ankama_id": 443,
+     "item_subtype": "resources",
+     "quantity": 10
+    }
+   ],
+   "pods": 30
+  },
+  {
+   "ankama_id": 749,
+   "name": "Bakélélite",
+   "type": {
+    "name": "Alliage",
+    "id": 153
+   },
+   "level": 80,
+   "image_urls": {
+    "icon": "https://api.dofusdu.de/dofus3/v1/img/item/40487-64.png",
+    "sd": "https://api.dofusdu.de/dofus3/v1/img/item/40487-128.png"
+   },
+   "description": "Cet alliage n'est pas des plus solide, mais correctement aiguisé, il devient aussi tranchant que la Lame d'un Chafer.",
+   "recipe": [
+    {
+     "item_ankama_id": 441,
+     "item_subtype": "resources",
+     "quantity": 10
+    },
+    {
+     "item_ankama_id": 442,
+     "item_subtype": "resources",
+     "quantity": 10
+    },
+    {
+     "item_ankama_id": 443,
+     "item_subtype": "resources",
+     "quantity": 10
+    },
+    {
+     "item_ankama_id": 445,
+     "item_subtype": "resources",
+     "quantity": 10
+    }
+   ],
+   "pods": 40
+  },
+  {
+   "ankama_id": 843,
+   "name": "Coquille de Dragoeuf Charbon",
+   "type": {
+    "name": "Coquille",
+    "id": 137
+   },
+   "level": 70,
+   "image_urls": {
+    "icon": "https://api.dofusdu.de/dofus3/v1/img/item/111203-64.png",
+    "sd": "https://api.dofusdu.de/dofus3/v1/img/item/111203-128.png"
+   },
+   "description": "Cette coquille est presque incassable, cependant, en la polissant pendant des générations, les meilleurs Bijoutiers peuvent utiliser ses facultés magiques pour confectionner des amulettes aux pouvoirs exceptionnels.",
+   "pods": 2
+  },
+  {
+   "ankama_id": 882,
+   "name": "Laine du Chef de Guerre Bouftou",
+   "type": {
+    "name": "Laine",
+    "id": 154
+   },
+   "level": 29,
+   "image_urls": {
+    "icon": "https://api.dofusdu.de/dofus3/v1/img/item/57209-64.png",
+    "sd": "https://api.dofusdu.de/dofus3/v1/img/item/57209-128.png"
+   },
+   "description": "Cette laine sent très mauvais, mais elle a appartenu à un Chef de Guerre Bouftou, ce qui lui confère une grande valeur sentimentale auprès des guerriers.",
+   "pods": 2
+  },
+  {
+   "ankama_id": 885,
+   "name": "Laine de Boufton Noir",
+   "type": {
+    "name": "Laine",
+    "id": 154
+   },
+   "level": 26,
+   "image_urls": {
+    "icon": "https://api.dofusdu.de/dofus3/v1/img/item/57210-64.png",
+    "sd": "https://api.dofusdu.de/dofus3/v1/img/item/57210-128.png"
+   },
+   "description": "Cette laine rugueuse n'est pas très utilisée par les tailleurs, elle est en revanche très appréciée des Enutrofs, qui s'en servent pour cacher leur calvitie naissante.",
+   "pods": 2
+  },
+  {
+   "ankama_id": 2304,
+   "name": "Fragment de Pierre Polie",
+   "type": {
+    "name": "Pierre brute",
+    "id": 91
+   },
+   "level": 65,
+   "image_urls": {
+    "icon": "https://api.dofusdu.de/dofus3/v1/img/item/51454-64.png",
+    "sd": "https://api.dofusdu.de/dofus3/v1/img/item/51454-128.png"
+   },
+   "description": "Ce Fragment provient de la fesse gauche d'un Craquelourd. Pour éclater une Arakne, il n'y a pas mieux, à part le Craquelourd en personne peut-être.",
+   "pods": 5
+  },
+  {
+   "ankama_id": 2455,
+   "name": "Sang de Bouftou",
+   "type": {
+    "name": "Liquide",
+    "id": 72
+   },
+   "level": 19,
+   "image_urls": {
+    "icon": "https://api.dofusdu.de/dofus3/v1/img/item/15499-64.png",
+    "sd": "https://api.dofusdu.de/dofus3/v1/img/item/15499-128.png"
+   },
+   "description": "Impossible d'aller chasser sans se passer de ce Sang de Bouftou tellement son odeur attire les Bouftous les plus gros. Il attire aussi très efficacement les Moskitos sans que l'on sache encore pourquoi.",
+   "pods": 1
+  },
+  {
+   "ankama_id": 2468,
+   "name": "Estomac de Ouassingue",
+   "type": {
+    "name": "Ressource diverse",
+    "id": 229
+   },
+   "level": 36,
+   "image_urls": {
+    "icon": "https://api.dofusdu.de/dofus3/v1/img/item/15506-64.png",
+    "sd": "https://api.dofusdu.de/dofus3/v1/img/item/15506-128.png"
+   },
+   "description": "À l'intérieur de cet estomac se cache une surprise. Petit doigt d'Enutrof, bout de nez d'Osamodas... On pourrait quasiment se reconstruire un héros avec tous ces morceaux.",
+   "pods": 1
+  },
+  {
+   "ankama_id": 2540,
+   "name": "Substrat de Futaie",
+   "type": {
+    "name": "Substrat",
+    "id": 62
+   },
+   "level": 60,
+   "image_urls": {
+    "icon": "https://api.dofusdu.de/dofus3/v1/img/item/26017-64.png",
+    "sd": "https://api.dofusdu.de/dofus3/v1/img/item/26017-128.png"
+   },
+   "description": "Des Iops ont eu l'idée d'en manger, pensant que ça les rendrait plus futés. Une seule chose est certaine : ils sont toujours aussi nuls en orthographe.",
+   "recipe": [
+    {
+     "item_ankama_id": 7652,
+     "item_subtype": "resources",
+     "quantity": 1
+    },
+    {
+     "item_ankama_id": 16492,
+     "item_subtype": "resources",
+     "quantity": 1
+    }
+   ],
+   "pods": 10
+  },
+  {
+   "ankama_id": 2543,
+   "name": "Substrat de Fascine",
+   "type": {
+    "name": "Substrat",
+    "id": 62
+   },
+   "level": 80,
+   "image_urls": {
+    "icon": "https://api.dofusdu.de/dofus3/v1/img/item/26018-64.png",
+    "sd": "https://api.dofusdu.de/dofus3/v1/img/item/26018-128.png"
+   },
+   "description": "À défaut de combler les lacunes en sciences, cette potion comblera convenablement le fossé qui sépare l'apprenti du disciple.",
+   "recipe": [
+    {
+     "item_ankama_id": 7652,
+     "item_subtype": "resources",
+     "quantity": 1
+    },
+    {
+     "item_ankama_id": 16493,
+     "item_subtype": "resources",
+     "quantity": 1
+    }
+   ],
+   "pods": 10
+  },
+  {
+   "ankama_id": 2554,
+   "name": "Côtes de Porkass",
+   "type": {
+    "name": "Os",
+    "id": 2
+   },
+   "level": 46,
+   "image_urls": {
+    "icon": "https://api.dofusdu.de/dofus3/v1/img/item/47159-64.png",
+    "sd": "https://api.dofusdu.de/dofus3/v1/img/item/47159-128.png"
+   },
+   "description": "Les Côtes de Porkass ont une saveur particulière. Certaines personnes en raffolent avec un jus épicé, d'autres les préfèrent crues. Le Porkass, quant à lui, préfèrera les vôtres. À chacun sa recette.",
+   "pods": 1
+  },
+  {
+   "ankama_id": 2599,
+   "name": "Pic de dragodinde",
+   "type": {
+    "name": "Os",
+    "id": 2
+   },
+   "level": 61,
+   "image_urls": {
+    "icon": "https://api.dofusdu.de/dofus3/v1/img/item/47597-64.png",
+    "sd": "https://api.dofusdu.de/dofus3/v1/img/item/47597-128.png"
+   },
+   "description": "Ce Pic pourra peut-être vous servir à vous gratter l'entrejambe... si vous parvenez à monter sur le dos d'une Dragodinde.",
+   "pods": 1
+  },
+  {
+   "ankama_id": 2620,
+   "name": "Rhum de Qualité",
+   "type": {
+    "name": "Liquide",
+    "id": 72
+   },
+   "level": 90,
+   "image_urls": {
+    "icon": "https://api.dofusdu.de/dofus3/v1/img/item/15177-64.png",
+    "sd": "https://api.dofusdu.de/dofus3/v1/img/item/15177-128.png"
+   },
+   "description": "Ce Rhum doit sortir d'une cave très prisée. À moins qu'il soit resté dans une poche pendant de bonnes générations.",
+   "pods": 1
+  },
+  {
+   "ankama_id": 2805,
+   "name": "Testicules Magiques de Muloubard",
+   "type": {
+    "name": "Ressource diverse",
+    "id": 229
+   },
+   "level": 96,
+   "image_urls": {
+    "icon": "https://api.dofusdu.de/dofus3/v1/img/item/15650-64.png",
+    "sd": "https://api.dofusdu.de/dofus3/v1/img/item/15650-128.png"
+   },
+   "description": "Personne ne sait exactement quand et comment cela s'est produit, mais un jour, ces testicules se sont vus dotés de pouvoirs magiques assez obscurs, il faut bien le reconnaître.",
+   "pods": 20
+  },
+  {
+   "ankama_id": 8141,
+   "name": "Ailes du Scarafeuille Noir",
+   "type": {
+    "name": "Aile",
+    "id": 142
+   },
+   "level": 44,
+   "image_urls": {
+    "icon": "https://api.dofusdu.de/dofus3/v1/img/item/104729-64.png",
+    "sd": "https://api.dofusdu.de/dofus3/v1/img/item/104729-128.png"
+   },
+   "description": "Contrairement à ce que certains aventuriers peuvent penser, les ailes du Scarafeuille Noir ne sont pas noires, mais blanches. Encore un mystère de la nature qui alimente les débats mouvementés de la taverne.",
+   "pods": 1
+  },
+  {
+   "ankama_id": 8384,
+   "name": "Étoffe Magique de Moon",
+   "type": {
+    "name": "Étoffe",
+    "id": 9
+   },
+   "level": 100,
+   "image_urls": {
+    "icon": "https://api.dofusdu.de/dofus3/v1/img/item/55722-64.png",
+    "sd": "https://api.dofusdu.de/dofus3/v1/img/item/55722-128.png"
+   },
+   "description": "À en juger par les petites étoiles qui brillent autour d'elle, cette étoffe semble magique. Vous n'y croyez pas ? Il faudra bien que vous reconnaissiez un jour ou l'autre que vous êtes trop stupide pour déterminer vous-même ce qui est magique ou non. Ne suivez pas votre instinct de pourfendeur d'Astrubiens, faites confiance aux descriptions.",
+   "pods": 2
+  },
+  {
+   "ankama_id": 8388,
+   "name": "Peau de Bworkette",
+   "type": {
+    "name": "Peau",
+    "id": 77
+   },
+   "level": 50,
+   "image_urls": {
+    "icon": "https://api.dofusdu.de/dofus3/v1/img/item/59615-64.png",
+    "sd": "https://api.dofusdu.de/dofus3/v1/img/item/59615-128.png"
+   },
+   "description": "La Bworkette vous a laissé lui arracher un morceau de peau en échange de votre clémence. Mais elle a oublié de vous dire qu'elle a prévenu son grand frère le Bworker, qui se fera un plaisir de vous arracher la vôtre.",
+   "pods": 1
+  },
+  {
+   "ankama_id": 8557,
+   "name": "Plume de Batofu",
+   "type": {
+    "name": "Plume",
+    "id": 13
+   },
+   "level": 40,
+   "image_urls": {
+    "icon": "https://api.dofusdu.de/dofus3/v1/img/item/53120-64.png",
+    "sd": "https://api.dofusdu.de/dofus3/v1/img/item/53120-128.png"
+   },
+   "description": "Cette plume directement arrachée des aisselles de Batofu diffuse une odeur de Doubitchou ancestral mariné.",
+   "pods": 1
+  },
+  {
+   "ankama_id": 8680,
+   "name": "Écaille poisseuse",
+   "type": {
+    "name": "Peau",
+    "id": 77
+   },
+   "level": 18,
+   "image_urls": {
+    "icon": "https://api.dofusdu.de/dofus3/v1/img/item/59626-64.png",
+    "sd": "https://api.dofusdu.de/dofus3/v1/img/item/59626-128.png"
+   },
+   "description": "Cette écaille poisseuse et glissante permettait à son propriétaire de ne pas se faire attraper facilement par les aventuriers qui ont décidé de pêcher avec les dents. Malheureusement pour lui, elle ne le protégeait pas du tout contre un bon coup d'épée rouillée.",
+   "pods": 1
+  },
+  {
+   "ankama_id": 8681,
+   "name": "Peau de Raul Mops",
+   "type": {
+    "name": "Peau",
+    "id": 77
+   },
+   "level": 46,
+   "image_urls": {
+    "icon": "https://api.dofusdu.de/dofus3/v1/img/item/59627-64.png",
+    "sd": "https://api.dofusdu.de/dofus3/v1/img/item/59627-128.png"
+   },
+   "description": "La vraie faiblesse du Raul Mops, c'est qu'il aime se badigeonner d'eau, de vin, ou même de vinaigre. Mais il aime avant tout se rouler dans des pots en verre autour d'un oignon. Encore une créature aux moeurs mystérieuses.",
+   "pods": 1
+  },
+  {
+   "ankama_id": 8682,
+   "name": "Peau de Mob l'Éponge",
+   "type": {
+    "name": "Peau",
+    "id": 77
+   },
+   "level": 20,
+   "image_urls": {
+    "icon": "https://api.dofusdu.de/dofus3/v1/img/item/59628-64.png",
+    "sd": "https://api.dofusdu.de/dofus3/v1/img/item/59628-128.png"
+   },
+   "description": "Cette peau peut être utilisée des deux côtés, le premier est doux et permet de laver les surfaces fragiles, l'autre côté est beaucoup plus rugueux, il permet par exemple de récurer les parties de son anatomie qui étaient restées inaccessibles.",
+   "pods": 1
+  },
+  {
+   "ankama_id": 9382,
+   "name": "Fleur de Blopignon",
+   "type": {
+    "name": "Fleur",
+    "id": 37
+   },
+   "level": 54,
+   "image_urls": {
+    "icon": "https://api.dofusdu.de/dofus3/v1/img/item/35008-64.png",
+    "sd": "https://api.dofusdu.de/dofus3/v1/img/item/35008-128.png"
+   },
+   "description": "Cette fleur vient d'être arrachée de la tête d'un Blopignon. Etant donné l'allure ridicule qu'elle lui donnait, il ne va pas s'en plaindre.",
+   "pods": 1
+  },
+  {
+   "ankama_id": 12015,
+   "name": "Bec du Kwakwa",
+   "type": {
+    "name": "Os",
+    "id": 2
+   },
+   "level": 50,
+   "image_urls": {
+    "icon": "https://api.dofusdu.de/dofus3/v1/img/item/47689-64.png",
+    "sd": "https://api.dofusdu.de/dofus3/v1/img/item/47689-128.png"
+   },
+   "description": "Le Kwakwa a beau être fier et majestueux, il pue du bec, c'est bien connu. Eh oui ! Vous auriez peut-être dû y réfléchir à deux fois avant de prendre cet objet dans vos mains...",
+   "pods": 1
+  },
+  {
+   "ankama_id": 12737,
+   "name": "Galet cramoisi",
+   "type": {
+    "name": "Galet",
+    "id": 186
+   },
+   "level": 50,
+   "image_urls": {
+    "icon": "https://api.dofusdu.de/dofus3/v1/img/item/15290-64.png",
+    "sd": "https://api.dofusdu.de/dofus3/v1/img/item/15290-128.png"
+   },
+   "description": "Ce caillou permet de faire de très bons ricochets sur les lacs ou les crânes des plus faibles que vous.",
+   "pods": 10
+  },
+  {
+   "ankama_id": 12745,
+   "name": "Substrat de Bocage",
+   "type": {
+    "name": "Substrat",
+    "id": 62
+   },
+   "level": 40,
+   "image_urls": {
+    "icon": "https://api.dofusdu.de/dofus3/v1/img/item/12729-64.png",
+    "sd": "https://api.dofusdu.de/dofus3/v1/img/item/12729-128.png"
+   },
+   "description": "L'amicale des anciens bénévoles pompiers retraités mais valeureux du château d'Allister vous recommande de ne pas utiliser ce liquide pour éteindre les incendies. Sauf si vous aimez ajouter de l'huile sur le feu.",
+   "recipe": [
+    {
+     "item_ankama_id": 7652,
+     "item_subtype": "resources",
+     "quantity": 1
+    },
+    {
+     "item_ankama_id": 16491,
+     "item_subtype": "resources",
+     "quantity": 1
+    }
+   ],
+   "pods": 10
+  },
+  {
+   "ankama_id": 13502,
+   "name": "Fluide Glacial",
+   "type": {
+    "name": "Liquide",
+    "id": 72
+   },
+   "level": 18,
+   "image_urls": {
+    "icon": "https://api.dofusdu.de/dofus3/v1/img/item/15100-64.png",
+    "sd": "https://api.dofusdu.de/dofus3/v1/img/item/15100-128.png"
+   },
+   "description": "Ingrédient indispensable des farceurs incorrigibles, le Fluide Glacial permet aussi de réfréner les ardeurs des chauds Wabbits et des Dragueuses qui ont le feu aux fesses.",
+   "pods": 1
+  },
+  {
+   "ankama_id": 13593,
+   "name": "Peau de Larve Saphir",
+   "type": {
+    "name": "Peau",
+    "id": 77
+   },
+   "level": 45,
+   "image_urls": {
+    "icon": "https://api.dofusdu.de/dofus3/v1/img/item/59634-64.png",
+    "sd": "https://api.dofusdu.de/dofus3/v1/img/item/59634-128.png"
+   },
+   "description": "Cette peau est dotée d'une magie particulière : elle brille dans le noir à condition d'être éclairée.",
+   "pods": 1
+  },
+  {
+   "ankama_id": 14282,
+   "name": "Boules de Kanniboul",
+   "type": {
+    "name": "Ressource diverse",
+    "id": 229
+   },
+   "level": 60,
+   "image_urls": {
+    "icon": "https://api.dofusdu.de/dofus3/v1/img/item/164077-64.png",
+    "sd": "https://api.dofusdu.de/dofus3/v1/img/item/164077-128.png"
+   },
+   "description": "Quand un Kanniboul vous raconte une mauvaise blague, mieux vaut ne pas avoir les boules !",
+   "pods": 1
+  },
+  {
+   "ankama_id": 14512,
+   "name": "Plume de Gobvious",
+   "type": {
+    "name": "Plume",
+    "id": 13
+   },
+   "level": 94,
+   "image_urls": {
+    "icon": "https://api.dofusdu.de/dofus3/v1/img/item/53658-64.png",
+    "sd": "https://api.dofusdu.de/dofus3/v1/img/item/53658-128.png"
+   },
+   "description": "Complètement déplumé, le plumeau de Gobvious pourra toujours servir de cravache improvisée lors de vos soirées cagoulées.",
+   "pods": 1
+  },
+  {
+   "ankama_id": 14517,
+   "name": "Slip troué de Dramak",
+   "type": {
+    "name": "Vêtement",
+    "id": 51
+   },
+   "level": 100,
+   "image_urls": {
+    "icon": "https://api.dofusdu.de/dofus3/v1/img/item/164026-64.png",
+    "sd": "https://api.dofusdu.de/dofus3/v1/img/item/164026-128.png"
+   },
+   "description": "Pour ne pas être moqué, Dramak a mis à exécution son plan machiavélique. Il a pris le contrôle d'un ménestrel peu talentueux pour lui écrire une chanson qui le mettrait à la pointe de la mode. C'est ainsi qu'en 643, les Astrubiens se sont mis à fredonner « Quand je lâche une caisse, je troue mon slip » puis à joindre le geste à la parole.",
+   "pods": 2
+  },
+  {
+   "ankama_id": 14635,
+   "name": "Pépite",
+   "type": {
+    "name": "Pierre précieuse",
+    "id": 66
+   },
+   "level": 1,
+   "image_urls": {
+    "icon": "https://api.dofusdu.de/dofus3/v1/img/item/50718-64.png",
+    "sd": "https://api.dofusdu.de/dofus3/v1/img/item/50718-128.png"
+   },
+   "description": "Elle scintille comme les yeux de l'amour de votre vie. Elle crépite comme un boudin qui grille.",
+   "pods": 0
+  },
+  {
+   "ankama_id": 14921,
+   "name": "Étoffe Mystérieuse",
+   "type": {
+    "name": "Étoffe",
+    "id": 9
+   },
+   "level": 1,
+   "image_urls": {
+    "icon": "https://api.dofusdu.de/dofus3/v1/img/item/15848-64.png",
+    "sd": "https://api.dofusdu.de/dofus3/v1/img/item/15848-128.png"
+   },
+   "description": "Cette étoffe possède des propriétés moulantes et élastiques hors du commun. Les rumeurs les plus folles lui accordent des pouvoirs surhumains, comme se faire temporairement oublier de ses beaux-parents ou penser à récupérer les enfants à la sortie de l'école pendant toute une semaine. Ceci explique pourquoi on l'utilise dans la confection d'équipements plus ou moins puissants.",
+   "pods": 2
+  },
+  {
+   "ankama_id": 16148,
+   "name": "Poil d'Abrakne",
+   "type": {
+    "name": "Poil",
+    "id": 36
+   },
+   "level": 46,
+   "image_urls": {
+    "icon": "https://api.dofusdu.de/dofus3/v1/img/item/54703-64.png",
+    "sd": "https://api.dofusdu.de/dofus3/v1/img/item/54703-128.png"
+   },
+   "description": "Ce poil est naturellement couvert de résine. Ainsi, vous n'avez pas besoin de colle pour le faire tenir sur votre crâne dégarni ou dans le creux de votre main.",
+   "pods": 1
+  },
+  {
+   "ankama_id": 16512,
+   "name": "Plume Chimérique",
+   "type": {
+    "name": "Plume",
+    "id": 13
+   },
+   "level": 1,
+   "image_urls": {
+    "icon": "https://api.dofusdu.de/dofus3/v1/img/item/53661-64.png",
+    "sd": "https://api.dofusdu.de/dofus3/v1/img/item/53661-128.png"
+   },
+   "description": "Tentez donc d'attraper la plume d'un Tofu Chimérique en lui courant après, ça vous fera les jambes !",
+   "pods": 1
+  },
+  {
+   "ankama_id": 16522,
+   "name": "Peau de Gloot",
+   "type": {
+    "name": "Peau",
+    "id": 77
+   },
+   "level": 2,
+   "image_urls": {
+    "icon": "https://api.dofusdu.de/dofus3/v1/img/item/164066-64.png",
+    "sd": "https://api.dofusdu.de/dofus3/v1/img/item/164066-128.png"
+   },
+   "description": "Tel un ballon de baudruche, cette peau renferme l'eau qui permet aux Gloots de survivre. Si vous voulez en venir à bout, une simple aiguille devrait suffire.",
+   "pods": 1
+  },
+  {
+   "ankama_id": 16524,
+   "name": "Relique d'Incarnam",
+   "type": {
+    "name": "Ressource diverse",
+    "id": 229
+   },
+   "level": 5,
+   "image_urls": {
+    "icon": "https://api.dofusdu.de/dofus3/v1/img/item/164068-64.png",
+    "sd": "https://api.dofusdu.de/dofus3/v1/img/item/164068-128.png"
+   },
+   "description": "Si l'on en croit la légende, ces reliques auraient le pouvoir de ramener les morts à la vie. Cependant, quand on voit les Chafers d'Incarnam, on peut douter de leur efficacité...",
+   "pods": 1
+  }
+ ]
+}
