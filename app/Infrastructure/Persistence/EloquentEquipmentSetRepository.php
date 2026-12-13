@@ -15,6 +15,17 @@ class EloquentEquipmentSetRepository implements EquipmentSetRepository
         return EquipmentSet::query()->where('character_id', $characterId)->orderBy('name')->get();
     }
 
+    public function forUserOnServer(int $userId, int $serverId, int $exceptSetId): Collection
+    {
+        return EquipmentSet::query()
+            ->whereKeyNot($exceptSetId)
+            ->whereHas('character', fn ($query) => $query->where('user_id', $userId)->where('server_id', $serverId))
+            ->with('character')
+            ->get()
+            ->sortBy([fn (EquipmentSet $a, EquipmentSet $b) => [$a->character->name, $a->name] <=> [$b->character->name, $b->name]])
+            ->values();
+    }
+
     public function create(Character $character, EquipmentSetData $data): EquipmentSet
     {
         return $character->equipmentSets()->create(['name' => $data->name, 'notes' => $data->notes]);

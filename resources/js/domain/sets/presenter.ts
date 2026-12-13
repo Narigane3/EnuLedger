@@ -47,6 +47,11 @@ export function describeEvent(event: ItemEvent): string {
             return `Vendu ${amount}`;
         case 'withdrawn':
             return `Retiré de la vente (${statusLabel(event.to)})`;
+        case 'transferred': {
+            const meta = event.meta;
+
+            return `Transféré de ${meta?.from_character ?? '?'} (${meta?.from_set ?? '?'}) vers ${meta?.to_character ?? '?'} (${meta?.to_set ?? '?'})`;
+        }
         case 'price_changed': {
             const label = FIELD_LABELS[event.meta?.field ?? ''] ?? 'Prix';
             const from = formatKamas(event.meta?.from);

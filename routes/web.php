@@ -5,6 +5,7 @@ use App\Http\Controllers\Sets\EquipmentSetController;
 use App\Http\Controllers\Sets\EquipmentSetDuplicateController;
 use App\Http\Controllers\Sets\SetItemController;
 use App\Http\Controllers\Sets\SetItemHistoryController;
+use App\Http\Controllers\Sets\SetItemTransferController;
 use Illuminate\Support\Facades\Route;
 
 Route::inertia('/', 'welcome')->name('home');
@@ -23,6 +24,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('sets/{equipmentSet}/items', [SetItemController::class, 'store'])->name('sets.items.store');
     Route::patch('items/{setItem}', [SetItemController::class, 'update'])->name('items.update');
     Route::delete('items/{setItem}', [SetItemController::class, 'destroy'])->name('items.destroy');
+    Route::post('items/{setItem}/transfer', SetItemTransferController::class)->name('items.transfer');
     Route::get('items/{setItem}/history', SetItemHistoryController::class)->name('items.history');
 });
 

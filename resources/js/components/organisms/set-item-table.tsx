@@ -2,8 +2,9 @@ import { useState } from 'react';
 import AddLineButton from '@/components/molecules/add-line-button';
 import SetItemRow from '@/components/molecules/set-item-row';
 import ItemHistoryDialog from '@/components/organisms/item-history-dialog';
+import TransferItemDialog from '@/components/organisms/transfer-item-dialog';
 import { groupBySlot } from '@/domain/sets';
-import type { SetItem, SlotInfo } from '@/domain/sets';
+import type { SetItem, SlotInfo, TransferTarget } from '@/domain/sets';
 
 const HEADERS = [
     'Équipement',
@@ -19,12 +20,15 @@ export default function SetItemTable({
     setId,
     items,
     slots,
+    transferTargets,
 }: {
     setId: number;
     items: SetItem[];
     slots: SlotInfo[];
+    transferTargets: TransferTarget[];
 }) {
     const [historyItem, setHistoryItem] = useState<SetItem | null>(null);
+    const [transferItem, setTransferItem] = useState<SetItem | null>(null);
     const slotById = new Map(slots.map((slot) => [slot.id, slot]));
 
     return (
@@ -69,6 +73,7 @@ export default function SetItemTable({
                                         key={item.id}
                                         item={item}
                                         onShowHistory={setHistoryItem}
+                                        onTransfer={setTransferItem}
                                     />
                                 ))}
                             </tbody>
@@ -80,6 +85,12 @@ export default function SetItemTable({
             <ItemHistoryDialog
                 item={historyItem}
                 onClose={() => setHistoryItem(null)}
+            />
+
+            <TransferItemDialog
+                item={transferItem}
+                targets={transferTargets}
+                onClose={() => setTransferItem(null)}
             />
         </>
     );

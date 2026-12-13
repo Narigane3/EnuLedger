@@ -25,4 +25,9 @@ interface SetItemRepository
     public function update(SetItem $item, array $attributes): SetItem;
 
     public function delete(SetItem $item): void;
+
+    /**
+     * An untouched placeholder line of the slot (no name, "to buy", no price, no notes), if any.
+     */
+    public function findEmptyLine(EquipmentSet $set, int $slotId): ?SetItem;
 }

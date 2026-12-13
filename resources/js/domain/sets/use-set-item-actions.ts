@@ -1,6 +1,6 @@
 import { router } from '@inertiajs/react';
 import { toast } from 'sonner';
-import { destroy, update } from '@/routes/items';
+import { destroy, transfer, update } from '@/routes/items';
 import { store } from '@/routes/sets/items';
 import type { SetItemField } from './types';
 
@@ -34,6 +34,23 @@ export function addLine(setId: number, slotId: number): void {
         { slot_id: slotId },
         {
             preserveScroll: true,
+            onError: (errors) => toast.error(firstError(errors)),
+        },
+    );
+}
+
+/** Moves an item to another set (same user and server). Reports the server rule errors. */
+export function transferItem(
+    itemId: number,
+    targetSetId: number,
+    onSuccess: () => void,
+): void {
+    router.post(
+        transfer.url(itemId),
+        { target_set_id: targetSetId },
+        {
+            preserveScroll: true,
+            onSuccess,
             onError: (errors) => toast.error(firstError(errors)),
         },
     );

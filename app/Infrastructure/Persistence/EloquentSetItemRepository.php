@@ -2,6 +2,7 @@
 
 namespace App\Infrastructure\Persistence;
 
+use App\Domain\Sets\ItemStatus;
 use App\Domain\Sets\SetItemRepository;
 use App\Models\EquipmentSet;
 use App\Models\SetItem;
@@ -41,5 +42,19 @@ class EloquentSetItemRepository implements SetItemRepository
     public function delete(SetItem $item): void
     {
         $item->delete();
+    }
+
+    public function findEmptyLine(EquipmentSet $set, int $slotId): ?SetItem
+    {
+        return $set->items()
+            ->where('slot_id', $slotId)
+            ->whereNull('name')
+            ->where('status', ItemStatus::ToBuy->value)
+            ->whereNull('estimated_price')
+            ->whereNull('purchase_price')
+            ->whereNull('sale_price')
+            ->whereNull('notes')
+            ->orderBy('position')
+            ->first();
     }
 }
