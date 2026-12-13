@@ -7,10 +7,12 @@ use App\Actions\Characters\DeleteCharacter;
 use App\Actions\Characters\ListCharacters;
 use App\Actions\Characters\UpdateCharacter;
 use App\Actions\References\ListCharacterReferences;
+use App\Actions\Sets\ListEquipmentSets;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Characters\StoreCharacterRequest;
 use App\Http\Requests\Characters\UpdateCharacterRequest;
 use App\Http\Resources\CharacterResource;
+use App\Http\Resources\EquipmentSetResource;
 use App\Models\Character;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -44,12 +46,13 @@ class CharacterController extends Controller
         return to_route('characters.show', $character);
     }
 
-    public function show(Character $character): Response
+    public function show(Character $character, ListEquipmentSets $listSets): Response
     {
         Gate::authorize('view', $character);
 
         return Inertia::render('characters/show', [
             'character' => CharacterResource::make($character->load(['breedClass', 'server']))->resolve(),
+            'sets' => EquipmentSetResource::collection($listSets->handle($character))->resolve(),
         ]);
     }
 
