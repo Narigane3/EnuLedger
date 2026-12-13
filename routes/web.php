@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Characters\CharacterController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Sets\EquipmentSetController;
 use App\Http\Controllers\Sets\EquipmentSetDuplicateController;
 use App\Http\Controllers\Sets\SetItemController;
@@ -11,7 +12,7 @@ use Illuminate\Support\Facades\Route;
 Route::inertia('/', 'welcome')->name('home');
 
 Route::middleware(['auth', 'verified'])->group(function () {
-    Route::inertia('dashboard', 'dashboard')->name('dashboard');
+    Route::get('dashboard', DashboardController::class)->name('dashboard');
 
     Route::resource('characters', CharacterController::class);
 

@@ -29,6 +29,10 @@ class SetItemResource extends JsonResource
             'priority' => $this->priority,
             'purchasePrice' => $this->purchase_price,
             'salePrice' => $this->sale_price,
+            'taxRate' => $this->tax_rate,
+            'taxPaid' => $this->tax_paid,
+            // What the sale brings back once the taxes are deducted (theoretical while for sale, realized once sold).
+            'netResale' => $this->sale_price === null ? null : $this->sale_price - $this->tax_paid,
             'purchasedAt' => $this->purchased_at?->toIso8601String(),
             'listedAt' => $this->listed_at?->toIso8601String(),
             'soldAt' => $this->sold_at?->toIso8601String(),

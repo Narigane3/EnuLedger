@@ -1,7 +1,9 @@
 import { Head } from '@inertiajs/react';
 import EquipmentSetHeader from '@/components/organisms/equipment-set-header';
+import LedgerSummary from '@/components/organisms/ledger-summary';
 import SetItemTable from '@/components/organisms/set-item-table';
 import type { Character } from '@/domain/characters';
+import type { Ledger } from '@/domain/ledger';
 import type {
     EquipmentSet,
     SetItem,
@@ -15,6 +17,7 @@ type Props = {
     character: Character;
     set: EquipmentSet;
     items: SetItem[];
+    ledger: Ledger;
     slots: SlotInfo[];
     transferTargets: TransferTarget[];
 };
@@ -23,6 +26,7 @@ export default function SetsShow({
     character,
     set,
     items,
+    ledger,
     slots,
     transferTargets,
 }: Props) {
@@ -32,6 +36,7 @@ export default function SetsShow({
 
             <div className="space-y-6 p-4">
                 <EquipmentSetHeader set={set} />
+                <LedgerSummary ledger={ledger} />
                 <SetItemTable
                     setId={set.id}
                     items={items}

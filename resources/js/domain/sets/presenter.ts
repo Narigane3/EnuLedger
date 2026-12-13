@@ -1,3 +1,4 @@
+import { describeTax } from '@/domain/ledger/presenter';
 import { formatKamas } from './kamas';
 import { STATUS_LABELS } from './status';
 import type { ItemEvent, SetItem, SlotGroup } from './types';
@@ -29,6 +30,18 @@ function statusLabel(status: ItemEvent['from']): string {
     return status ? STATUS_LABELS[status] : '—';
 }
 
+function taxSuffix(event: ItemEvent): string {
+    return event.meta?.tax === undefined
+        ? ''
+        : ` · ${describeTax(event.meta.tax, event.meta.tax_rate)}`;
+}
+
+function netSuffix(event: ItemEvent): string {
+    return event.meta?.net === undefined
+        ? ''
+        : ` (net réalisé : ${formatKamas(event.meta.net)})`;
+}
+
 /** One-line French description of a history entry. */
 export function describeEvent(event: ItemEvent): string {
     const amount = formatKamas(event.amount);
@@ -37,14 +50,14 @@ export function describeEvent(event: ItemEvent): string {
         case 'created':
             return 'Ligne ajoutée';
         case 'listed':
-            return `Mis en vente à ${amount}`;
+            return `Mis en vente à ${amount}${taxSuffix(event)}`;
         case 'relisted': {
             const from = formatKamas(event.meta?.from);
 
-            return `Remis en vente à ${amount}${from ? ` (avant : ${from})` : ''}`;
+            return `Remis en vente à ${amount}${from ? ` (avant : ${from})` : ''}${taxSuffix(event)}`;
         }
         case 'sold':
-            return `Vendu ${amount}`;
+            return `Vendu ${amount}${netSuffix(event)}`;
         case 'withdrawn':
             return `Retiré de la vente (${statusLabel(event.to)})`;
         case 'transferred': {

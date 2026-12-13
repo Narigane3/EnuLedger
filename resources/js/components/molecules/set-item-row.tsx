@@ -2,6 +2,7 @@ import { ArrowRightLeft, History, Trash2 } from 'lucide-react';
 import KamasInput from '@/components/molecules/kamas-input';
 import PrioritySelect from '@/components/molecules/priority-select';
 import StatusSelect from '@/components/molecules/status-select';
+import { describeNetResale, describeTax } from '@/domain/ledger';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import {
@@ -70,6 +71,17 @@ export default function SetItemRow({
                     value={item.salePrice}
                     onCommit={(value) => save('sale_price', value)}
                 />
+                {(item.status === 'for_sale' || item.status === 'sold') &&
+                    item.salePrice !== null && (
+                        <p
+                            className="mt-1 text-xs text-muted-foreground"
+                            data-test="sale-breakdown"
+                        >
+                            {describeTax(item.taxPaid, item.taxRate)}
+                            <br />
+                            {describeNetResale(item.status, item.netResale)}
+                        </p>
+                    )}
             </td>
             <td className="px-2 py-1.5">
                 <PrioritySelect

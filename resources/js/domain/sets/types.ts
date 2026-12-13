@@ -26,6 +26,10 @@ export type SetItem = {
     priority: number | null;
     purchasePrice: number | null;
     salePrice: number | null;
+    taxRate: number | null;
+    taxPaid: number;
+    /** salePrice - taxPaid: theoretical while for sale, realized once sold. */
+    netResale: number | null;
     purchasedAt: string | null;
     listedAt: string | null;
     soldAt: string | null;
@@ -50,6 +54,9 @@ export type ItemEventMeta = {
     to_character?: string;
     from_set?: string;
     to_set?: string;
+    tax?: number;
+    tax_rate?: number;
+    net?: number;
 };
 
 export type ItemEvent = {

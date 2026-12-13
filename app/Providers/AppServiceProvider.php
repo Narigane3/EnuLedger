@@ -3,6 +3,8 @@
 namespace App\Providers;
 
 use App\Domain\Characters\CharacterRepository;
+use App\Domain\Economy\LedgerSource;
+use App\Domain\Economy\SettingsRepository;
 use App\Domain\Sets\EquipmentSetRepository;
 use App\Domain\Sets\ItemHistory;
 use App\Domain\Sets\SetItemRepository;
@@ -10,7 +12,9 @@ use App\Domain\Sets\SlotRepository;
 use App\Infrastructure\Persistence\EloquentCharacterRepository;
 use App\Infrastructure\Persistence\EloquentEquipmentSetRepository;
 use App\Infrastructure\Persistence\EloquentItemHistory;
+use App\Infrastructure\Persistence\EloquentLedgerSource;
 use App\Infrastructure\Persistence\EloquentSetItemRepository;
+use App\Infrastructure\Persistence\EloquentSettingsRepository;
 use App\Infrastructure\Persistence\EloquentSlotRepository;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\Date;
@@ -31,6 +35,8 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(SetItemRepository::class, EloquentSetItemRepository::class);
         $this->app->bind(SlotRepository::class, EloquentSlotRepository::class);
         $this->app->bind(ItemHistory::class, EloquentItemHistory::class);
+        $this->app->bind(SettingsRepository::class, EloquentSettingsRepository::class);
+        $this->app->bind(LedgerSource::class, EloquentLedgerSource::class);
     }
 
     /**

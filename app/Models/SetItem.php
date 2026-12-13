@@ -23,6 +23,8 @@ use Illuminate\Support\Carbon;
  * @property int|null $priority
  * @property int|null $purchase_price
  * @property int|null $sale_price
+ * @property float|null $tax_rate
+ * @property int $tax_paid
  * @property Carbon|null $purchased_at
  * @property Carbon|null $listed_at
  * @property Carbon|null $sold_at
@@ -32,7 +34,7 @@ use Illuminate\Support\Carbon;
  */
 #[Fillable([
     'equipment_set_id', 'slot_id', 'position', 'name', 'status', 'estimated_price', 'priority',
-    'purchase_price', 'sale_price', 'purchased_at', 'listed_at', 'sold_at', 'notes',
+    'purchase_price', 'sale_price', 'tax_rate', 'tax_paid', 'purchased_at', 'listed_at', 'sold_at', 'notes',
 ])]
 class SetItem extends Model
 {
@@ -44,6 +46,8 @@ class SetItem extends Model
     {
         return [
             'status' => ItemStatus::class,
+            'tax_rate' => 'float',
+            'tax_paid' => 'integer',
             'purchased_at' => 'datetime',
             'listed_at' => 'datetime',
             'sold_at' => 'datetime',

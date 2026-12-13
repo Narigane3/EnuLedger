@@ -2,6 +2,8 @@
 
 namespace App\Actions\Sets;
 
+use App\Domain\Economy\HdvTax;
+use App\Domain\Economy\SettingsRepository;
 use App\Domain\Sets\Exceptions\InvalidStatusTransition;
 use App\Domain\Sets\Exceptions\SalePriceRequired;
 use App\Domain\Sets\ItemEventData;
@@ -23,6 +25,7 @@ class UpdateSetItem
     public function __construct(
         private readonly SetItemRepository $items,
         private readonly ItemHistory $history,
+        private readonly SettingsRepository $settings,
     ) {}
 
     /**
@@ -59,11 +62,20 @@ class UpdateSetItem
             $attributes['listed_at'] = now();
         }
 
+        // Each listing (first one or a relisting at a new price) pays the HDV tax, kept even if the item never sells.
+        $tax = null;
+        if (($statusChanged && $to === ItemStatus::ForSale) || $relisted) {
+            $rate = $this->settings->hdvTaxRate($item->equipmentSet->character->user_id);
+            $tax = ['amount' => HdvTax::compute((int) $salePrice, $rate), 'rate' => $rate];
+            $attributes['tax_rate'] = $rate;
+            $attributes['tax_paid'] = $item->tax_paid + $tax['amount'];
+        }
+
         if ($attributes === []) {
             return $item;
         }
 
-        return DB::transaction(function () use ($item, $attributes, $from, $to, $statusChanged, $relisted, $actor) {
+        return DB::transaction(function () use ($item, $attributes, $from, $to, $statusChanged, $relisted, $tax, $actor) {
             $before = $item->only(self::PRICE_FIELDS);
             $item = $this->items->update($item, $attributes);
 
@@ -82,7 +94,7 @@ class UpdateSetItem
                 $this->history->record(new ItemEventData(
                     $item->id, $actor?->id, $type, $from, $to,
                     amount: $salePriceCovered ? $item->sale_price : null,
-                    meta: $relisted ? ['field' => 'sale_price', 'from' => $before['sale_price'], 'to' => $item->sale_price] : null,
+                    meta: $this->eventMeta($relisted, $before['sale_price'], $item, $tax, $type),
                 ));
             }
 
@@ -100,6 +112,25 @@ class UpdateSetItem
 
             return $item;
         });
+    }
+
+    /**
+     * @param  array{amount: int, rate: float}|null  $tax
+     * @return array<string, mixed>|null
+     */
+    private function eventMeta(bool $relisted, ?int $previousSalePrice, SetItem $item, ?array $tax, ItemEventType $type): ?array
+    {
+        $meta = $relisted ? ['field' => 'sale_price', 'from' => $previousSalePrice, 'to' => $item->sale_price] : [];
+
+        if ($tax !== null) {
+            $meta += ['tax' => $tax['amount'], 'tax_rate' => $tax['rate']];
+        }
+
+        if ($type === ItemEventType::Sold) {
+            $meta += ['net' => ($item->sale_price ?? 0) - $item->tax_paid];
+        }
+
+        return $meta === [] ? null : $meta;
     }
 
     /**
