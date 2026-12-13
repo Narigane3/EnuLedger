@@ -53,6 +53,7 @@ export function toPayload(
         set_name: setName.trim(),
         lines: lines.map((line) => ({
             slot_slug: line.slotSlug,
+            source_label: line.sourceLabel,
             position: line.position,
             name:
                 line.name && line.name.trim() !== '' ? line.name.trim() : null,

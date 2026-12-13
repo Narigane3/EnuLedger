@@ -59,6 +59,7 @@ export type ImportPayload = {
     set_name: string;
     lines: {
         slot_slug: string | null;
+        source_label?: string;
         position: number;
         name: string | null;
         purchase_price: number | null;
