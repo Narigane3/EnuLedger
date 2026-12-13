@@ -2,6 +2,8 @@
 
 namespace App\Providers;
 
+use App\Domain\Characters\CharacterRepository;
+use App\Infrastructure\Persistence\EloquentCharacterRepository;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
@@ -15,7 +17,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        // Hexagonal ports -> adapters
+        $this->app->bind(CharacterRepository::class, EloquentCharacterRepository::class);
     }
 
     /**
