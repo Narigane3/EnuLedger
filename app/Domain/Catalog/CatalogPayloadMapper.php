@@ -7,7 +7,7 @@ use Illuminate\Support\Str;
 /**
  * Pure mapping from the external API payloads to the rows of our schema.
  *
- * @phpstan-type EffectRow array{position: int, stat_ankama_id: int, stat_name: string, int_minimum: int, int_maximum: int, value: int, formatted: string}
+ * @phpstan-type EffectRow array{position: int, stat_ankama_id: int, stat_name: string, int_minimum: int, int_maximum: int, value: int, formatted: string, is_active: bool}
  * @phpstan-type ItemRow array{ankama_id: int, category: string, name: string, search_name: string, level: int, type_ankama_id: int|null, set_ankama_id: int|null, description: string|null, is_weapon: bool, pods: int|null, weapon: array<string, mixed>|null, conditions: array<string, mixed>|null, recipe: list<array<string, mixed>>|null, image_url: string|null, effects: list<EffectRow>}
  * @phpstan-type SetRow array{ankama_id: int, name: string, search_name: string, level: int, items_count: int, bonuses: list<array{pieces: int, stat_ankama_id: int, stat_name: string, int_minimum: int, int_maximum: int, value: int, formatted: string}>}
  * @phpstan-type TypeRow array{ankama_id: int, name: string, slot_slug: string|null}
@@ -137,6 +137,7 @@ final class CatalogPayloadMapper
             'int_maximum' => (int) $effect['int_maximum'],
             'value' => self::effectiveValue($effect),
             'formatted' => (string) ($effect['formatted'] ?? ''),
+            'is_active' => (bool) ($effect['type']['is_active'] ?? false),
         ];
     }
 

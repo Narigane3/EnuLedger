@@ -6,6 +6,7 @@ use App\Domain\Sets\EquipmentSetData;
 use App\Domain\Sets\EquipmentSetRepository;
 use App\Domain\Sets\ItemStatus;
 use App\Domain\Sets\SetItemRepository;
+use App\Domain\Stats\Events\EquipmentSetChanged;
 use App\Models\EquipmentSet;
 use Illuminate\Support\Facades\DB;
 
@@ -23,7 +24,7 @@ class DuplicateEquipmentSet
      */
     public function handle(EquipmentSet $source): EquipmentSet
     {
-        return DB::transaction(function () use ($source) {
+        $result = DB::transaction(function () use ($source) {
             $copy = $this->sets->create(
                 $source->character,
                 new EquipmentSetData($this->copyName($source), $source->notes),
@@ -42,6 +43,10 @@ class DuplicateEquipmentSet
 
             return $copy;
         });
+
+        event(new EquipmentSetChanged($result->id, 'set.duplicated'));
+
+        return $result;
     }
 
     private function copyName(EquipmentSet $source): string

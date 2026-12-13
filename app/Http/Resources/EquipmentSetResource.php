@@ -19,6 +19,11 @@ class EquipmentSetResource extends JsonResource
             'characterId' => $this->character_id,
             'name' => $this->name,
             'notes' => $this->notes,
+            'targetLevel' => $this->target_level,
+            'levelMode' => $this->level_mode,
+            'manualLevel' => $this->manual_level,
+            'statsView' => $this->stats_view,
+            'valueMode' => $this->value_mode,
         ];
     }
 }

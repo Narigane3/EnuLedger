@@ -15,9 +15,16 @@ use Illuminate\Database\Eloquent\Model;
  * @property int $int_maximum
  * @property int $value
  * @property string $formatted
+ * @property bool $is_active
  */
-#[Fillable(['catalog_item_id', 'position', 'stat_ankama_id', 'stat_name', 'int_minimum', 'int_maximum', 'value', 'formatted'])]
+#[Fillable(['catalog_item_id', 'position', 'stat_ankama_id', 'stat_name', 'int_minimum', 'int_maximum', 'value', 'formatted', 'is_active'])]
 class CatalogItemEffect extends Model
 {
     public $timestamps = false;
+
+    /** @return array<string, string> */
+    protected function casts(): array
+    {
+        return ['is_active' => 'boolean'];
+    }
 }

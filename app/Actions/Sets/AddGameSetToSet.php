@@ -4,6 +4,7 @@ namespace App\Actions\Sets;
 
 use App\Domain\Sets\Exceptions\NothingToAdd;
 use App\Domain\Shared\Exceptions\RuleViolation;
+use App\Domain\Stats\Events\EquipmentSetChanged;
 use App\Models\EquipmentSet;
 use App\Models\GameSet;
 use App\Models\User;
@@ -23,13 +24,13 @@ class AddGameSetToSet
      */
     public function handle(EquipmentSet $set, GameSet $gameSet, ?User $actor = null): array
     {
-        return DB::transaction(function () use ($set, $gameSet, $actor) {
+        $result = DB::transaction(function () use ($set, $gameSet, $actor) {
             $added = [];
             $skipped = [];
 
             foreach ($gameSet->items()->get() as $piece) {
                 try {
-                    $this->addItem->handle($set, $piece, $actor);
+                    $this->addItem->handle($set, $piece, $actor, notify: false);
                     $added[] = $piece->name;
                 } catch (RuleViolation $e) {
                     $skipped[] = ['name' => $piece->name, 'reason' => $e->getMessage()];
@@ -42,5 +43,9 @@ class AddGameSetToSet
 
             return ['added' => $added, 'skipped' => $skipped];
         });
+
+        event(new EquipmentSetChanged($set->id, 'panoplie.added'));
+
+        return $result;
     }
 }
