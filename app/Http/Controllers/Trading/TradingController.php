@@ -45,7 +45,7 @@ class TradingController extends Controller
 
     public function itemSearch(Request $request, SearchTradableItems $search): JsonResponse
     {
-        $items = $search->handle((string) $request->query('q', ''))
+        $items = $search->handle((string) $request->query('q', ''), $request->query('slot') === null ? null : (string) $request->query('slot'))
             ->map(fn (CatalogItem $item) => [
                 'key' => ItemKey::for($item->id, $item->name),
                 'name' => $item->name,

@@ -22,18 +22,18 @@
 
 ## Ce que fait l'application
 
-| Domaine | Fonctions |
-|---|---|
-| **Personnages et ensembles** | Fiches personnage (nom, classe, serveur), plusieurs ensembles d'équipement renommables par personnage, lignes pré-remplies (9 équipements, familier ou monture, 6 Dofus). |
-| **Suivi des dépenses** | Statut de chaque item (à acheter, acheté, équipé, en vente, vendu), prix d'achat, prix de vente théorique, **taxe HDV** payée à chaque mise en vente, coût net réalisé et projeté, historique complet de chaque item, transfert d'un item entre personnages du même serveur. |
-| **Catalogue du jeu** | Tous les équipements, familiers, montures et Dofus (plus de 4 000), les ressources et les 961 panoplies, copiés en local. Recherche sans accents, filtres par niveau, emplacement, type, panoplie et caractéristique, comparaison de 2 à 4 items. |
-| **Statistiques d'ensemble** | Totaux par caractéristique (base, parchemins, items, bonus de panoplie), niveau requis calculé, contraintes d'équipement non respectées, historique des totaux, comparaison d'ensembles. |
-| **Achats à venir** | Prochains achats classés, budget de simulation, reste à financer, ventes à surveiller, dépenses par mois. |
-| **Négoce HDV** | Achats en stock au prix de revient moyen pondéré, mises en vente, remises en vente, ventes et retraits, historique de prix par serveur. |
-| **Production par métier** | Plans de fabrication issus des recettes du catalogue, coût selon la source de prix choisie, ressources achetées, récoltées ou mixtes, liste de courses, comparaison « acheter ou fabriquer ». |
-| **Rentabilité** | Marge nette après taxe, seuil de rentabilité, sensibilité à ±10 %, voyant rentable / limite / déficitaire, classement des recettes et des opérations, vue économique mensuelle. |
-| **Import et export** | Import d'un tableur de stuff (CSV) avec aperçu éditable, export CSV d'un ensemble ou d'un personnage. |
-| **Administration** | Rôles administrateur et joueur, gestion des utilisateurs et des référentiels, état de la synchronisation du catalogue, corbeille avec restauration pendant 30 jours. |
+| Domaine                      | Fonctions                                                                                                                                                                                                                                                                    |
+| ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Personnages et ensembles** | Fiches personnage (nom, classe, serveur), plusieurs ensembles d'équipement renommables par personnage, lignes pré-remplies (9 équipements, familier ou monture, 6 Dofus).                                                                                                    |
+| **Suivi des dépenses**       | Statut de chaque item (à acheter, acheté, équipé, en vente, vendu), prix d'achat, prix de vente théorique, **taxe HDV** payée à chaque mise en vente, coût net réalisé et projeté, historique complet de chaque item, transfert d'un item entre personnages du même serveur. |
+| **Catalogue du jeu**         | Tous les équipements, familiers, montures et Dofus (plus de 4 000), les ressources et les 961 panoplies, copiés en local. Recherche sans accents, filtres par niveau, emplacement, type, panoplie et caractéristique, comparaison de 2 à 4 items.                            |
+| **Statistiques d'ensemble**  | Totaux par caractéristique (base, parchemins, items, bonus de panoplie), niveau requis calculé, contraintes d'équipement non respectées, historique des totaux, comparaison d'ensembles.                                                                                     |
+| **Achats à venir**           | Prochains achats classés, budget de simulation, reste à financer, ventes à surveiller, dépenses par mois.                                                                                                                                                                    |
+| **Négoce HDV**               | Achats en stock au prix de revient moyen pondéré, mises en vente, remises en vente, ventes et retraits, historique de prix par serveur.                                                                                                                                      |
+| **Production par métier**    | Plans de fabrication issus des recettes du catalogue, coût selon la source de prix choisie, ressources achetées, récoltées ou mixtes, liste de courses, comparaison « acheter ou fabriquer ».                                                                                |
+| **Rentabilité**              | Marge nette après taxe, seuil de rentabilité, sensibilité à ±10 %, voyant rentable / limite / déficitaire, classement des recettes et des opérations, vue économique mensuelle.                                                                                              |
+| **Import et export**         | Import d'un tableur de stuff (CSV) avec aperçu éditable, export CSV d'un ensemble ou d'un personnage.                                                                                                                                                                        |
+| **Administration**           | Rôles administrateur et joueur, gestion des utilisateurs et des référentiels, état de la synchronisation du catalogue, corbeille avec restauration pendant 30 jours.                                                                                                         |
 
 ## Installation
 
@@ -109,11 +109,12 @@ Le dépôt fournit un `compose.yaml` Sail (PHP, MySQL, Redis, Mailpit). Cette vo
 - Lance un worker de file d'attente supervisé : `php artisan queue:work`.
 - Ajoute la tâche planifiée Laravel à cron :
 
-  ```cron
-  * * * * * cd /chemin/vers/enuledger && php artisan schedule:run >> /dev/null 2>&1
-  ```
+    ```cron
+    * * * * * cd /chemin/vers/enuledger && php artisan schedule:run >> /dev/null 2>&1
+    ```
 
-  Elle exécute chaque jour `trash:purge` à 4 h 30 et `catalog:sync` à 5 h.
+    Elle exécute chaque jour `trash:purge` à 4 h 30 et `catalog:sync` à 5 h.
+
 - Choisis une base (MySQL ou PostgreSQL) et un cache atomique (Redis recommandé) si plusieurs processus tournent : le limiteur de débit de l'API partage ses compteurs dans le cache.
 - Règle `APP_ENV=production`, `APP_DEBUG=false` et une vraie `APP_URL`.
 
@@ -122,11 +123,12 @@ Le dépôt fournit un `compose.yaml` Sail (PHP, MySQL, Redis, Mailpit). Cette vo
 1. Ouvre l'application et **crée un compte** (« Sign up »). La double authentification et les passkeys sont disponibles dans les paramètres.
 2. Donne-toi le **rôle administrateur** (nécessaire pour la section Administration) :
 
-   ```bash
-   php artisan user:make-admin ton@email.test
-   ```
+    ```bash
+    php artisan user:make-admin ton@email.test
+    ```
 
-   `--revoke` retire le rôle. Le dernier administrateur ne peut pas être rétrogradé.
+    `--revoke` retire le rôle. Le dernier administrateur ne peut pas être rétrogradé.
+
 3. Vérifie le catalogue dans **Administration → Catalogue (API)** : version du jeu, nombre d'objets, historique des synchronisations et usage de l'API.
 4. Règle ta **taxe HDV** et tes seuils de rentabilité dans **Paramètres → Économie** (la taxe est de 2 % par défaut).
 
@@ -226,17 +228,17 @@ Supprimer un personnage ou un ensemble le place dans la **Corbeille**, où il re
 
 Tout se règle dans `.env` (voir `.env.example`). Les variables propres à EnuLedger concernent le catalogue :
 
-| Variable | Défaut | Rôle |
-|---|---|---|
-| `CATALOG_API_URL` | `https://api.dofusdu.de` | Adresse de l'API de données. Peut pointer vers une instance auto-hébergée ([doduapi](https://github.com/dofusdude/doduapi)). |
-| `CATALOG_GAME` | `dofus3` | Jeu ciblé. |
-| `CATALOG_LANGUAGE` | `fr` | Langue des données. |
-| `CATALOG_USER_AGENT` | `catalog-sync/1.0` | Nom du client. Générique : aucune donnée personnelle n'est envoyée. |
-| `CATALOG_TIMEOUT` | `180` | Délai maximal d'un téléchargement, en secondes (les équipements pèsent environ 8 Mo). |
-| `CATALOG_LIMIT_PER_SECOND` / `_PER_MINUTE` / `_PER_HOUR` / `_PER_DAY` | `2` / `60` / `1000` / `5000` | Limiteur de débit partagé par tous les processus. |
-| `CATALOG_MAX_CONCURRENT` | `2` | Appels simultanés maximum. |
-| `CATALOG_LIMITER_CACHE` | *(cache par défaut)* | Magasin de cache des compteurs du limiteur. |
-| `CATALOG_IMAGE_DISK` | `local` | Disque de stockage des images téléchargées. |
+| Variable                                                              | Défaut                       | Rôle                                                                                                                         |
+| --------------------------------------------------------------------- | ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `CATALOG_API_URL`                                                     | `https://api.dofusdu.de`     | Adresse de l'API de données. Peut pointer vers une instance auto-hébergée ([doduapi](https://github.com/dofusdude/doduapi)). |
+| `CATALOG_GAME`                                                        | `dofus3`                     | Jeu ciblé.                                                                                                                   |
+| `CATALOG_LANGUAGE`                                                    | `fr`                         | Langue des données.                                                                                                          |
+| `CATALOG_USER_AGENT`                                                  | `catalog-sync/1.0`           | Nom du client. Générique : aucune donnée personnelle n'est envoyée.                                                          |
+| `CATALOG_TIMEOUT`                                                     | `180`                        | Délai maximal d'un téléchargement, en secondes (les équipements pèsent environ 8 Mo).                                        |
+| `CATALOG_LIMIT_PER_SECOND` / `_PER_MINUTE` / `_PER_HOUR` / `_PER_DAY` | `2` / `60` / `1000` / `5000` | Limiteur de débit partagé par tous les processus.                                                                            |
+| `CATALOG_MAX_CONCURRENT`                                              | `2`                          | Appels simultanés maximum.                                                                                                   |
+| `CATALOG_LIMITER_CACHE`                                               | _(cache par défaut)_         | Magasin de cache des compteurs du limiteur.                                                                                  |
+| `CATALOG_IMAGE_DISK`                                                  | `local`                      | Disque de stockage des images téléchargées.                                                                                  |
 
 Le limiteur ne perd jamais une demande bloquée : la synchronisation attend que la fenêtre se rouvre, les téléchargements d'images sont remis en file. Une réponse 429 de l'API (ou un `Retry-After`) suspend tous les appels, et plusieurs erreurs consécutives ouvrent un coupe-circuit de quelques minutes. Si l'API est indisponible, l'application continue de fonctionner avec les données locales.
 
@@ -244,17 +246,17 @@ Les réglages par utilisateur (taxe HDV, seuils de rentabilité, ancienneté des
 
 ## Commandes utiles
 
-| Commande | Rôle |
-|---|---|
-| `composer dev` | Serveur, file d'attente, journaux et Vite. |
-| `php artisan schedule:work` | Tâches planifiées en local. |
-| `php artisan catalog:sync [--force]` | Copie ou met à jour le catalogue du jeu. |
+| Commande                                                                             | Rôle                                                                                                                                  |
+| ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `composer dev`                                                                       | Serveur, file d'attente, journaux et Vite.                                                                                            |
+| `php artisan schedule:work`                                                          | Tâches planifiées en local.                                                                                                           |
+| `php artisan catalog:sync [--force]`                                                 | Copie ou met à jour le catalogue du jeu.                                                                                              |
 | `php artisan catalog:images [--category= --set= --min-level= --max-level= --limit=]` | Télécharge les images du catalogue en local (sinon elles arrivent à la demande via la file d'attente). Reprend où elle s'est arrêtée. |
-| `php artisan user:make-admin <email> [--revoke]` | Donne ou retire le rôle administrateur. |
-| `php artisan trash:purge` | Supprime définitivement ce qui est dans la corbeille depuis plus de 30 jours. |
-| `php artisan db:seed --class=ReferenceDataSeeder` | Recrée les classes, serveurs et emplacements manquants. |
-| `php artisan queue:work` | Traite la file (images du catalogue, synchronisation lancée depuis l'administration). |
-| `php artisan wayfinder:generate --with-form` | Régénère les helpers de routes TypeScript après un changement de route. |
+| `php artisan user:make-admin <email> [--revoke]`                                     | Donne ou retire le rôle administrateur.                                                                                               |
+| `php artisan trash:purge`                                                            | Supprime définitivement ce qui est dans la corbeille depuis plus de 30 jours.                                                         |
+| `php artisan db:seed --class=ReferenceDataSeeder`                                    | Recrée les classes, serveurs et emplacements manquants.                                                                               |
+| `php artisan queue:work`                                                             | Traite la file (images du catalogue, synchronisation lancée depuis l'administration).                                                 |
+| `php artisan wayfinder:generate --with-form`                                         | Régénère les helpers de routes TypeScript après un changement de route.                                                               |
 
 ## Architecture
 
@@ -262,13 +264,13 @@ EnuLedger est une application **Laravel 13** avec un frontend **React 19 / TypeS
 
 **Backend, en architecture hexagonale.** Les contrôleurs ne font qu'orchestrer : ils autorisent, appellent une action et renvoient la réponse. Les règles métier vivent ailleurs.
 
-| Dossier | Contenu |
-|---|---|
-| `app/Actions/<Domaine>` | Un cas d'usage par classe (`handle()`), par exemple `app/Actions/Characters`, `Sets`, `Trading`, `Production`. |
-| `app/Domain/<Domaine>` | Logique pure sans framework (calculs, machine à statuts, formules), **ports** (interfaces), objets de valeur et exceptions métier. |
-| `app/Infrastructure` | **Adaptateurs** : persistance Eloquent, client de l'API du catalogue, limiteur de débit, coupe-circuit. Les liaisons port → adaptateur sont dans les `*ServiceProvider`. |
-| `app/Http` | Contrôleurs minces, Form Requests (validation de forme seulement), ressources. |
-| `app/Models` | Modèles Eloquent. |
+| Dossier                 | Contenu                                                                                                                                                                  |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `app/Actions/<Domaine>` | Un cas d'usage par classe (`handle()`), par exemple `app/Actions/Characters`, `Sets`, `Trading`, `Production`.                                                           |
+| `app/Domain/<Domaine>`  | Logique pure sans framework (calculs, machine à statuts, formules), **ports** (interfaces), objets de valeur et exceptions métier.                                       |
+| `app/Infrastructure`    | **Adaptateurs** : persistance Eloquent, client de l'API du catalogue, limiteur de débit, coupe-circuit. Les liaisons port → adaptateur sont dans les `*ServiceProvider`. |
+| `app/Http`              | Contrôleurs minces, Form Requests (validation de forme seulement), ressources.                                                                                           |
+| `app/Models`            | Modèles Eloquent.                                                                                                                                                        |
 
 Quelques règles qui structurent le code :
 
