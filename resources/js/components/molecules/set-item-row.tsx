@@ -1,5 +1,6 @@
 import { Link } from '@inertiajs/react';
 import { ArrowRightLeft, History, Search, Trash2 } from 'lucide-react';
+import ConstraintBadge from '@/components/atoms/constraint-badge';
 import ItemImage from '@/components/atoms/item-image';
 import KamasInput from '@/components/molecules/kamas-input';
 import PrioritySelect from '@/components/molecules/priority-select';
@@ -16,22 +17,30 @@ import {
     useSetItemActions,
 } from '@/domain/sets';
 import type { SetItem } from '@/domain/sets';
+import type { ConstraintResult } from '@/domain/stats';
 
 export default function SetItemRow({
     setId,
     item,
     onShowHistory,
     onTransfer,
+    constraints = [],
 }: {
     setId: number;
     item: SetItem;
     onShowHistory: (item: SetItem) => void;
     onTransfer: (item: SetItem) => void;
+    /** Conditions of this line that are not satisfied or could not be evaluated. */
+    constraints?: ConstraintResult[];
 }) {
     const { save, remove } = useSetItemActions(item.id);
 
     return (
-        <tr className="border-t" data-test="set-item-row">
+        <tr
+            id={`item-${item.id}`}
+            className="scroll-mt-20 border-t"
+            data-test="set-item-row"
+        >
             <td className="px-2 py-1.5">
                 <div className="flex items-center gap-2">
                     {item.catalogItemId !== null && item.imageUrl && (
@@ -68,6 +77,12 @@ export default function SetItemRow({
                                 event.currentTarget.blur()
                             }
                         />
+
+                        {constraints.length > 0 && (
+                            <div className="mt-1">
+                                <ConstraintBadge results={constraints} />
+                            </div>
+                        )}
 
                         {isEmptyLine(item) && (
                             <Button

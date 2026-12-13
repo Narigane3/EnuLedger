@@ -5,6 +5,7 @@ import ItemHistoryDialog from '@/components/organisms/item-history-dialog';
 import TransferItemDialog from '@/components/organisms/transfer-item-dialog';
 import { groupBySlot } from '@/domain/sets';
 import type { SetItem, SlotInfo, TransferTarget } from '@/domain/sets';
+import type { ConstraintResult } from '@/domain/stats';
 
 const HEADERS = [
     'Équipement',
@@ -21,11 +22,14 @@ export default function SetItemTable({
     items,
     slots,
     transferTargets,
+    constraints = {},
 }: {
     setId: number;
     items: SetItem[];
     slots: SlotInfo[];
     transferTargets: TransferTarget[];
+    /** Unsatisfied conditions by line id (from the stats summary). */
+    constraints?: Record<number, ConstraintResult[]>;
 }) {
     const [historyItem, setHistoryItem] = useState<SetItem | null>(null);
     const [transferItem, setTransferItem] = useState<SetItem | null>(null);
@@ -75,6 +79,7 @@ export default function SetItemTable({
                                         item={item}
                                         onShowHistory={setHistoryItem}
                                         onTransfer={setTransferItem}
+                                        constraints={constraints[item.id]}
                                     />
                                 ))}
                             </tbody>
