@@ -39,6 +39,15 @@ interface CatalogQuery
      */
     public function findByAnkamaIds(string $category, array $ankamaIds): Collection;
 
+    /**
+     * @param  list<int>  $ids
+     * @return Collection<int, CatalogItem> active items with type, slot, set and effects loaded, keyed by id
+     */
+    public function findManyItems(array $ids): Collection;
+
+    /** @return Collection<int, CatalogItem> active pieces of a set, by slot order then level, with type and slot */
+    public function setPiecesBySlot(GameSet $set): Collection;
+
     /** @return Collection<int, CatalogItem> active pieces of a set, by level then name */
     public function setPieces(GameSet $set): Collection;
 }

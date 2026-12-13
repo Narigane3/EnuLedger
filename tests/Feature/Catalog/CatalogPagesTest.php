@@ -45,7 +45,7 @@ class CatalogPagesTest extends CatalogTestCase
                 ->component('catalog/index')
                 ->where('filters', [
                     'q' => null, 'level_min' => null, 'level_max' => null, 'slot' => null,
-                    'type' => null, 'set' => null, 'stats' => [], 'sort' => 'relevance',
+                    'type' => null, 'set' => null, 'stats' => [], 'sort' => 'relevance', 'for_set' => null,
                 ])
                 ->where('items.current_page', 1)
                 ->where('items.last_page', 2)
@@ -55,7 +55,7 @@ class CatalogPagesTest extends CatalogTestCase
                 ->where('items.to', 24)
                 ->has('items.data', 24)
                 ->has('items.data.0', fn (Assert $row) => $row
-                    ->hasAll(['id', 'name', 'level', 'type', 'slot', 'setName', 'imageUrl', 'effects']))
+                    ->hasAll(['id', 'name', 'level', 'type', 'slot', 'setName', 'imageUrl', 'effects', 'inTargetSet']))
                 ->has('options', fn (Assert $options) => $options
                     ->has('slots')->has('types')->has('stats')->has('sorts'))
                 ->where('selectedSet', null));

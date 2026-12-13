@@ -18,7 +18,7 @@ class EloquentSetItemRepository implements SetItemRepository
             ->orderBy('slots.sort_order')
             ->orderBy('set_items.position')
             ->select('set_items.*')
-            ->with('slot')
+            ->with(['slot', 'catalogItem'])
             ->get();
     }
 
@@ -42,6 +42,11 @@ class EloquentSetItemRepository implements SetItemRepository
     public function delete(SetItem $item): void
     {
         $item->delete();
+    }
+
+    public function hasCatalogItem(EquipmentSet $set, int $catalogItemId): bool
+    {
+        return $set->items()->where('catalog_item_id', $catalogItemId)->exists();
     }
 
     public function findEmptyLine(EquipmentSet $set, int $slotId): ?SetItem

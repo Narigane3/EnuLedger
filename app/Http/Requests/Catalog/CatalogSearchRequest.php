@@ -51,6 +51,12 @@ class CatalogSearchRequest extends FormRequest
         );
     }
 
+    /** The set being built from the catalogue (`for_set`), validated by the controller against the user's sets. */
+    public function forSetId(): ?int
+    {
+        return $this->number('for_set');
+    }
+
     private function text(string $key): ?string
     {
         $value = $this->query($key);

@@ -13,6 +13,7 @@ export type CatalogFilters = {
     set: number | null;
     stats: StatFilter[];
     sort: string | null;
+    for_set: number | null;
 };
 
 /** A stat filter row being edited: the minimum is text until it is a valid number. */
@@ -31,6 +32,8 @@ export type SearchState = {
     set: number | null;
     stats: StatFilterDraft[];
     sort: string | null;
+    /** Set the user is adding items to ("add to set" mode), kept across every filter change. */
+    forSet: number | null;
 };
 
 export type CatalogOptions = {
@@ -51,6 +54,7 @@ export type CatalogListItem = {
     setName: string | null;
     imageUrl: string;
     effects: string[];
+    inTargetSet?: boolean;
 };
 
 export type Paginated<T> = {
@@ -121,4 +125,69 @@ export type CatalogItemDetail = {
     conditionsText: string | null;
     recipe: CatalogRecipeLine[];
     set: CatalogSet | null;
+};
+
+/** A set of the user an item or a panoplie can be added to. */
+export type MySet = {
+    id: number;
+    name: string;
+    characterName: string;
+    serverName: string;
+};
+
+/** The set targeted by the "add to set" mode of the catalogue. */
+export type TargetSet = {
+    id: number;
+    name: string;
+    characterName: string;
+};
+
+export type CompareItem = {
+    id: number;
+    name: string;
+    level: number;
+    type: string | null;
+    slot: string | null;
+    imageUrl: string;
+    setName: string | null;
+};
+
+export type CompareValue = {
+    formatted: string;
+    value: number;
+};
+
+export type CompareRow = {
+    stat: string;
+    values: (CompareValue | null)[];
+    bestIndexes: number[];
+};
+
+export type CompareWeaponRow = {
+    label: string;
+    values: (string | null)[];
+};
+
+/** An item kept in the comparison tray (the name is only used to label the tray). */
+export type CompareSelectionItem = {
+    id: number;
+    name: string;
+};
+
+export type GameSetPiece = {
+    id: number;
+    name: string;
+    level: number;
+    type: string | null;
+    slot: string | null;
+    imageUrl: string;
+};
+
+export type GameSetDetail = {
+    id: number;
+    name: string;
+    level: number;
+    itemsCount: number;
+    bonuses: CatalogSetBonus[];
+    pieces: GameSetPiece[];
 };

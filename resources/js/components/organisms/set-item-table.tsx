@@ -71,6 +71,7 @@ export default function SetItemTable({
                                 {lines.map((item) => (
                                     <SetItemRow
                                         key={item.id}
+                                        setId={setId}
                                         item={item}
                                         onShowHistory={setHistoryItem}
                                         onTransfer={setTransferItem}

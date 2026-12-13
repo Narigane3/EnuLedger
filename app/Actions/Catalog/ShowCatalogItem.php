@@ -5,7 +5,7 @@ namespace App\Actions\Catalog;
 use App\Domain\Catalog\CatalogItemDetails;
 use App\Domain\Catalog\CatalogQuery;
 use App\Domain\Catalog\ConditionFormatter;
-use App\Models\GameSetBonus;
+use App\Domain\Catalog\SetBonuses;
 use Illuminate\Support\Collection;
 
 class ShowCatalogItem
@@ -26,7 +26,7 @@ class ShowCatalogItem
             $item,
             ConditionFormatter::format($item->conditions),
             $this->recipe($item->recipe ?? []),
-            $set === null ? [] : $this->bonuses($set->bonuses),
+            $set === null ? [] : SetBonuses::group($set->bonuses),
             $set === null ? new Collection : $this->catalog->setPieces($set),
         );
     }
@@ -57,21 +57,5 @@ class ShowCatalogItem
                 'catalogItemId' => $ingredient?->id,
             ];
         }, $recipe);
-    }
-
-    /**
-     * @param  Collection<int, GameSetBonus>  $bonuses
-     * @return array<int, array{pieces: int, effects: list<string>}>
-     */
-    private function bonuses(Collection $bonuses): array
-    {
-        return $bonuses->groupBy('pieces')
-            ->map(fn (Collection $group, $pieces) => [
-                'pieces' => (int) $pieces,
-                'effects' => array_values($group->map(fn (GameSetBonus $bonus) => $bonus->formatted)->all()),
-            ])
-            ->sortBy('pieces')
-            ->values()
-            ->all();
     }
 }

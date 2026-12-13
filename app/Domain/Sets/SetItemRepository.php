@@ -26,6 +26,8 @@ interface SetItemRepository
 
     public function delete(SetItem $item): void;
 
+    public function hasCatalogItem(EquipmentSet $set, int $catalogItemId): bool;
+
     /**
      * An untouched placeholder line of the slot (no name, "to buy", no price, no notes), if any.
      */

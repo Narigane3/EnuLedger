@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { index } from '@/routes/catalog';
 import {
     addStatFilter,
+    leaveTargetSet,
     removeStatFilter,
     resetFilters,
     stateFromFilters,
@@ -68,6 +69,7 @@ export function useCatalogSearch(initial: CatalogFilters) {
         setType: (type: string | null) => change({ ...state, type }),
         setSort: (sort: string | null) => change({ ...state, sort }),
         clearSet: () => change({ ...state, set: null }),
+        leaveTargetSet: () => change(leaveTargetSet(state)),
         addStat: () => setState(addStatFilter(state)),
         updateStat: (position: number, patch: Partial<StatFilterDraft>) =>
             change(updateStatFilter(state, position, patch), 'min' in patch),

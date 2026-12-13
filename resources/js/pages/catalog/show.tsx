@@ -3,15 +3,24 @@ import ItemImage from '@/components/atoms/item-image';
 import LevelBadge from '@/components/atoms/level-badge';
 import Tag from '@/components/atoms/tag';
 import Heading from '@/components/heading';
+import AddToSetMenu from '@/components/organisms/add-to-set-menu';
+import CompareToggle from '@/components/molecules/compare-toggle';
+import CompareTray from '@/components/organisms/compare-tray';
 import ItemEffectsList from '@/components/organisms/item-effects-list';
 import RecipeList from '@/components/organisms/recipe-list';
 import SetBonusesPanel from '@/components/organisms/set-bonuses-panel';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { weaponSummary } from '@/domain/catalog';
-import type { CatalogItemDetail } from '@/domain/catalog';
+import type { CatalogItemDetail, MySet } from '@/domain/catalog';
 import { index, show } from '@/routes/catalog';
 
-export default function CatalogShow({ item }: { item: CatalogItemDetail }) {
+export default function CatalogShow({
+    item,
+    mySets,
+}: {
+    item: CatalogItemDetail;
+    mySets: MySet[];
+}) {
     const weapon = item.weapon ? weaponSummary(item.weapon) : '';
 
     return (
@@ -34,6 +43,22 @@ export default function CatalogShow({ item }: { item: CatalogItemDetail }) {
                             <LevelBadge level={item.level} />
                             {item.type && <Tag>{item.type}</Tag>}
                             {item.slot && <Tag>{item.slot}</Tag>}
+                        </div>
+                        <div className="flex flex-wrap items-center gap-3">
+                            {item.category === 'equipment' && (
+                                <>
+                                    <AddToSetMenu
+                                        kind="item"
+                                        id={item.id}
+                                        mySets={mySets}
+                                        size="default"
+                                    />
+                                    <CompareToggle
+                                        id={item.id}
+                                        name={item.name}
+                                    />
+                                </>
+                            )}
                         </div>
                     </div>
                 </div>
@@ -85,11 +110,16 @@ export default function CatalogShow({ item }: { item: CatalogItemDetail }) {
                                 <CardTitle>{item.set.name}</CardTitle>
                             </CardHeader>
                             <CardContent>
-                                <SetBonusesPanel set={item.set} />
+                                <SetBonusesPanel
+                                    set={item.set}
+                                    mySets={mySets}
+                                />
                             </CardContent>
                         </Card>
                     )}
                 </div>
+
+                <CompareTray />
             </div>
         </>
     );
