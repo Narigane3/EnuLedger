@@ -22,6 +22,7 @@ use App\Http\Controllers\Sets\SetItemController;
 use App\Http\Controllers\Sets\SetItemHistoryController;
 use App\Http\Controllers\Sets\SetItemTransferController;
 use App\Http\Controllers\Sets\SetStatsController;
+use App\Http\Controllers\Trading\TradingController;
 use App\Http\Controllers\Trash\TrashController;
 use Illuminate\Support\Facades\Route;
 
@@ -45,6 +46,18 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('characters/{character}/import', [StuffImportController::class, 'store'])->name('characters.import.store');
     Route::get('characters/{character}/export', CharacterExportController::class)->name('characters.export');
     Route::get('sets/{equipmentSet}/export', SetExportController::class)->name('sets.export');
+
+    Route::prefix('trading')->name('trading.')->group(function () {
+        Route::get('/', [TradingController::class, 'index'])->name('index');
+        Route::get('item-search', [TradingController::class, 'itemSearch'])->name('item-search');
+        Route::post('purchases', [TradingController::class, 'purchase'])->name('purchases.store');
+        Route::post('prices', [TradingController::class, 'observe'])->name('prices.store');
+        Route::post('orders', [TradingController::class, 'list'])->name('orders.store');
+        Route::patch('orders/{order}/relist', [TradingController::class, 'relist'])->whereNumber('order')->name('orders.relist');
+        Route::post('orders/{order}/sell', [TradingController::class, 'sell'])->whereNumber('order')->name('orders.sell');
+        Route::post('orders/{order}/withdraw', [TradingController::class, 'withdraw'])->whereNumber('order')->name('orders.withdraw');
+        Route::get('items/{itemKey}', [TradingController::class, 'history'])->where('itemKey', '[a-z]:[^/]+')->name('items.history');
+    });
 
     Route::get('trash', [TrashController::class, 'index'])->name('trash.index');
     Route::post('trash/characters/{id}/restore', [TrashController::class, 'restoreCharacter'])->whereNumber('id')->name('trash.characters.restore');
