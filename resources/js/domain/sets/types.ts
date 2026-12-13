@@ -39,7 +39,18 @@ export type ItemEventType =
     | 'listed'
     | 'relisted'
     | 'sold'
-    | 'withdrawn';
+    | 'withdrawn'
+    | 'transferred';
+
+export type ItemEventMeta = {
+    field?: string;
+    from?: number | null;
+    to?: number | null;
+    from_character?: string;
+    to_character?: string;
+    from_set?: string;
+    to_set?: string;
+};
 
 export type ItemEvent = {
     id: number;
@@ -47,7 +58,7 @@ export type ItemEvent = {
     from: ItemStatus | null;
     to: ItemStatus | null;
     amount: number | null;
-    meta: { field?: string; from?: number | null; to?: number | null } | null;
+    meta: ItemEventMeta | null;
     note: string | null;
     occurredAt: string;
 };
@@ -64,4 +75,18 @@ export type SetItemField =
 export type SlotGroup = {
     slot: SetItem['slot'];
     items: SetItem[];
+};
+
+/** A set an item can be transferred to (same user, same server). */
+export type TransferTarget = {
+    id: number;
+    name: string;
+    characterId: number;
+    characterName: string;
+};
+
+export type TransferTargetGroup = {
+    characterId: number;
+    characterName: string;
+    targets: TransferTarget[];
 };

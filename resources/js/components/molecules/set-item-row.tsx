@@ -1,18 +1,24 @@
-import { History, Trash2 } from 'lucide-react';
+import { ArrowRightLeft, History, Trash2 } from 'lucide-react';
 import KamasInput from '@/components/molecules/kamas-input';
 import PrioritySelect from '@/components/molecules/priority-select';
 import StatusSelect from '@/components/molecules/status-select';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { ITEM_NAME_MAX_LENGTH, useSetItemActions } from '@/domain/sets';
+import {
+    isTransferable,
+    ITEM_NAME_MAX_LENGTH,
+    useSetItemActions,
+} from '@/domain/sets';
 import type { SetItem } from '@/domain/sets';
 
 export default function SetItemRow({
     item,
     onShowHistory,
+    onTransfer,
 }: {
     item: SetItem;
     onShowHistory: (item: SetItem) => void;
+    onTransfer: (item: SetItem) => void;
 }) {
     const { save, remove } = useSetItemActions(item.id);
 
@@ -80,6 +86,17 @@ export default function SetItemRow({
                 >
                     <History />
                 </Button>
+                {isTransferable(item) && (
+                    <Button
+                        variant="ghost"
+                        size="icon"
+                        aria-label="Transférer"
+                        data-test="transfer-item"
+                        onClick={() => onTransfer(item)}
+                    >
+                        <ArrowRightLeft />
+                    </Button>
+                )}
                 <Button
                     variant="ghost"
                     size="icon"
