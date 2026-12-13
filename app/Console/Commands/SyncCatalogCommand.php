@@ -3,6 +3,7 @@
 namespace App\Console\Commands;
 
 use App\Actions\Catalog\SyncCatalog;
+use App\Models\Slot;
 use Illuminate\Console\Command;
 use Throwable;
 
@@ -16,6 +17,10 @@ class SyncCatalogCommand extends Command
     {
         // The whole dataset (about 8 MB of JSON) is decoded in memory.
         ini_set('memory_limit', '1G');
+
+        if (Slot::query()->doesntExist()) {
+            $this->warn('Aucun emplacement d\'équipement en base : lance d\'abord `php artisan db:seed --class=ReferenceDataSeeder`, sinon aucun objet ne pourra être ajouté à un ensemble.');
+        }
 
         try {
             $result = $sync->handle((bool) $this->option('force'));
