@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Sets;
 
+use App\Actions\Economy\ComputeSetLedger;
 use App\Actions\Sets\CreateEquipmentSet;
 use App\Actions\Sets\DeleteEquipmentSet;
 use App\Actions\Sets\ListTransferTargets;
@@ -38,7 +39,7 @@ class EquipmentSetController extends Controller
         return to_route('sets.show', $set);
     }
 
-    public function show(EquipmentSet $equipmentSet, ShowEquipmentSet $showSet, ListTransferTargets $transferTargets): Response
+    public function show(EquipmentSet $equipmentSet, ShowEquipmentSet $showSet, ListTransferTargets $transferTargets, ComputeSetLedger $setLedger): Response
     {
         Gate::authorize('view', $equipmentSet);
 
@@ -49,6 +50,7 @@ class EquipmentSetController extends Controller
             'character' => CharacterResource::make($equipmentSet->character)->resolve(),
             'set' => EquipmentSetResource::make($equipmentSet)->resolve(),
             'items' => SetItemResource::collection($page['items'])->resolve(),
+            'ledger' => $setLedger->handle($equipmentSet)->toArray(),
             'transferTargets' => $transferTargets->handle($equipmentSet)
                 ->map(fn (EquipmentSet $target) => [
                     'id' => $target->id,

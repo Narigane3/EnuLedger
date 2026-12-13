@@ -6,6 +6,7 @@ use App\Actions\Characters\CreateCharacter;
 use App\Actions\Characters\DeleteCharacter;
 use App\Actions\Characters\ListCharacters;
 use App\Actions\Characters\UpdateCharacter;
+use App\Actions\Economy\ComputeCharacterLedger;
 use App\Actions\References\ListCharacterReferences;
 use App\Actions\Sets\ListEquipmentSets;
 use App\Http\Controllers\Controller;
@@ -46,13 +47,17 @@ class CharacterController extends Controller
         return to_route('characters.show', $character);
     }
 
-    public function show(Character $character, ListEquipmentSets $listSets): Response
+    public function show(Character $character, ListEquipmentSets $listSets, ComputeCharacterLedger $characterLedger): Response
     {
         Gate::authorize('view', $character);
+
+        $ledger = $characterLedger->handle($character);
 
         return Inertia::render('characters/show', [
             'character' => CharacterResource::make($character->load(['breedClass', 'server']))->resolve(),
             'sets' => EquipmentSetResource::collection($listSets->handle($character))->resolve(),
+            'ledger' => $ledger['total']->toArray(),
+            'setLedgers' => collect($ledger['sets'])->map(fn ($totals, $setId) => ['setId' => $setId, ...$totals->toArray()])->values()->all(),
         ]);
     }
 
