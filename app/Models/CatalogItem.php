@@ -2,7 +2,9 @@
 
 namespace App\Models;
 
+use Database\Factories\CatalogItemFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -34,6 +36,9 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 #[Fillable(['ankama_id', 'category', 'name', 'search_name', 'level', 'catalog_type_id', 'slot_id', 'game_set_id', 'description', 'is_weapon', 'pods', 'weapon', 'conditions', 'recipe', 'image_url', 'image_path', 'synced_version', 'is_active'])]
 class CatalogItem extends Model
 {
+    /** @use HasFactory<CatalogItemFactory> */
+    use HasFactory;
+
     /** @return array<string, string> */
     protected function casts(): array
     {

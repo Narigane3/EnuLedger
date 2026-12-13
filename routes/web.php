@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\Catalog\CatalogController;
+use App\Http\Controllers\Catalog\CatalogImageController;
 use App\Http\Controllers\Characters\CharacterController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Sets\EquipmentSetController;
@@ -15,6 +17,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('dashboard', DashboardController::class)->name('dashboard');
 
     Route::resource('characters', CharacterController::class);
+
+    Route::get('catalog', [CatalogController::class, 'index'])->name('catalog.index');
+    Route::get('catalog/sets', [CatalogController::class, 'sets'])->name('catalog.sets');
+    Route::get('catalog/{catalogItem}', [CatalogController::class, 'show'])->whereNumber('catalogItem')->name('catalog.show');
+    Route::get('catalog/{catalogItem}/image', CatalogImageController::class)->whereNumber('catalogItem')->name('catalog.image');
 
     Route::post('characters/{character}/sets', [EquipmentSetController::class, 'store'])->name('characters.sets.store');
     Route::get('sets/{equipmentSet}', [EquipmentSetController::class, 'show'])->name('sets.show');
