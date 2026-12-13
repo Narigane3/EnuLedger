@@ -3,6 +3,7 @@ import IncompleteBadge from '@/components/atoms/incomplete-badge';
 import ItemImage from '@/components/atoms/item-image';
 import KamasText from '@/components/atoms/kamas-text';
 import PlanStatusBadge from '@/components/atoms/plan-status-badge';
+import VerdictLight from '@/components/atoms/verdict-light';
 import { Button } from '@/components/ui/button';
 import { formatDate } from '@/domain/production';
 import type { PlanSummary } from '@/domain/production';
@@ -33,6 +34,7 @@ export default function PlanList({ plans }: { plans: PlanSummary[] }) {
                         <th className="px-3 py-2 text-right">Quantité</th>
                         <th className="px-3 py-2 text-right">Coût unitaire</th>
                         <th className="px-3 py-2 text-right">Prix attendu</th>
+                        <th className="px-3 py-2">Rentabilité</th>
                         <th className="px-3 py-2">État</th>
                         <th className="px-3 py-2">Mis à jour</th>
                     </tr>
@@ -63,6 +65,9 @@ export default function PlanList({ plans }: { plans: PlanSummary[] }) {
                             </td>
                             <td className="px-3 py-2 text-right">
                                 <KamasText value={plan.expectedUnitPrice} />
+                            </td>
+                            <td className="px-3 py-2">
+                                <VerdictLight verdict={plan.verdict} />
                             </td>
                             <td className="px-3 py-2">
                                 <PlanStatusBadge status={plan.status} />

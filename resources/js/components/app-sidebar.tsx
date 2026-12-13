@@ -7,7 +7,9 @@ import {
     FolderGit2,
     LayoutGrid,
     ListChecks,
+    ListOrdered,
     Search,
+    TrendingUp,
     ShoppingCart,
     Trash2,
     Users,
@@ -33,6 +35,10 @@ import { index as adminUsersIndex } from '@/routes/admin/users';
 import { index as catalogIndex } from '@/routes/catalog';
 import { index as charactersIndex } from '@/routes/characters';
 import { index as productionIndex } from '@/routes/production';
+import {
+    overview as economyOverview,
+    rankings as economyRankings,
+} from '@/routes/economy';
 import { index as purchasesIndex } from '@/routes/purchases';
 import { index as tradingIndex } from '@/routes/trading';
 import { index as trashIndex } from '@/routes/trash';
@@ -73,6 +79,19 @@ const mainNavItems: NavItem[] = [
         title: 'Corbeille',
         href: trashIndex(),
         icon: Trash2,
+    },
+];
+
+const economyNavItems: NavItem[] = [
+    {
+        title: 'Aperçu',
+        href: economyOverview(),
+        icon: TrendingUp,
+    },
+    {
+        title: 'Classements',
+        href: economyRankings(),
+        icon: ListOrdered,
     },
 ];
 
@@ -125,6 +144,7 @@ export function AppSidebar() {
 
             <SidebarContent>
                 <NavMain items={mainNavItems} />
+                <NavMain items={economyNavItems} label="Économie" />
                 {auth.user.isAdmin && (
                     <NavMain items={adminNavItems} label="Administration" />
                 )}

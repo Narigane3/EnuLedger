@@ -1,3 +1,5 @@
+import type { Verdict } from '@/domain/profitability';
+
 export type Reference = { id: number; name: string };
 
 export type PurchaseSource = 'hdv' | 'craft' | 'harvest' | 'other';
@@ -29,6 +31,8 @@ export type MarketOrder = {
     theoreticalNet: number;
     listedAt: string;
     daysListed: number | null;
+    /** Traffic light of the (theoretical) margin of this order. */
+    verdict?: Verdict;
 };
 
 export type ClosedOrderStatus = 'sold' | 'withdrawn';
@@ -47,6 +51,7 @@ export type ClosedOrder = {
     marginPercent: number | null;
     resolvedAt: string;
     daysToSell: number | null;
+    verdict?: Verdict;
 };
 
 export type TradingSummary = {

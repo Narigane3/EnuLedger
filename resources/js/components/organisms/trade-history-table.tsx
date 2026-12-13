@@ -1,5 +1,6 @@
 import OrderStatusBadge from '@/components/atoms/order-status-badge';
 import ProfitAmount from '@/components/atoms/profit-amount';
+import VerdictLight from '@/components/atoms/verdict-light';
 import { formatKamas } from '@/domain/sets';
 import { describeLots, describeMargin, formatDate } from '@/domain/trading';
 import type { ClosedOrder } from '@/domain/trading';
@@ -29,6 +30,7 @@ export default function TradeHistoryTable({
                         <th className="p-2 text-right">Taxes</th>
                         <th className="p-2 text-right">Marge nette</th>
                         <th className="p-2 text-right">Marge %</th>
+                        <th className="p-2">Rentabilité</th>
                         <th className="p-2 text-right">Délai</th>
                         <th className="p-2 text-right">Date</th>
                     </tr>
@@ -56,6 +58,9 @@ export default function TradeHistoryTable({
                             </td>
                             <td className="p-2 text-right tabular-nums">
                                 {describeMargin(order.marginPercent)}
+                            </td>
+                            <td className="p-2">
+                                <VerdictLight verdict={order.verdict} />
                             </td>
                             <td className="p-2 text-right text-muted-foreground tabular-nums">
                                 {order.daysToSell === null

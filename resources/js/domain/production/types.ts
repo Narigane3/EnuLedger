@@ -1,4 +1,5 @@
 import type { Paginated } from '@/domain/catalog';
+import type { Verdict as ProfitVerdict } from '@/domain/profitability';
 
 export type Reference = { id: number; name: string };
 
@@ -22,6 +23,8 @@ export type PlanSummary = {
     expectedUnitPrice: number | null;
     status: PlanStatus;
     updatedAt: string;
+    /** Traffic light of the margin: 'unknown' while the expected price or a cost is missing. */
+    verdict?: ProfitVerdict;
 };
 
 export type RecipeItem = {
@@ -86,6 +89,10 @@ export type PlanLine = {
     stockQuantity: number;
     toBuy: number;
     toBuyCost: number | null;
+    /** Date of the price observation the unit price relies on (null for manual or stock prices). */
+    observedAt?: string | null;
+    /** The observation is older than the user's threshold. */
+    priceStale?: boolean;
 };
 
 export type PlanCost = {

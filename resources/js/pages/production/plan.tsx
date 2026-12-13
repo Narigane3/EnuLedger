@@ -8,8 +8,10 @@ import CompletePlanDialog from '@/components/organisms/complete-plan-dialog';
 import PlanCostSummary from '@/components/organisms/plan-cost-summary';
 import PlanForm from '@/components/organisms/plan-form';
 import PlanLinesTable from '@/components/organisms/plan-lines-table';
+import ProfitabilityPanel from '@/components/organisms/profitability-panel';
 import { deletePlan } from '@/domain/production';
 import type { Plan, PlanCost, PlanLine, Reference } from '@/domain/production';
+import type { Profitability } from '@/domain/profitability';
 import { index } from '@/routes/production';
 import { show } from '@/routes/production/plans';
 
@@ -17,10 +19,17 @@ type Props = {
     plan: Plan;
     lines: PlanLine[];
     cost: PlanCost;
+    profitability?: Profitability | null;
     servers: Reference[];
 };
 
-export default function ProductionPlan({ plan, lines, cost, servers }: Props) {
+export default function ProductionPlan({
+    plan,
+    lines,
+    cost,
+    profitability = null,
+    servers,
+}: Props) {
     return (
         <>
             <Head title={`Plan : ${plan.item.name}`} />
@@ -61,6 +70,8 @@ export default function ProductionPlan({ plan, lines, cost, servers }: Props) {
                 <PlanForm plan={plan} servers={servers} />
 
                 <PlanCostSummary cost={cost} serverId={plan.serverId} />
+
+                <ProfitabilityPanel profitability={profitability} />
 
                 <section className="space-y-3">
                     <h2 className="text-base font-semibold">Ingrédients</h2>

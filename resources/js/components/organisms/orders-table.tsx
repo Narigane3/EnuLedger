@@ -1,6 +1,7 @@
 import { Link } from '@inertiajs/react';
 import ItemImage from '@/components/atoms/item-image';
 import ProfitAmount from '@/components/atoms/profit-amount';
+import VerdictLight from '@/components/atoms/verdict-light';
 import OrderActions from '@/components/organisms/order-actions';
 import { Badge } from '@/components/ui/badge';
 import { formatKamas } from '@/domain/sets';
@@ -31,6 +32,9 @@ export default function OrdersTable({
         );
     }
 
+    // The traffic light only exists on pages whose backend computes it (price history).
+    const showVerdict = orders.some((order) => order.verdict !== undefined);
+
     return (
         <div className="overflow-x-auto rounded-lg border">
             <table className="w-full text-sm">
@@ -41,6 +45,7 @@ export default function OrdersTable({
                         <th className="p-2 text-right">Prix du lot</th>
                         <th className="p-2 text-right">Taxe payée</th>
                         <th className="p-2 text-right">Net théorique</th>
+                        {showVerdict && <th className="p-2">Rentabilité</th>}
                         <th className="p-2">Ancienneté</th>
                         {showActions && <th className="p-2" />}
                     </tr>
@@ -87,6 +92,11 @@ export default function OrdersTable({
                             <td className="p-2 text-right italic">
                                 <ProfitAmount net={order.theoreticalNet} />
                             </td>
+                            {showVerdict && (
+                                <td className="p-2">
+                                    <VerdictLight verdict={order.verdict} />
+                                </td>
+                            )}
                             <td className="p-2">
                                 <span className="text-muted-foreground">
                                     {describeListedFor(order.daysListed)}

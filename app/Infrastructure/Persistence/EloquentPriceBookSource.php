@@ -8,6 +8,7 @@ use App\Domain\Production\PriceQuote;
 use App\Models\PriceObservation;
 use App\Models\StockLot;
 use Carbon\CarbonInterface;
+use Illuminate\Support\Facades\Date;
 
 class EloquentPriceBookSource implements PriceBookSource
 {
@@ -62,6 +63,44 @@ class EloquentPriceBookSource implements PriceBookSource
         }
 
         return new PriceBook($quotes);
+    }
+
+    public function observationDates(int $userId, int $serverId, array $keys): array
+    {
+        $keys = array_values(array_unique($keys));
+
+        if ($keys === []) {
+            return [];
+        }
+
+        $observed = PriceObservation::query()
+            ->where('user_id', $userId)
+            ->where('server_id', $serverId)
+            ->whereIn('item_key', $keys)
+            ->groupBy('item_key')
+            ->selectRaw('item_key, max(observed_at) as at')
+            ->toBase()
+            ->pluck('at', 'item_key');
+
+        $stocked = StockLot::query()
+            ->where('user_id', $userId)
+            ->where('server_id', $serverId)
+            ->whereIn('item_key', $keys)
+            ->where('quantity_remaining', '>', 0)
+            ->groupBy('item_key')
+            ->selectRaw('item_key, max(acquired_at) as at')
+            ->toBase()
+            ->pluck('at', 'item_key');
+
+        $dates = [];
+        foreach ($keys as $key) {
+            $dates[$key] = [
+                'observation' => $observed->has($key) ? Date::parse($observed[$key]) : null,
+                'stock' => $stocked->has($key) ? Date::parse($stocked[$key]) : null,
+            ];
+        }
+
+        return $dates;
     }
 
     public function lastObservedAt(int $userId, int $serverId, string $key): ?CarbonInterface

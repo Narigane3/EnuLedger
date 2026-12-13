@@ -9,6 +9,7 @@ use App\Http\Controllers\Catalog\CatalogImageController;
 use App\Http\Controllers\Catalog\GameSetController;
 use App\Http\Controllers\Characters\CharacterController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\Economy\EconomyController;
 use App\Http\Controllers\Import\CharacterExportController;
 use App\Http\Controllers\Import\SetExportController;
 use App\Http\Controllers\Import\StuffImportController;
@@ -50,6 +51,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('characters/{character}/import', [StuffImportController::class, 'store'])->name('characters.import.store');
     Route::get('characters/{character}/export', CharacterExportController::class)->name('characters.export');
     Route::get('sets/{equipmentSet}/export', SetExportController::class)->name('sets.export');
+
+    Route::get('economy', [EconomyController::class, 'overview'])->name('economy.overview');
+    Route::get('economy/rankings', [EconomyController::class, 'rankings'])->name('economy.rankings');
 
     Route::prefix('production')->name('production.')->group(function () {
         Route::get('/', [ProductionController::class, 'index'])->name('index');

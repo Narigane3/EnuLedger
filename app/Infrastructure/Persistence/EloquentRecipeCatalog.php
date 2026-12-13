@@ -6,6 +6,7 @@ use App\Domain\Production\RecipeCatalog;
 use App\Models\CatalogItem;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
@@ -17,6 +18,21 @@ class EloquentRecipeCatalog implements RecipeCatalog
     public function findItem(int $id): ?CatalogItem
     {
         return CatalogItem::query()->with('type')->find($id);
+    }
+
+    public function itemsWithRecipe(array $ids): Collection
+    {
+        if ($ids === []) {
+            return new Collection;
+        }
+
+        return CatalogItem::query()
+            ->with('type')
+            ->whereIn('id', $ids)
+            ->where('category', 'equipment')
+            ->where('is_active', true)
+            ->whereNotNull('recipe')
+            ->get();
     }
 
     public function ingredients(array $refs): array
