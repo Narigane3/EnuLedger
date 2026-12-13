@@ -10,7 +10,9 @@ import type { Character } from '@/domain/characters';
 import { describeCharacter } from '@/domain/characters';
 import type { Ledger, SetLedger } from '@/domain/ledger';
 import type { EquipmentSet } from '@/domain/sets';
-import { edit, index, show } from '@/routes/characters';
+import ExportLink from '@/components/molecules/export-link';
+import { edit, exportMethod, index, show } from '@/routes/characters';
+import { create as importCreate } from '@/routes/characters/import';
 
 export default function CharactersShow({
     character,
@@ -33,7 +35,15 @@ export default function CharactersShow({
                         title={character.name}
                         description={describeCharacter(character)}
                     />
-                    <div className="flex gap-2">
+                    <div className="flex flex-wrap gap-2">
+                        <Button variant="secondary" asChild>
+                            <Link href={importCreate(character.id)}>
+                                Importer un tableur
+                            </Link>
+                        </Button>
+                        <ExportLink href={exportMethod.url(character.id)}>
+                            Exporter les ensembles (CSV)
+                        </ExportLink>
                         <Button variant="secondary" asChild>
                             <Link href={edit(character.id)}>Modifier</Link>
                         </Button>
@@ -63,7 +73,11 @@ export default function CharactersShow({
                     <h2 className="text-sm font-medium text-muted-foreground">
                         Ensembles d&apos;équipement
                     </h2>
-                    <EquipmentSetList sets={sets} setLedgers={setLedgers} />
+                    <EquipmentSetList
+                        sets={sets}
+                        setLedgers={setLedgers}
+                        characterId={character.id}
+                    />
                     <CreateSetForm characterId={character.id} />
                 </section>
             </div>

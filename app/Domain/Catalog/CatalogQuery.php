@@ -45,6 +45,13 @@ interface CatalogQuery
      */
     public function findManyItems(array $ids): Collection;
 
+    /**
+     * Active equipment whose normalized name is exactly this one (see CatalogPayloadMapper::searchName), slot loaded.
+     *
+     * @return Collection<int, CatalogItem>
+     */
+    public function findActiveEquipmentByName(string $name): Collection;
+
     /** @return Collection<int, CatalogItem> active pieces of a set, by slot order then level, with type and slot */
     public function setPiecesBySlot(GameSet $set): Collection;
 
