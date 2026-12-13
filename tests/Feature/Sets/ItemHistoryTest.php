@@ -108,7 +108,10 @@ class ItemHistoryTest extends TestCase
 
         $relisted = ItemEvent::where('type', ItemEventType::Relisted->value)->firstOrFail();
         $this->assertSame(110000, $relisted->amount);
-        $this->assertSame(['field' => 'sale_price', 'from' => 120000, 'to' => 110000], $relisted->meta);
+        $this->assertEquals(
+            ['field' => 'sale_price', 'from' => 120000, 'to' => 110000, 'tax' => 2200, 'tax_rate' => 2],
+            $relisted->meta,
+        );
     }
 
     public function test_price_changes_record_the_field_and_values(): void
