@@ -5,6 +5,7 @@ use App\Providers\AppServiceProvider;
 use App\Providers\CatalogServiceProvider;
 use App\Providers\FortifyServiceProvider;
 use App\Providers\StatsServiceProvider;
+use App\Providers\TradingServiceProvider;
 
 return [
     AdminServiceProvider::class,
@@ -12,4 +13,5 @@ return [
     CatalogServiceProvider::class,
     FortifyServiceProvider::class,
     StatsServiceProvider::class,
+    TradingServiceProvider::class,
 ];

@@ -57,4 +57,14 @@ interface CatalogQuery
 
     /** @return Collection<int, CatalogItem> active pieces of a set, by level then name */
     public function setPieces(GameSet $set): Collection;
+
+    /**
+     * Active items of ANY category (equipment, resources) whose name matches every word, best match first.
+     *
+     * @return Collection<int, CatalogItem>
+     */
+    public function searchTradable(string $query, int $limit = 10): Collection;
+
+    /** An active item of any category, without relations. */
+    public function findTradable(int $id): ?CatalogItem;
 }

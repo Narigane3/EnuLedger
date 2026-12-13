@@ -218,6 +218,32 @@ class EloquentCatalogQuery implements CatalogQuery
         $query->orderBy('name');
     }
 
+    public function searchTradable(string $query, int $limit = 10): Collection
+    {
+        $normalized = CatalogPayloadMapper::searchName(trim($query));
+        $words = array_values(array_filter(preg_split('/\s+/', $normalized) ?: []));
+
+        if ($words === []) {
+            return new Collection;
+        }
+
+        $items = CatalogItem::query()->where('is_active', true);
+        foreach ($words as $word) {
+            $items->whereRaw("search_name like ? escape '!'", ['%'.$this->escapeLike($word).'%']);
+        }
+
+        return $items
+            ->orderByRaw("case when search_name = ? then 0 when search_name like ? escape '!' then 1 else 2 end", [$normalized, $this->escapeLike($normalized).'%'])
+            ->orderBy('name')
+            ->limit($limit)
+            ->get();
+    }
+
+    public function findTradable(int $id): ?CatalogItem
+    {
+        return CatalogItem::query()->where('is_active', true)->find($id);
+    }
+
     private function escapeLike(string $value): string
     {
         return str_replace(['!', '%', '_'], ['!!', '!%', '!_'], $value);

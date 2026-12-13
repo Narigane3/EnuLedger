@@ -1,6 +1,7 @@
 import { Link, usePage } from '@inertiajs/react';
 import {
     BookOpen,
+    Coins,
     Database,
     FolderGit2,
     LayoutGrid,
@@ -31,6 +32,7 @@ import { index as adminUsersIndex } from '@/routes/admin/users';
 import { index as catalogIndex } from '@/routes/catalog';
 import { index as charactersIndex } from '@/routes/characters';
 import { index as purchasesIndex } from '@/routes/purchases';
+import { index as tradingIndex } from '@/routes/trading';
 import { index as trashIndex } from '@/routes/trash';
 import type { Auth, NavItem } from '@/types';
 
@@ -54,6 +56,11 @@ const mainNavItems: NavItem[] = [
         title: 'Achats',
         href: purchasesIndex(),
         icon: ShoppingCart,
+    },
+    {
+        title: 'Négoce',
+        href: tradingIndex(),
+        icon: Coins,
     },
     {
         title: 'Corbeille',
