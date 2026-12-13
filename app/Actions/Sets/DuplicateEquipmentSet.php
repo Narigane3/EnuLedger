@@ -31,6 +31,7 @@ class DuplicateEquipmentSet
 
             foreach ($this->items->forSet($source) as $item) {
                 $this->items->create($copy, $item->slot_id, $item->position, [
+                    'catalog_item_id' => $item->catalog_item_id,
                     'name' => $item->name,
                     'status' => ItemStatus::ToBuy,
                     'estimated_price' => $item->estimated_price ?? $item->purchase_price,
