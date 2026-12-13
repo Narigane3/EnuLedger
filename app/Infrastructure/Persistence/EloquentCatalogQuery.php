@@ -138,6 +138,16 @@ class EloquentCatalogQuery implements CatalogQuery
             ->keyBy('ankama_id');
     }
 
+    public function findActiveEquipmentByName(string $name): Collection
+    {
+        return CatalogItem::query()
+            ->where('category', 'equipment')
+            ->where('is_active', true)
+            ->where('search_name', CatalogPayloadMapper::searchName(trim($name)))
+            ->with('slot')
+            ->get();
+    }
+
     public function findManyItems(array $ids): Collection
     {
         return CatalogItem::query()
