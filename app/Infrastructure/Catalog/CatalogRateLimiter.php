@@ -94,6 +94,12 @@ class CatalogRateLimiter
         return (int) $this->cache()->get($this->windowKey('per_day', $bucket), 0);
     }
 
+    /** Read-only: end of the current suspension (0 when none), for the administration page. */
+    public function suspendedUntilTimestamp(): int
+    {
+        return (int) $this->cache()->get(self::SUSPENDED, 0);
+    }
+
     /** @param list<string> $keys */
     private function rollback(array $keys): void
     {

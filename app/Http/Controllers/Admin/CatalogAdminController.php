@@ -2,18 +2,27 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Actions\Admin\GetCatalogOverview;
+use App\Actions\Admin\StartCatalogSync;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Admin\SyncCatalogRequest;
+use Illuminate\Http\RedirectResponse;
+use Inertia\Inertia;
+use Inertia\Response;
 
-/** Stub: implemented in lot L8. */
 class CatalogAdminController extends Controller
 {
-    public function index(): never
+    public function index(GetCatalogOverview $overview): Response
     {
-        abort(501);
+        return Inertia::render('admin/catalog', $overview->handle());
     }
 
-    public function sync(): never
+    public function sync(SyncCatalogRequest $request, StartCatalogSync $startSync): RedirectResponse
     {
-        abort(501);
+        $startSync->handle($request->force());
+
+        Inertia::flash('toast', ['type' => 'success', 'message' => __('Synchronisation started in the background.')]);
+
+        return back();
     }
 }
