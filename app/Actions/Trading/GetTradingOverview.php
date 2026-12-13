@@ -2,12 +2,9 @@
 
 namespace App\Actions\Trading;
 
-use App\Domain\Economy\ProfitabilityThresholds;
 use App\Domain\Economy\SettingsRepository;
-use App\Domain\Trading\OrderFigures;
 use App\Domain\Trading\StockBook;
 use App\Domain\Trading\StockEntry;
-use App\Domain\Trading\TradeMetrics;
 use App\Domain\Trading\TradingRepository;
 use App\Models\Character;
 use App\Models\MarketOrder;
@@ -68,13 +65,13 @@ class GetTradingOverview
             'server' => ['id' => $server->id, 'name' => $server->name],
             'servers' => $this->serverList($servers),
             'stock' => $stock->all(),
-            'orders' => $listed->map(fn (MarketOrder $o) => $this->listedRow($o))->all(),
-            'history' => $closed->take(30)->map(fn (MarketOrder $o) => $this->closedRow($o, $thresholds))->all(),
+            'orders' => $listed->map(fn (MarketOrder $o) => OrderRows::listed($o, $thresholds))->all(),
+            'history' => $closed->take(30)->map(fn (MarketOrder $o) => OrderRows::closed($o, $thresholds))->all(),
             'summary' => [
-                'realizedNet' => $sold->sum(fn (MarketOrder $o) => $this->metrics($o)->net()),
+                'realizedNet' => $sold->sum(fn (MarketOrder $o) => OrderRows::metrics($o)->net()),
                 'taxesPaid' => $orders->sum('tax_paid'),
                 'stockValue' => $stock->sum('value'),
-                'theoreticalNet' => $listed->sum(fn (MarketOrder $o) => $this->metrics($o)->net()),
+                'theoreticalNet' => $listed->sum(fn (MarketOrder $o) => OrderRows::metrics($o)->net()),
                 'soldCount' => $sold->count(),
             ],
             'characters' => $this->characterList($characters),
@@ -113,65 +110,6 @@ class GetTradingOverview
             'summary' => ['realizedNet' => 0, 'taxesPaid' => 0, 'stockValue' => 0, 'theoreticalNet' => 0, 'soldCount' => 0],
             'characters' => $this->characterList($characters),
             'taxRate' => $this->settings->hdvTaxRate($user->id),
-        ];
-    }
-
-    private function metrics(MarketOrder $order): TradeMetrics
-    {
-        return new TradeMetrics(new OrderFigures(
-            $order->lots, $order->lot_size, $order->lot_price, $order->unit_cost, $order->tax_paid, $order->listed_at, $order->resolved_at,
-        ));
-    }
-
-    /** @return array<string, mixed> */
-    private function listedRow(MarketOrder $order): array
-    {
-        $metrics = $this->metrics($order);
-
-        return [
-            'id' => $order->id,
-            'itemKey' => $order->item_key,
-            'itemName' => $order->item_name,
-            'catalogItemId' => $order->catalog_item_id,
-            'lots' => $order->lots,
-            'lotSize' => $order->lot_size,
-            'units' => $metrics->units(),
-            'lotPrice' => $order->lot_price,
-            'unitCost' => $order->unit_cost,
-            'taxPaid' => $order->tax_paid,
-            'theoreticalRevenue' => $metrics->revenue(),
-            'theoreticalNet' => $metrics->net(),
-            'listedAt' => $order->listed_at->toIso8601String(),
-            'daysListed' => $metrics->days(),
-        ];
-    }
-
-    /** @return array<string, mixed> */
-    private function closedRow(MarketOrder $order, ProfitabilityThresholds $thresholds): array
-    {
-        $metrics = $this->metrics($order);
-        $sold = $order->status === MarketOrder::SOLD;
-
-        return [
-            'id' => $order->id,
-            'itemName' => $order->item_name,
-            'catalogItemId' => $order->catalog_item_id,
-            'status' => $order->status,
-            'lots' => $order->lots,
-            'lotSize' => $order->lot_size,
-            'lotPrice' => $order->lot_price,
-            'unitCost' => $order->unit_cost,
-            'taxPaid' => $order->tax_paid,
-            // A withdrawn order earns nothing: only its tax is lost.
-            'revenue' => $sold ? $metrics->revenue() : 0,
-            'net' => $sold ? $metrics->net() : -$order->tax_paid,
-            'marginPercent' => $sold ? $metrics->marginPercent() : null,
-            'resolvedAt' => $order->resolved_at?->toIso8601String(),
-            'daysToSell' => $sold ? $metrics->days() : null,
-            // Indicative light from the net margin over the cost basis; a withdrawn order only loses its tax.
-            'verdict' => $sold
-                ? $thresholds->verdictFor($metrics->marginPercent(), $metrics->net())->value
-                : $thresholds->verdictFor(null, -$order->tax_paid)->value,
         ];
     }
 

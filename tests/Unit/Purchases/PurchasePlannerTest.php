@@ -17,7 +17,7 @@ class PurchasePlannerTest extends TestCase
 
     private function sale(int $id, int $price, int $tax): SaleWatch
     {
-        return new SaleWatch($id, "Vente $id", 'Stuff', 'Iopix', $price, $tax, null);
+        return new SaleWatch($id, "Vente $id", 1, 'Stuff', 'Iopix', $price, $tax, null);
     }
 
     /** @return list<string> */

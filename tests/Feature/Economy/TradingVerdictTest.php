@@ -82,11 +82,19 @@ class TradingVerdictTest extends TestCase
         $this->actingAs($this->user)->get(route('trading.items.history', ['itemKey' => 'n:ble', 'server' => $this->server->id]))
             ->assertOk()
             ->assertInertia(function (Assert $page) {
-                $verdicts = collect($page->toArray()['props']['orders'])->pluck('verdict', 'status')->all();
+                $props = $page->toArray()['props'];
+                $verdicts = collect([...$props['orders'], ...$props['closedOrders']])->pluck('verdict', 'status')->all();
 
                 $this->assertSame('profitable', $verdicts[MarketOrder::SOLD]);
                 $this->assertSame('loss', $verdicts[MarketOrder::WITHDRAWN]);
                 $this->assertSame('loss', $verdicts[MarketOrder::LISTED]);
+
+                // The listed orders use the same shape as on the trading page (the actions need itemKey/itemName).
+                $listed = $props['orders'][0];
+                $this->assertSame('n:ble', $listed['itemKey']);
+                $this->assertArrayHasKey('itemName', $listed);
+                $this->assertArrayHasKey('theoreticalNet', $listed);
+                $this->assertCount(2, $props['closedOrders']);
             });
     }
 

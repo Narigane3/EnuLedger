@@ -10,6 +10,7 @@ final readonly class SaleWatch
     public function __construct(
         public int $setItemId,
         public string $name,
+        public int $setId,
         public string $setName,
         public string $characterName,
         public int $salePrice,

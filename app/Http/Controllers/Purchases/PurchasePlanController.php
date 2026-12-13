@@ -40,6 +40,7 @@ class PurchasePlanController extends Controller
             'watchlist' => array_map(fn (SaleWatch $sale) => [
                 'setItemId' => $sale->setItemId,
                 'name' => $sale->name,
+                'setId' => $sale->setId,
                 'setName' => $sale->setName,
                 'characterName' => $sale->characterName,
                 'salePrice' => $sale->salePrice,
