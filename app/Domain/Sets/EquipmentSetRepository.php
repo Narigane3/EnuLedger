@@ -18,5 +18,12 @@ interface EquipmentSetRepository
 
     public function delete(EquipmentSet $set): void;
 
+    /**
+     * Sets of the user's characters on a server, with their character loaded.
+     *
+     * @return Collection<int, EquipmentSet>
+     */
+    public function forUserOnServer(int $userId, int $serverId, int $exceptSetId): Collection;
+
     public function nameExists(int $characterId, string $name, ?int $ignoreId = null): bool;
 }

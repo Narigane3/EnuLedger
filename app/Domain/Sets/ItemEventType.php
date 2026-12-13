@@ -11,4 +11,5 @@ enum ItemEventType: string
     case Relisted = 'relisted';
     case Sold = 'sold';
     case Withdrawn = 'withdrawn';
+    case Transferred = 'transferred';
 }

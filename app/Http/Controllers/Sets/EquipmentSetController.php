@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Sets;
 
 use App\Actions\Sets\CreateEquipmentSet;
 use App\Actions\Sets\DeleteEquipmentSet;
+use App\Actions\Sets\ListTransferTargets;
 use App\Actions\Sets\ShowEquipmentSet;
 use App\Actions\Sets\UpdateEquipmentSet;
 use App\Http\Controllers\Controller;
@@ -37,7 +38,7 @@ class EquipmentSetController extends Controller
         return to_route('sets.show', $set);
     }
 
-    public function show(EquipmentSet $equipmentSet, ShowEquipmentSet $showSet): Response
+    public function show(EquipmentSet $equipmentSet, ShowEquipmentSet $showSet, ListTransferTargets $transferTargets): Response
     {
         Gate::authorize('view', $equipmentSet);
 
@@ -48,6 +49,13 @@ class EquipmentSetController extends Controller
             'character' => CharacterResource::make($equipmentSet->character)->resolve(),
             'set' => EquipmentSetResource::make($equipmentSet)->resolve(),
             'items' => SetItemResource::collection($page['items'])->resolve(),
+            'transferTargets' => $transferTargets->handle($equipmentSet)
+                ->map(fn (EquipmentSet $target) => [
+                    'id' => $target->id,
+                    'name' => $target->name,
+                    'characterId' => $target->character_id,
+                    'characterName' => $target->character->name,
+                ])->all(),
             'slots' => array_map(fn (array $entry) => $this->slotPayload($entry['slot'], $entry['free']), $page['slots']),
         ]);
     }
