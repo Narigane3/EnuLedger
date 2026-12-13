@@ -5,12 +5,16 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le pr
 
 ## [Non publié]
 
+## [0.1.2] - 2026-12-13
+
+### Ajouté
+- Fichiers `LICENSE` (MIT) et `CHANGELOG.md`.
+
 ## [0.1.1] - 2026-12-13
 
 ### Ajouté
 - Commande `php artisan catalog:images` : téléchargement en masse des images du catalogue (filtres `--category`, `--set`, `--min-level`, `--max-level`, `--limit`), qui respecte le limiteur de débit et reprend là où elle s'est arrêtée.
 - Classe Bellaphone dans les données de référence.
-- Fichiers `LICENSE` (MIT) et `CHANGELOG.md`.
 
 ### Corrigé
 - La synchronisation du catalogue échouait sur MySQL (`Data too long for column 'formatted'`) : les colonnes `formatted` des bonus de panoplie et des effets d'objets passent en `text`.
