@@ -75,6 +75,9 @@ class SyncCatalogTest extends CatalogTestCase
         // Range 7 to 10: filters compare with the upper bound.
         $this->assertSame([7, 10, 10], [$effects['Force']->int_minimum, $effects['Force']->int_maximum, $effects['Force']->value]);
         $this->assertSame('7 à 10 Force', $effects['Force']->formatted);
+        // Weapon damage lines are flagged active (never added to character stats); bonuses are not.
+        $this->assertFalse($effects['Force']->is_active);
+        $this->assertTrue($effects['dommages Neutre']->is_active);
         // Single value (the API sends a meaningless 0 as maximum, flagged by ignore_int_max).
         $this->assertSame([1, 0, 1], [$effects['Dommage Terre']->int_minimum, $effects['Dommage Terre']->int_maximum, $effects['Dommage Terre']->value]);
         $this->assertSame([0, 1, 2], CatalogItem::where('name', 'Épée de Boisaille')->firstOrFail()->effects->pluck('position')->all());
