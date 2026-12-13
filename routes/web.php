@@ -9,6 +9,10 @@ use App\Http\Controllers\Catalog\CatalogImageController;
 use App\Http\Controllers\Catalog\GameSetController;
 use App\Http\Controllers\Characters\CharacterController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\Import\CharacterExportController;
+use App\Http\Controllers\Import\SetExportController;
+use App\Http\Controllers\Import\StuffImportController;
+use App\Http\Controllers\Purchases\PurchasePlanController;
 use App\Http\Controllers\Sets\EquipmentSetController;
 use App\Http\Controllers\Sets\EquipmentSetDuplicateController;
 use App\Http\Controllers\Sets\SetCatalogItemController;
@@ -25,6 +29,7 @@ Route::inertia('/', 'welcome')->name('home');
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('dashboard', DashboardController::class)->name('dashboard');
+    Route::get('purchases', PurchasePlanController::class)->name('purchases.index');
 
     Route::resource('characters', CharacterController::class);
 
@@ -34,6 +39,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('catalog/panoplies/{gameSet}', [GameSetController::class, 'show'])->whereNumber('gameSet')->name('catalog.game-sets.show');
     Route::get('catalog/{catalogItem}', [CatalogController::class, 'show'])->whereNumber('catalogItem')->name('catalog.show');
     Route::get('catalog/{catalogItem}/image', CatalogImageController::class)->whereNumber('catalogItem')->name('catalog.image');
+
+    Route::get('characters/{character}/import', [StuffImportController::class, 'create'])->name('characters.import.create');
+    Route::post('characters/{character}/import/preview', [StuffImportController::class, 'preview'])->name('characters.import.preview');
+    Route::post('characters/{character}/import', [StuffImportController::class, 'store'])->name('characters.import.store');
+    Route::get('characters/{character}/export', CharacterExportController::class)->name('characters.export');
+    Route::get('sets/{equipmentSet}/export', SetExportController::class)->name('sets.export');
 
     Route::get('trash', [TrashController::class, 'index'])->name('trash.index');
     Route::post('trash/characters/{id}/restore', [TrashController::class, 'restoreCharacter'])->whereNumber('id')->name('trash.characters.restore');

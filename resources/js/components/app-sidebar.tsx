@@ -6,6 +6,7 @@ import {
     LayoutGrid,
     ListChecks,
     Search,
+    ShoppingCart,
     Trash2,
     Users,
     UsersRound,
@@ -29,6 +30,7 @@ import { index as referentialsIndex } from '@/routes/admin/referentials';
 import { index as adminUsersIndex } from '@/routes/admin/users';
 import { index as catalogIndex } from '@/routes/catalog';
 import { index as charactersIndex } from '@/routes/characters';
+import { index as purchasesIndex } from '@/routes/purchases';
 import { index as trashIndex } from '@/routes/trash';
 import type { Auth, NavItem } from '@/types';
 
@@ -47,6 +49,11 @@ const mainNavItems: NavItem[] = [
         title: 'Catalogue',
         href: catalogIndex(),
         icon: Search,
+    },
+    {
+        title: 'Achats',
+        href: purchasesIndex(),
+        icon: ShoppingCart,
     },
     {
         title: 'Corbeille',

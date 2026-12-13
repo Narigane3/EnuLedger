@@ -7,19 +7,32 @@ import { findSetLedger } from '@/domain/ledger';
 import type { SetLedger } from '@/domain/ledger';
 import type { EquipmentSet } from '@/domain/sets';
 import { show } from '@/routes/sets';
+import { create as importCreate } from '@/routes/characters/import';
+import { Button } from '@/components/ui/button';
 
 export default function EquipmentSetList({
     sets,
     setLedgers = [],
+    characterId,
 }: {
     sets: EquipmentSet[];
     setLedgers?: SetLedger[];
+    characterId?: number;
 }) {
     if (sets.length === 0) {
         return (
-            <p className="text-sm text-muted-foreground">
-                Aucun ensemble pour ce personnage.
-            </p>
+            <div className="flex flex-wrap items-center gap-3">
+                <p className="text-sm text-muted-foreground">
+                    Aucun ensemble pour ce personnage.
+                </p>
+                {characterId !== undefined && (
+                    <Button variant="secondary" size="sm" asChild>
+                        <Link href={importCreate(characterId)}>
+                            Importer un tableur
+                        </Link>
+                    </Button>
+                )}
+            </div>
         );
     }
 
