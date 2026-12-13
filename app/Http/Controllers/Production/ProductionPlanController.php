@@ -2,12 +2,16 @@
 
 namespace App\Http\Controllers\Production;
 
+use App\Actions\Economy\ComputePlanProfitability;
+use App\Actions\Economy\GetEconomySettings;
 use App\Actions\Production\CompleteProductionPlan;
 use App\Actions\Production\CreateProductionPlan;
 use App\Actions\Production\DeleteProductionPlan;
 use App\Actions\Production\GetProductionPlan;
 use App\Actions\Production\UpdatePlanLine;
 use App\Actions\Production\UpdateProductionPlan;
+use App\Domain\Production\PriceBookSource;
+use App\Domain\Production\PriceSource;
 use App\Domain\Production\ProfessionResolver;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Production\StoreProductionPlanRequest;
@@ -16,6 +20,7 @@ use App\Http\Requests\Production\UpdateProductionPlanRequest;
 use App\Models\CatalogItem;
 use App\Models\ProductionPlan;
 use App\Models\ProductionPlanLine;
+use Carbon\CarbonInterface;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -36,13 +41,26 @@ class ProductionPlanController extends Controller
         return to_route('production.plans.show', $plan);
     }
 
-    public function show(ProductionPlan $plan, GetProductionPlan $getPlan, ProfessionResolver $professions): Response
-    {
+    public function show(
+        Request $request,
+        ProductionPlan $plan,
+        GetProductionPlan $getPlan,
+        ProfessionResolver $professions,
+        ComputePlanProfitability $profitability,
+        GetEconomySettings $economySettings,
+        PriceBookSource $priceDates,
+    ): Response {
         Gate::authorize('view', $plan);
 
         $plan->load(['item.type', 'server']);
         $data = $getPlan->handle($plan);
         $cost = $data['cost'];
+        $staleDays = $economySettings->handle($request->user())->staleDays;
+        $dates = $priceDates->observationDates(
+            $plan->user_id,
+            $plan->server_id,
+            array_values(array_unique(array_values($data['keys']))),
+        );
 
         return Inertia::render('production/plan', [
             'plan' => [
@@ -65,8 +83,9 @@ class ProductionPlanController extends Controller
                     'profession' => $professions->forType($plan->item->type?->name)['name'],
                 ],
             ],
-            'lines' => $data['lines']->map(function (ProductionPlanLine $line) use ($cost) {
+            'lines' => $data['lines']->map(function (ProductionPlanLine $line) use ($cost, $data, $dates, $staleDays) {
                 $lineCost = $cost->line($line->id);
+                $observedAt = $this->observedAt($line, $lineCost->crafted, $dates[$data['keys'][$line->id] ?? ''] ?? null);
 
                 return [
                     'id' => $line->id,
@@ -88,6 +107,8 @@ class ProductionPlanController extends Controller
                     'stockQuantity' => $lineCost->stockQuantity,
                     'toBuy' => $lineCost->toBuy,
                     'toBuyCost' => $lineCost->toBuyCost,
+                    'observedAt' => $observedAt?->toIso8601String(),
+                    'priceStale' => $observedAt !== null && $observedAt->lt(now()->subDays($staleDays)),
                 ];
             })->values()->all(),
             'cost' => [
@@ -101,8 +122,28 @@ class ProductionPlanController extends Controller
                 'expectedUnitPrice' => $data['expectedUnitPrice'],
                 'expectedPriceSource' => $data['expectedPriceSource'],
             ],
+            'profitability' => $profitability->handle($plan, $cost, $data['expectedUnitPrice'], $data['expectedPriceSource']),
             'servers' => ProductionController::servers(),
         ]);
+    }
+
+    /**
+     * Date of the observation behind the unit price of a line: the latest price for "last" and "average", the latest
+     * stock lot for "stock"; nothing for a manual price or a crafted intermediate.
+     *
+     * @param  array{observation: CarbonInterface|null, stock: CarbonInterface|null}|null  $dates
+     */
+    private function observedAt(ProductionPlanLine $line, bool $crafted, ?array $dates): ?CarbonInterface
+    {
+        if ($crafted || $dates === null) {
+            return null;
+        }
+
+        return match (PriceSource::tryFrom($line->price_source)) {
+            PriceSource::Last, PriceSource::Avg => $dates['observation'],
+            PriceSource::Stock => $dates['stock'],
+            default => null,
+        };
     }
 
     public function update(UpdateProductionPlanRequest $request, ProductionPlan $plan, UpdateProductionPlan $updatePlan): RedirectResponse

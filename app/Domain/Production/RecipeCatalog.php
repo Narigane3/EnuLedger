@@ -4,11 +4,18 @@ namespace App\Domain\Production;
 
 use App\Models\CatalogItem;
 use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Collection;
 
 /** Port: read access to the catalogue for crafting (recipes, ingredient names, browsing). */
 interface RecipeCatalog
 {
     public function findItem(int $id): ?CatalogItem;
+
+    /**
+     * @param  list<int>  $ids
+     * @return Collection<int, CatalogItem> the active equipment among $ids that has a recipe, with its type
+     */
+    public function itemsWithRecipe(array $ids): Collection;
 
     /**
      * Ingredients of recipes resolved to catalogue rows.

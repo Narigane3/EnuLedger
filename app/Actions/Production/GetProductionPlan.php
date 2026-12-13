@@ -18,7 +18,7 @@ class GetProductionPlan
     ) {}
 
     /**
-     * @return array{lines: Collection<int, ProductionPlanLine>, cost: PlanCost, prices: PriceBook, expectedUnitPrice: int|null, expectedPriceSource: 'manual'|'observation'|null}
+     * @return array{lines: Collection<int, ProductionPlanLine>, cost: PlanCost, prices: PriceBook, keys: array<int, string>, expectedUnitPrice: int|null, expectedPriceSource: 'manual'|'observation'|null}
      */
     public function handle(ProductionPlan $plan): array
     {
@@ -31,6 +31,7 @@ class GetProductionPlan
             'lines' => $lines,
             'cost' => $computed['cost'],
             'prices' => $computed['prices'],
+            'keys' => $computed['keys'],
             'expectedUnitPrice' => $expected,
             'expectedPriceSource' => $source,
         ];

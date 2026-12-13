@@ -2,6 +2,7 @@
 
 namespace App\Actions\Trading;
 
+use App\Domain\Economy\SettingsRepository;
 use App\Domain\Trading\OrderFigures;
 use App\Domain\Trading\PriceHistory;
 use App\Domain\Trading\PricePoint;
@@ -16,7 +17,10 @@ use App\Models\User;
 
 class GetItemPriceHistory
 {
-    public function __construct(private readonly TradingRepository $trading) {}
+    public function __construct(
+        private readonly TradingRepository $trading,
+        private readonly SettingsRepository $settings,
+    ) {}
 
     /**
      * Price series, statistics, orders and stock of one item on one server.
@@ -33,6 +37,7 @@ class GetItemPriceHistory
         $stats = PriceHistory::stats($observations->map(fn (PriceObservation $o) => new PricePoint($o->unit_price, $o->observed_at))->values()->all());
 
         $known = $observations->last() ?? $orders->first() ?? $lots->first();
+        $thresholds = $this->settings->economySettings($user->id)->thresholds;
 
         return [
             'item' => $known === null ? null : [
@@ -50,7 +55,7 @@ class GetItemPriceHistory
                 'source' => $o->source,
             ])->values()->all(),
             'stats' => $stats?->toArray(),
-            'orders' => $orders->map(function (MarketOrder $o) {
+            'orders' => $orders->map(function (MarketOrder $o) use ($thresholds) {
                 $m = new TradeMetrics(new OrderFigures($o->lots, $o->lot_size, $o->lot_price, $o->unit_cost, $o->tax_paid, $o->listed_at, $o->resolved_at));
 
                 return [
@@ -63,6 +68,10 @@ class GetItemPriceHistory
                     'taxPaid' => $o->tax_paid,
                     'revenue' => $m->revenue(),
                     'net' => $o->status === MarketOrder::WITHDRAWN ? -$o->tax_paid : $m->net(),
+                    // Listed orders are judged on their theoretical net margin, withdrawn ones only lose the tax.
+                    'verdict' => $o->status === MarketOrder::WITHDRAWN
+                        ? $thresholds->verdictFor(null, -$o->tax_paid)->value
+                        : $thresholds->verdictFor($m->marginPercent(), $m->net())->value,
                     'listedAt' => $o->listed_at->toIso8601String(),
                     'resolvedAt' => $o->resolved_at?->toIso8601String(),
                 ];

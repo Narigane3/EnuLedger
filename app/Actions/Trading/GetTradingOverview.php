@@ -2,6 +2,7 @@
 
 namespace App\Actions\Trading;
 
+use App\Domain\Economy\ProfitabilityThresholds;
 use App\Domain\Economy\SettingsRepository;
 use App\Domain\Trading\OrderFigures;
 use App\Domain\Trading\StockBook;
@@ -61,13 +62,14 @@ class GetTradingOverview
         $listed = $orders->where('status', MarketOrder::LISTED)->sortBy('listed_at')->values();
         $closed = $orders->whereIn('status', [MarketOrder::SOLD, MarketOrder::WITHDRAWN])->sortByDesc('resolved_at')->values();
         $sold = $orders->where('status', MarketOrder::SOLD);
+        $thresholds = $this->settings->economySettings($user->id)->thresholds;
 
         return [
             'server' => ['id' => $server->id, 'name' => $server->name],
             'servers' => $this->serverList($servers),
             'stock' => $stock->all(),
             'orders' => $listed->map(fn (MarketOrder $o) => $this->listedRow($o))->all(),
-            'history' => $closed->take(30)->map(fn (MarketOrder $o) => $this->closedRow($o))->all(),
+            'history' => $closed->take(30)->map(fn (MarketOrder $o) => $this->closedRow($o, $thresholds))->all(),
             'summary' => [
                 'realizedNet' => $sold->sum(fn (MarketOrder $o) => $this->metrics($o)->net()),
                 'taxesPaid' => $orders->sum('tax_paid'),
@@ -145,7 +147,7 @@ class GetTradingOverview
     }
 
     /** @return array<string, mixed> */
-    private function closedRow(MarketOrder $order): array
+    private function closedRow(MarketOrder $order, ProfitabilityThresholds $thresholds): array
     {
         $metrics = $this->metrics($order);
         $sold = $order->status === MarketOrder::SOLD;
@@ -166,6 +168,10 @@ class GetTradingOverview
             'marginPercent' => $sold ? $metrics->marginPercent() : null,
             'resolvedAt' => $order->resolved_at?->toIso8601String(),
             'daysToSell' => $sold ? $metrics->days() : null,
+            // Indicative light from the net margin over the cost basis; a withdrawn order only loses its tax.
+            'verdict' => $sold
+                ? $thresholds->verdictFor($metrics->marginPercent(), $metrics->net())->value
+                : $thresholds->verdictFor(null, -$order->tax_paid)->value,
         ];
     }
 

@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Domain\Characters\CharacterRepository;
+use App\Domain\Economy\EconomyReport;
 use App\Domain\Economy\LedgerSource;
 use App\Domain\Economy\SettingsRepository;
 use App\Domain\Purchases\PurchaseSource;
@@ -11,6 +12,7 @@ use App\Domain\Sets\ItemHistory;
 use App\Domain\Sets\SetItemRepository;
 use App\Domain\Sets\SlotRepository;
 use App\Infrastructure\Persistence\EloquentCharacterRepository;
+use App\Infrastructure\Persistence\EloquentEconomyReport;
 use App\Infrastructure\Persistence\EloquentEquipmentSetRepository;
 use App\Infrastructure\Persistence\EloquentItemHistory;
 use App\Infrastructure\Persistence\EloquentLedgerSource;
@@ -39,6 +41,7 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(ItemHistory::class, EloquentItemHistory::class);
         $this->app->bind(SettingsRepository::class, EloquentSettingsRepository::class);
         $this->app->bind(LedgerSource::class, EloquentLedgerSource::class);
+        $this->app->bind(EconomyReport::class, EloquentEconomyReport::class);
         $this->app->bind(PurchaseSource::class, EloquentPurchaseSource::class);
     }
 

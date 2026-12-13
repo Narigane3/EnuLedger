@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Production;
 
+use App\Actions\Economy\ComputePlanProfitability;
 use App\Actions\Production\BrowseRecipes;
 use App\Actions\Production\ListProductionPlans;
 use App\Http\Controllers\Controller;
@@ -12,7 +13,7 @@ use Inertia\Response;
 
 class ProductionController extends Controller
 {
-    public function index(Request $request, ListProductionPlans $listPlans, BrowseRecipes $recipes): Response
+    public function index(Request $request, ListProductionPlans $listPlans, BrowseRecipes $recipes, ComputePlanProfitability $profitability): Response
     {
         return Inertia::render('production/index', [
             'plans' => array_map(fn (array $row) => [
@@ -26,6 +27,7 @@ class ProductionController extends Controller
                 'incomplete' => $row['cost']->incomplete,
                 'expectedUnitPrice' => $row['expectedUnitPrice'],
                 'status' => $row['plan']->status,
+                'verdict' => $profitability->handle($row['plan'], $row['cost'], $row['expectedUnitPrice'], null)['verdict'] ?? 'unknown',
                 'updatedAt' => $row['plan']->updated_at?->toIso8601String(),
             ], $listPlans->handle($request->user())),
             'professions' => $recipes->professions(),
