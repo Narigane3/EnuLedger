@@ -39,7 +39,7 @@
 
 ### Prérequis
 
-- **PHP 8.3 ou plus** avec les extensions habituelles de Laravel (`pdo_sqlite`, `mbstring`, `intl`, `curl`, `zip`…). La cible de développement est PHP 8.5 ; la CI tourne aujourd'hui en 8.3.
+- **PHP 8.5 ou plus** avec les extensions habituelles de Laravel (`pdo_sqlite`, `mbstring`, `intl`, `curl`, `zip`…).
 - [**Composer**](https://getcomposer.org) 2.
 - **Node.js 22 ou plus** et npm.
 - Un accès réseau sortant vers `api.dofusdu.de` pour remplir le catalogue.
@@ -310,7 +310,6 @@ Ces points viennent d'hypothèses faites faute de pouvoir les confirmer avec le 
 - **Listes de classes et de serveurs** (`ReferenceDataSeeder`) : saisies de mémoire, éditables dans Administration → Référentiels.
 - **Conditions d'équipement** : seules celles portant sur le niveau, une caractéristique, les PA ou les PM sont évaluées ; les autres (« Bonus de panoplies », « Être abonné »…) s'affichent en texte brut.
 - **Consommables** : absents du catalogue copié (les 141 ingrédients de ce type apparaissent dans des recettes) ; ils demandent un prix saisi à la main.
-- **PHP 8.5** : visé, mais `composer.json` et la CI déclarent encore PHP 8.3.
 
 ## Licence
 

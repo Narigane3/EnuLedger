@@ -5,6 +5,9 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le pr
 
 ## [Non publié]
 
+### Modifié
+- PHP 8.5 requis (`composer.json`, CI, image Sail).
+
 ### Corrigé
 - Impossible d'ajouter un objet ou une panoplie du catalogue à un ensemble quand le catalogue avait été synchronisé avant le remplissage des emplacements : `db:seed --class=ReferenceDataSeeder` relie maintenant les objets existants à leur emplacement, et `catalog:sync` prévient si les emplacements sont absents.
 
