@@ -1,0 +1,1927 @@
+{
+ "_links": {
+  "first": null,
+  "prev": null,
+  "next": null,
+  "last": null
+ },
+ "items": [
+  {
+   "ankama_id": 2411,
+   "name": "Coiffe du Bouftou",
+   "type": {
+    "name": "Chapeau",
+    "id": 27
+   },
+   "level": 20,
+   "image_urls": {
+    "icon": "https://api.dofusdu.de/dofus3/v1/img/item/16041-64.png",
+    "sd": "https://api.dofusdu.de/dofus3/v1/img/item/16041-128.png"
+   },
+   "description": "Ce superbe chapeau permet à son porteur de gagner force et intelligence si ce dernier parvient à s'accommoder de l'odeur.",
+   "recipe": [
+    {
+     "item_ankama_id": 383,
+     "item_subtype": "resources",
+     "quantity": 3
+    },
+    {
+     "item_ankama_id": 882,
+     "item_subtype": "resources",
+     "quantity": 1
+    }
+   ],
+   "effects": [
+    {
+     "int_minimum": 16,
+     "int_maximum": 20,
+     "type": {
+      "name": "Force",
+      "id": 45,
+      "is_meta": false,
+      "is_active": false
+     },
+     "ignore_int_min": false,
+     "ignore_int_max": false,
+     "formatted": "16 à 20 Force"
+    },
+    {
+     "int_minimum": 16,
+     "int_maximum": 20,
+     "type": {
+      "name": "Intelligence",
+      "id": 13,
+      "is_meta": false,
+      "is_active": false
+     },
+     "ignore_int_min": false,
+     "ignore_int_max": false,
+     "formatted": "16 à 20 Intelligence"
+    }
+   ],
+   "is_weapon": false,
+   "enhanceable": true,
+   "pods": 10,
+   "parent_set": {
+    "id": 1,
+    "name": "Panoplie du Bouftou"
+   }
+  },
+  {
+   "ankama_id": 2414,
+   "name": "Cape Bouffante",
+   "type": {
+    "name": "Cape",
+    "id": 43
+   },
+   "level": 20,
+   "image_urls": {
+    "icon": "https://api.dofusdu.de/dofus3/v1/img/item/17044-64.png",
+    "sd": "https://api.dofusdu.de/dofus3/v1/img/item/17044-128.png"
+   },
+   "description": "Cette cape a tout pour plaire : sa résistance, son confort, sa couleur, sa rareté... En revanche son odeur est redoutable pour les parois nasales. Mais bon, on ne peut pas tout avoir non plus.",
+   "recipe": [
+    {
+     "item_ankama_id": 882,
+     "item_subtype": "resources",
+     "quantity": 3
+    },
+    {
+     "item_ankama_id": 2455,
+     "item_subtype": "resources",
+     "quantity": 1
+    }
+   ],
+   "effects": [
+    {
+     "int_minimum": 151,
+     "int_maximum": 200,
+     "type": {
+      "name": "Initiative",
+      "id": 24,
+      "is_meta": false,
+      "is_active": false
+     },
+     "ignore_int_min": false,
+     "ignore_int_max": false,
+     "formatted": "151 à 200 Initiative"
+    },
+    {
+     "int_minimum": 36,
+     "int_maximum": 40,
+     "type": {
+      "name": "Vitalité",
+      "id": 9,
+      "is_meta": false,
+      "is_active": false
+     },
+     "ignore_int_min": false,
+     "ignore_int_max": false,
+     "formatted": "36 à 40 Vitalité"
+    }
+   ],
+   "is_weapon": false,
+   "enhanceable": true,
+   "pods": 10,
+   "parent_set": {
+    "id": 1,
+    "name": "Panoplie du Bouftou"
+   }
+  },
+  {
+   "ankama_id": 2416,
+   "name": "Marteau du Bouftou",
+   "type": {
+    "name": "Marteau",
+    "id": 42
+   },
+   "level": 20,
+   "image_urls": {
+    "icon": "https://api.dofusdu.de/dofus3/v1/img/item/7023-64.png",
+    "sd": "https://api.dofusdu.de/dofus3/v1/img/item/7023-128.png"
+   },
+   "description": "Le manuel de l'utilisateur explique que ce surprenant marteau est capable de libérer une énergie colossale lorsqu'il est correctement manié. Encore un manuel Osamodas traduit en Sadida...",
+   "recipe": [
+    {
+     "item_ankama_id": 885,
+     "item_subtype": "resources",
+     "quantity": 3
+    },
+    {
+     "item_ankama_id": 882,
+     "item_subtype": "resources",
+     "quantity": 1
+    }
+   ],
+   "effects": [
+    {
+     "int_minimum": 4,
+     "int_maximum": 8,
+     "type": {
+      "name": "dommages Feu",
+      "id": 198,
+      "is_meta": false,
+      "is_active": true
+     },
+     "ignore_int_min": false,
+     "ignore_int_max": false,
+     "formatted": "4 à 8 dommages Feu"
+    },
+    {
+     "int_minimum": 4,
+     "int_maximum": 8,
+     "type": {
+      "name": "dommages Terre",
+      "id": 194,
+      "is_meta": false,
+      "is_active": true
+     },
+     "ignore_int_min": false,
+     "ignore_int_max": false,
+     "formatted": "4 à 8 dommages Terre"
+    },
+    {
+     "int_minimum": 16,
+     "int_maximum": 20,
+     "type": {
+      "name": "Vitalité",
+      "id": 9,
+      "is_meta": false,
+      "is_active": false
+     },
+     "ignore_int_min": false,
+     "ignore_int_max": false,
+     "formatted": "16 à 20 Vitalité"
+    },
+    {
+     "int_minimum": 1,
+     "int_maximum": 0,
+     "type": {
+      "name": "Invocation",
+      "id": 28,
+      "is_meta": false,
+      "is_active": false
+     },
+     "ignore_int_min": false,
+     "ignore_int_max": true,
+     "formatted": "1 Invocation"
+    }
+   ],
+   "is_weapon": true,
+   "enhanceable": true,
+   "pods": 10,
+   "parent_set": {
+    "id": 1,
+    "name": "Panoplie du Bouftou"
+   },
+   "critical_hit_probability": 30,
+   "critical_hit_bonus": 5,
+   "max_cast_per_turn": 1,
+   "ap_cost": 4,
+   "range": {
+    "min": 1,
+    "max": 1
+   }
+  },
+  {
+   "ankama_id": 2419,
+   "name": "Anneau de Bouze le Clerc",
+   "type": {
+    "name": "Anneau",
+    "id": 17
+   },
+   "level": 20,
+   "image_urls": {
+    "icon": "https://api.dofusdu.de/dofus3/v1/img/item/9044-64.png",
+    "sd": "https://api.dofusdu.de/dofus3/v1/img/item/9044-128.png"
+   },
+   "description": "Cet anneau provient du fameux Bouze le Clerc, sauveur des temps modernes. Sa phrase culte parlait d'un fin Eni et d'au-delà.",
+   "recipe": [
+    {
+     "item_ankama_id": 383,
+     "item_subtype": "resources",
+     "quantity": 3
+    },
+    {
+     "item_ankama_id": 885,
+     "item_subtype": "resources",
+     "quantity": 1
+    }
+   ],
+   "effects": [
+    {
+     "int_minimum": 21,
+     "int_maximum": 30,
+     "type": {
+      "name": "Vitalité",
+      "id": 9,
+      "is_meta": false,
+      "is_active": false
+     },
+     "ignore_int_min": false,
+     "ignore_int_max": false,
+     "formatted": "21 à 30 Vitalité"
+    },
+    {
+     "int_minimum": 71,
+     "int_maximum": 100,
+     "type": {
+      "name": "Initiative",
+      "id": 24,
+      "is_meta": false,
+      "is_active": false
+     },
+     "ignore_int_min": false,
+     "ignore_int_max": false,
+     "formatted": "71 à 100 Initiative"
+    }
+   ],
+   "is_weapon": false,
+   "enhanceable": true,
+   "pods": 10,
+   "parent_set": {
+    "id": 1,
+    "name": "Panoplie du Bouftou"
+   }
+  },
+  {
+   "ankama_id": 2422,
+   "name": "Boufbottes",
+   "type": {
+    "name": "Bottes",
+    "id": 45
+   },
+   "level": 20,
+   "image_urls": {
+    "icon": "https://api.dofusdu.de/dofus3/v1/img/item/11026-64.png",
+    "sd": "https://api.dofusdu.de/dofus3/v1/img/item/11026-128.png"
+   },
+   "description": "Ces bottes sont d'un confort inégalé, l'intérieur a l'air d'être doublé en laine de Bouftou, mais on peut ressentir également comme un liquide circulant entre les orteils. Reste à savoir si c'est de la bave ou du sang de Bouftou. Peu importe.",
+   "recipe": [
+    {
+     "item_ankama_id": 384,
+     "item_subtype": "resources",
+     "quantity": 3
+    },
+    {
+     "item_ankama_id": 383,
+     "item_subtype": "resources",
+     "quantity": 1
+    }
+   ],
+   "effects": [
+    {
+     "int_minimum": 11,
+     "int_maximum": 15,
+     "type": {
+      "name": "Puissance",
+      "id": 32,
+      "is_meta": false,
+      "is_active": false
+     },
+     "ignore_int_min": false,
+     "ignore_int_max": false,
+     "formatted": "11 à 15 Puissance"
+    },
+    {
+     "int_minimum": 16,
+     "int_maximum": 20,
+     "type": {
+      "name": "Vitalité",
+      "id": 9,
+      "is_meta": false,
+      "is_active": false
+     },
+     "ignore_int_min": false,
+     "ignore_int_max": false,
+     "formatted": "16 à 20 Vitalité"
+    }
+   ],
+   "is_weapon": false,
+   "enhanceable": true,
+   "pods": 10,
+   "parent_set": {
+    "id": 1,
+    "name": "Panoplie du Bouftou"
+   }
+  },
+  {
+   "ankama_id": 2425,
+   "name": "Amulette du Bouftou",
+   "type": {
+    "name": "Amulette",
+    "id": 33
+   },
+   "level": 20,
+   "image_urls": {
+    "icon": "https://api.dofusdu.de/dofus3/v1/img/item/1048-64.png",
+    "sd": "https://api.dofusdu.de/dofus3/v1/img/item/1048-128.png"
+   },
+   "description": "Une bonne Corne de Bouftou, c'est une Corne qui procure calme et sagesse. Un Bon pendentif de Bouftou vous procurera donc sagesse et calme. Ou l'inverse. Ou autre chose. Ou alors rien.",
+   "recipe": [
+    {
+     "item_ankama_id": 384,
+     "item_subtype": "resources",
+     "quantity": 3
+    },
+    {
+     "item_ankama_id": 2455,
+     "item_subtype": "resources",
+     "quantity": 1
+    }
+   ],
+   "effects": [
+    {
+     "int_minimum": 11,
+     "int_maximum": 15,
+     "type": {
+      "name": "Vitalité",
+      "id": 9,
+      "is_meta": false,
+      "is_active": false
+     },
+     "ignore_int_min": false,
+     "ignore_int_max": false,
+     "formatted": "11 à 15 Vitalité"
+    },
+    {
+     "int_minimum": 11,
+     "int_maximum": 15,
+     "type": {
+      "name": "Force",
+      "id": 45,
+      "is_meta": false,
+      "is_active": false
+     },
+     "ignore_int_min": false,
+     "ignore_int_max": false,
+     "formatted": "11 à 15 Force"
+    },
+    {
+     "int_minimum": 11,
+     "int_maximum": 15,
+     "type": {
+      "name": "Intelligence",
+      "id": 13,
+      "is_meta": false,
+      "is_active": false
+     },
+     "ignore_int_min": false,
+     "ignore_int_max": false,
+     "formatted": "11 à 15 Intelligence"
+    }
+   ],
+   "is_weapon": false,
+   "enhanceable": true,
+   "pods": 10,
+   "parent_set": {
+    "id": 1,
+    "name": "Panoplie du Bouftou"
+   }
+  },
+  {
+   "ankama_id": 2428,
+   "name": "Ceinture du Bouftou",
+   "type": {
+    "name": "Ceinture",
+    "id": 58
+   },
+   "level": 20,
+   "image_urls": {
+    "icon": "https://api.dofusdu.de/dofus3/v1/img/item/10029-64.png",
+    "sd": "https://api.dofusdu.de/dofus3/v1/img/item/10029-128.png"
+   },
+   "description": "Rapide à équiper, cette ceinture s'avère tout de même assez légère pour sa taille. La laine donne l'impression d'être neuve. Normal, il a fallu selon la légende, dépecer une centaine de bouftons pour avoir cet aspect lisse et soyeux.",
+   "recipe": [
+    {
+     "item_ankama_id": 882,
+     "item_subtype": "resources",
+     "quantity": 3
+    },
+    {
+     "item_ankama_id": 885,
+     "item_subtype": "resources",
+     "quantity": 1
+    }
+   ],
+   "effects": [
+    {
+     "int_minimum": 401,
+     "int_maximum": 500,
+     "type": {
+      "name": "Pod",
+      "id": 220,
+      "is_meta": false,
+      "is_active": false
+     },
+     "ignore_int_min": false,
+     "ignore_int_max": false,
+     "formatted": "401 à 500 Pods"
+    },
+    {
+     "int_minimum": 11,
+     "int_maximum": 15,
+     "type": {
+      "name": "Intelligence",
+      "id": 13,
+      "is_meta": false,
+      "is_active": false
+     },
+     "ignore_int_min": false,
+     "ignore_int_max": false,
+     "formatted": "11 à 15 Intelligence"
+    },
+    {
+     "int_minimum": 11,
+     "int_maximum": 15,
+     "type": {
+      "name": "Force",
+      "id": 45,
+      "is_meta": false,
+      "is_active": false
+     },
+     "ignore_int_min": false,
+     "ignore_int_max": false,
+     "formatted": "11 à 15 Force"
+    }
+   ],
+   "is_weapon": false,
+   "enhanceable": true,
+   "pods": 10,
+   "parent_set": {
+    "id": 1,
+    "name": "Panoplie du Bouftou"
+   }
+  },
+  {
+   "ankama_id": 18666,
+   "name": "Bouclier du Bouftou",
+   "type": {
+    "name": "Bouclier",
+    "id": 87
+   },
+   "level": 20,
+   "image_urls": {
+    "icon": "https://api.dofusdu.de/dofus3/v1/img/item/82020-64.png",
+    "sd": "https://api.dofusdu.de/dofus3/v1/img/item/82020-128.png"
+   },
+   "description": "Assez inutile mais tout de même impressionnant grâce à l'odeur qu'il dégage, ce bouclier sera le compagnon de beaucoup de jeunes aventuriers.",
+   "recipe": [
+    {
+     "item_ankama_id": 384,
+     "item_subtype": "resources",
+     "quantity": 3
+    },
+    {
+     "item_ankama_id": 885,
+     "item_subtype": "resources",
+     "quantity": 3
+    }
+   ],
+   "effects": [
+    {
+     "int_minimum": 6,
+     "int_maximum": 10,
+     "type": {
+      "name": "Puissance",
+      "id": 32,
+      "is_meta": false,
+      "is_active": false
+     },
+     "ignore_int_min": false,
+     "ignore_int_max": false,
+     "formatted": "6 à 10 Puissance"
+    },
+    {
+     "int_minimum": 16,
+     "int_maximum": 20,
+     "type": {
+      "name": "Vitalité",
+      "id": 9,
+      "is_meta": false,
+      "is_active": false
+     },
+     "ignore_int_min": false,
+     "ignore_int_max": false,
+     "formatted": "16 à 20 Vitalité"
+    }
+   ],
+   "is_weapon": false,
+   "enhanceable": true,
+   "pods": 10,
+   "parent_set": {
+    "id": 1,
+    "name": "Panoplie du Bouftou"
+   }
+  },
+  {
+   "ankama_id": 103,
+   "name": "Anneau de Sagesse",
+   "type": {
+    "name": "Anneau",
+    "id": 17
+   },
+   "level": 9,
+   "image_urls": {
+    "icon": "https://api.dofusdu.de/dofus3/v1/img/item/9007-64.png",
+    "sd": "https://api.dofusdu.de/dofus3/v1/img/item/9007-128.png"
+   },
+   "description": "Cet anneau renforce la sagesse de son porteur.",
+   "recipe": [
+    {
+     "item_ankama_id": 310,
+     "item_subtype": "resources",
+     "quantity": 3
+    },
+    {
+     "item_ankama_id": 16522,
+     "item_subtype": "resources",
+     "quantity": 3
+    }
+   ],
+   "effects": [
+    {
+     "int_minimum": 7,
+     "int_maximum": 10,
+     "type": {
+      "name": "Sagesse",
+      "id": 10,
+      "is_meta": false,
+      "is_active": false
+     },
+     "ignore_int_min": false,
+     "ignore_int_max": false,
+     "formatted": "7 à 10 Sagesse"
+    }
+   ],
+   "is_weapon": false,
+   "enhanceable": true,
+   "pods": 1
+  },
+  {
+   "ankama_id": 44,
+   "name": "Épée de Boisaille",
+   "type": {
+    "name": "Épée",
+    "id": 80
+   },
+   "level": 7,
+   "image_urls": {
+    "icon": "https://api.dofusdu.de/dofus3/v1/img/item/6007-64.png",
+    "sd": "https://api.dofusdu.de/dofus3/v1/img/item/6007-128.png"
+   },
+   "description": "Épée de simple facture, elle ne fera pas de votre héros une légende.",
+   "recipe": [
+    {
+     "item_ankama_id": 16512,
+     "item_subtype": "resources",
+     "quantity": 3
+    },
+    {
+     "item_ankama_id": 303,
+     "item_subtype": "resources",
+     "quantity": 3
+    }
+   ],
+   "effects": [
+    {
+     "int_minimum": 8,
+     "int_maximum": 10,
+     "type": {
+      "name": "dommages Neutre",
+      "id": 195,
+      "is_meta": false,
+      "is_active": true
+     },
+     "ignore_int_min": false,
+     "ignore_int_max": false,
+     "formatted": "8 à 10 dommages Neutre"
+    },
+    {
+     "int_minimum": 7,
+     "int_maximum": 10,
+     "type": {
+      "name": "Force",
+      "id": 45,
+      "is_meta": false,
+      "is_active": false
+     },
+     "ignore_int_min": false,
+     "ignore_int_max": false,
+     "formatted": "7 à 10 Force"
+    },
+    {
+     "int_minimum": 1,
+     "int_maximum": 0,
+     "type": {
+      "name": "Dommage Terre",
+      "id": 48,
+      "is_meta": false,
+      "is_active": false
+     },
+     "ignore_int_min": false,
+     "ignore_int_max": true,
+     "formatted": "1 Dommage Terre"
+    }
+   ],
+   "is_weapon": true,
+   "enhanceable": true,
+   "pods": 1,
+   "critical_hit_probability": 30,
+   "critical_hit_bonus": 5,
+   "max_cast_per_turn": 1,
+   "ap_cost": 3,
+   "range": {
+    "min": 1,
+    "max": 1
+   }
+  },
+  {
+   "ankama_id": 1711,
+   "name": "Chienchien",
+   "type": {
+    "name": "Familier",
+    "id": 1
+   },
+   "level": 1,
+   "image_urls": {
+    "icon": "https://api.dofusdu.de/dofus3/v1/img/item/18006-64.png",
+    "sd": "https://api.dofusdu.de/dofus3/v1/img/item/18006-128.png"
+   },
+   "description": "Avec ce petit toutou, vous goûterez aux joies des petites promenades pipi. Fort de ses racines sauvages, il est déconseillé de lui donner à manger, sous peine de perdre une main.",
+   "effects": [
+    {
+     "int_minimum": 20,
+     "int_maximum": 0,
+     "type": {
+      "name": "Sagesse",
+      "id": 10,
+      "is_meta": false,
+      "is_active": false
+     },
+     "ignore_int_min": false,
+     "ignore_int_max": true,
+     "formatted": "20 Sagesse"
+    }
+   ],
+   "is_weapon": false,
+   "enhanceable": false,
+   "pods": 10
+  },
+  {
+   "ankama_id": 33000,
+   "name": "Dragodinde à Plumes",
+   "type": {
+    "name": "Dragodinde",
+    "id": 247
+   },
+   "level": 60,
+   "image_urls": {
+    "icon": "https://api.dofusdu.de/dofus3/v1/img/item/97089-64.png",
+    "sd": "https://api.dofusdu.de/dofus3/v1/img/item/97089-128.png"
+   },
+   "description": "Cette dragodinde vous sera fidèle tant que vous ne lui demanderez pas de réfléchir par elle-même.",
+   "effects": [
+    {
+     "int_minimum": 40,
+     "int_maximum": 0,
+     "type": {
+      "name": "Dommages Renvoyés",
+      "id": 249,
+      "is_meta": false,
+      "is_active": false
+     },
+     "ignore_int_min": false,
+     "ignore_int_max": true,
+     "formatted": "40 Dommages Renvoyés"
+    },
+    {
+     "int_minimum": 400,
+     "int_maximum": 0,
+     "type": {
+      "name": "Vitalité",
+      "id": 9,
+      "is_meta": false,
+      "is_active": false
+     },
+     "ignore_int_min": false,
+     "ignore_int_max": true,
+     "formatted": "400 Vitalité"
+    }
+   ],
+   "is_weapon": false,
+   "enhanceable": false,
+   "pods": 1
+  },
+  {
+   "ankama_id": 694,
+   "name": "Dofus Pourpre",
+   "type": {
+    "name": "Dofus",
+    "id": 177
+   },
+   "level": 110,
+   "image_urls": {
+    "icon": "https://api.dofusdu.de/dofus3/v1/img/item/23001-64.png",
+    "sd": "https://api.dofusdu.de/dofus3/v1/img/item/23001-128.png"
+   },
+   "description": "Ce Dofus sent le soufre, mais aussi le brûlé. Quoi de plus normal pour le creuset primordial dont est sorti Ignemikhal, le dragon rouge qui souffle le chaud sans le froid ? Avouez qu'il y a de quoi s'enflammer.",
+   "effects": [
+    {
+     "int_minimum": 80,
+     "int_maximum": 0,
+     "type": {
+      "name": "Puissance",
+      "id": 32,
+      "is_meta": false,
+      "is_active": false
+     },
+     "ignore_int_min": false,
+     "ignore_int_max": true,
+     "formatted": "80 Puissance"
+    },
+    {
+     "int_minimum": 0,
+     "int_maximum": 0,
+     "type": {
+      "name": "Échangeable :",
+      "id": 0,
+      "is_meta": false,
+      "is_active": false
+     },
+     "ignore_int_min": true,
+     "ignore_int_max": true,
+     "formatted": "Échangeable : 0"
+    },
+    {
+     "int_minimum": 0,
+     "int_maximum": 0,
+     "type": {
+      "name": "-special spell-",
+      "id": 163,
+      "is_meta": true,
+      "is_active": false
+     },
+     "ignore_int_min": true,
+     "ignore_int_max": true,
+     "formatted": "{{spell,8395,1::Pourpre Profond}} :\n• Lorsque le porteur est attaqué, il gagne 1% de dommages finaux pendant 2 tours (cumulable 10 fois)."
+    },
+    {
+     "int_minimum": 186,
+     "int_maximum": 0,
+     "type": {
+      "name": "Attitude",
+      "id": 98,
+      "is_meta": false,
+      "is_active": false
+     },
+     "ignore_int_min": false,
+     "ignore_int_max": true,
+     "formatted": "Attitude 0"
+    }
+   ],
+   "is_weapon": false,
+   "enhanceable": true,
+   "pods": 10
+  },
+  {
+   "ankama_id": 12622,
+   "name": "Tacleur mineur",
+   "type": {
+    "name": "Trophée",
+    "id": 23
+   },
+   "level": 50,
+   "image_urls": {
+    "icon": "https://api.dofusdu.de/dofus3/v1/img/item/151079-64.png",
+    "sd": "https://api.dofusdu.de/dofus3/v1/img/item/151079-128.png"
+   },
+   "description": "Ce Trophée permet de garder les pleutres à proximité. Pour mieux les piétiner.",
+   "recipe": [
+    {
+     "item_ankama_id": 2540,
+     "item_subtype": "resources",
+     "quantity": 1
+    },
+    {
+     "item_ankama_id": 12737,
+     "item_subtype": "resources",
+     "quantity": 1
+    },
+    {
+     "item_ankama_id": 748,
+     "item_subtype": "resources",
+     "quantity": 1
+    },
+    {
+     "item_ankama_id": 2304,
+     "item_subtype": "resources",
+     "quantity": 10
+    },
+    {
+     "item_ankama_id": 2599,
+     "item_subtype": "resources",
+     "quantity": 10
+    },
+    {
+     "item_ankama_id": 13593,
+     "item_subtype": "resources",
+     "quantity": 5
+    }
+   ],
+   "effects": [
+    {
+     "int_minimum": 5,
+     "int_maximum": 0,
+     "type": {
+      "name": "Tacle",
+      "id": 26,
+      "is_meta": false,
+      "is_active": false
+     },
+     "ignore_int_min": false,
+     "ignore_int_max": true,
+     "formatted": "5 Tacle"
+    },
+    {
+     "int_minimum": 5,
+     "int_maximum": 0,
+     "type": {
+      "name": "Esquive PA",
+      "id": 75,
+      "is_meta": false,
+      "is_active": false
+     },
+     "ignore_int_min": false,
+     "ignore_int_max": true,
+     "formatted": "5 Esquive PA"
+    }
+   ],
+   "is_weapon": false,
+   "enhanceable": true,
+   "pods": 10
+  },
+  {
+   "ankama_id": 18659,
+   "name": "Bouclier en Mousse",
+   "type": {
+    "name": "Bouclier",
+    "id": 87
+   },
+   "level": 25,
+   "image_urls": {
+    "icon": "https://api.dofusdu.de/dofus3/v1/img/item/82010-64.png",
+    "sd": "https://api.dofusdu.de/dofus3/v1/img/item/82010-128.png"
+   },
+   "description": "Ce bouclier jaune, poreux mais absorbant a été conçu à partir des restes d'un animal qui avait élu domicile dans un Maskananas tombé au fond de la mer.",
+   "recipe": [
+    {
+     "item_ankama_id": 8682,
+     "item_subtype": "resources",
+     "quantity": 3
+    },
+    {
+     "item_ankama_id": 13502,
+     "item_subtype": "resources",
+     "quantity": 2
+    },
+    {
+     "item_ankama_id": 8680,
+     "item_subtype": "resources",
+     "quantity": 4
+    }
+   ],
+   "effects": [
+    {
+     "int_minimum": 16,
+     "int_maximum": 25,
+     "type": {
+      "name": "Vitalité",
+      "id": 9,
+      "is_meta": false,
+      "is_active": false
+     },
+     "ignore_int_min": false,
+     "ignore_int_max": false,
+     "formatted": "16 à 25 Vitalité"
+    },
+    {
+     "int_minimum": 4,
+     "int_maximum": 6,
+     "type": {
+      "name": "% Résistance Air",
+      "id": 16,
+      "is_meta": false,
+      "is_active": false
+     },
+     "ignore_int_min": false,
+     "ignore_int_max": false,
+     "formatted": "4 à 6% Résistance Air"
+    },
+    {
+     "int_minimum": 11,
+     "int_maximum": 15,
+     "type": {
+      "name": "Agilité",
+      "id": 36,
+      "is_meta": false,
+      "is_active": false
+     },
+     "ignore_int_min": false,
+     "ignore_int_max": false,
+     "formatted": "11 à 15 Agilité"
+    }
+   ],
+   "is_weapon": false,
+   "enhanceable": true,
+   "pods": 10,
+   "parent_set": {
+    "id": 63,
+    "name": "Panoplie en Mousse"
+   }
+  },
+  {
+   "ankama_id": 70,
+   "name": "Amulette du Hibou",
+   "type": {
+    "name": "Amulette",
+    "id": 33
+   },
+   "level": 8,
+   "image_urls": {
+    "icon": "https://api.dofusdu.de/dofus3/v1/img/item/1001-64.png",
+    "sd": "https://api.dofusdu.de/dofus3/v1/img/item/1001-128.png"
+   },
+   "description": "Cette amulette augmente l'intelligence de son porteur.",
+   "recipe": [
+    {
+     "item_ankama_id": 16524,
+     "item_subtype": "resources",
+     "quantity": 3
+    },
+    {
+     "item_ankama_id": 385,
+     "item_subtype": "resources",
+     "quantity": 3
+    }
+   ],
+   "effects": [
+    {
+     "int_minimum": 10,
+     "int_maximum": 13,
+     "type": {
+      "name": "Intelligence",
+      "id": 13,
+      "is_meta": false,
+      "is_active": false
+     },
+     "ignore_int_min": false,
+     "ignore_int_max": false,
+     "formatted": "10 à 13 Intelligence"
+    }
+   ],
+   "is_weapon": false,
+   "enhanceable": true,
+   "pods": 1
+  },
+  {
+   "ankama_id": 14961,
+   "name": "Signe de Lumino",
+   "type": {
+    "name": "Compagnon",
+    "id": 157
+   },
+   "level": 30,
+   "image_urls": {
+    "icon": "https://api.dofusdu.de/dofus3/v1/img/item/169004-64.png",
+    "sd": "https://api.dofusdu.de/dofus3/v1/img/item/169004-128.png"
+   },
+   "description": "Cet objet permet d'appeler Lumino qui combattra à vos côtés.",
+   "effects": [
+    {
+     "int_minimum": 0,
+     "int_maximum": 0,
+     "type": {
+      "name": "-special spell-",
+      "id": 163,
+      "is_meta": true,
+      "is_active": false
+     },
+     "ignore_int_min": true,
+     "ignore_int_max": true,
+     "formatted": "Occasionne des dommages Neutre."
+    },
+    {
+     "int_minimum": 0,
+     "int_maximum": 0,
+     "type": {
+      "name": "Échangeable :",
+      "id": 0,
+      "is_meta": false,
+      "is_active": false
+     },
+     "ignore_int_min": true,
+     "ignore_int_max": true,
+     "formatted": "Échangeable : 0"
+    }
+   ],
+   "is_weapon": false,
+   "enhanceable": true,
+   "pods": 1
+  },
+  {
+   "ankama_id": 33069,
+   "name": "Muldo Amande",
+   "type": {
+    "name": "Muldo",
+    "id": 242
+   },
+   "level": 60,
+   "image_urls": {
+    "icon": "https://api.dofusdu.de/dofus3/v1/img/item/97096-64.png",
+    "sd": "https://api.dofusdu.de/dofus3/v1/img/item/97096-128.png"
+   },
+   "description": "Cette monture sous-marine a su évoluer pour s'adapter à tous les terrains. Désormais c'est à vos côtés qu'elle continuera de grandir.",
+   "effects": [
+    {
+     "int_minimum": 0,
+     "int_maximum": 0,
+     "type": {
+      "name": "Fertile",
+      "id": 262,
+      "is_meta": false,
+      "is_active": false
+     },
+     "ignore_int_min": true,
+     "ignore_int_max": true,
+     "formatted": "Fertile"
+    },
+    {
+     "int_minimum": 50,
+     "int_maximum": 0,
+     "type": {
+      "name": "Fuite",
+      "id": 59,
+      "is_meta": false,
+      "is_active": false
+     },
+     "ignore_int_min": false,
+     "ignore_int_max": true,
+     "formatted": "50 Fuite"
+    },
+    {
+     "int_minimum": 1,
+     "int_maximum": 0,
+     "type": {
+      "name": "PM",
+      "id": 8,
+      "is_meta": false,
+      "is_active": false
+     },
+     "ignore_int_min": false,
+     "ignore_int_max": true,
+     "formatted": "1 PM"
+    }
+   ],
+   "is_weapon": false,
+   "enhanceable": false,
+   "pods": 1
+  },
+  {
+   "ankama_id": 66,
+   "name": "La crinière de Badoul",
+   "type": {
+    "name": "Épée",
+    "id": 80
+   },
+   "level": 33,
+   "image_urls": {
+    "icon": "https://api.dofusdu.de/dofus3/v1/img/item/6011-64.png",
+    "sd": "https://api.dofusdu.de/dofus3/v1/img/item/6011-128.png"
+   },
+   "description": "Cette épée appartenait au célèbre Badoul, vaillant guerrier ayant perdu la boule lors d'un combat.",
+   "recipe": [
+    {
+     "item_ankama_id": 387,
+     "item_subtype": "resources",
+     "quantity": 5
+    },
+    {
+     "item_ankama_id": 2468,
+     "item_subtype": "resources",
+     "quantity": 1
+    },
+    {
+     "item_ankama_id": 885,
+     "item_subtype": "resources",
+     "quantity": 6
+    }
+   ],
+   "conditions": {
+    "condition": {
+     "operator": "<",
+     "int_value": 5,
+     "element": {
+      "name": "PM",
+      "id": 8
+     }
+    },
+    "is_operand": true
+   },
+   "effects": [
+    {
+     "int_minimum": 6,
+     "int_maximum": 10,
+     "type": {
+      "name": "dommages Neutre",
+      "id": 195,
+      "is_meta": false,
+      "is_active": true
+     },
+     "ignore_int_min": false,
+     "ignore_int_max": false,
+     "formatted": "6 à 10 dommages Neutre"
+    },
+    {
+     "int_minimum": -12,
+     "int_maximum": 0,
+     "type": {
+      "name": "Tacle",
+      "id": 26,
+      "is_meta": false,
+      "is_active": false
+     },
+     "ignore_int_min": false,
+     "ignore_int_max": true,
+     "formatted": "-12 Tacle"
+    },
+    {
+     "int_minimum": -12,
+     "int_maximum": 0,
+     "type": {
+      "name": "Fuite",
+      "id": 59,
+      "is_meta": false,
+      "is_active": false
+     },
+     "ignore_int_min": false,
+     "ignore_int_max": true,
+     "formatted": "-12 Fuite"
+    },
+    {
+     "int_minimum": 1,
+     "int_maximum": 0,
+     "type": {
+      "name": "PM",
+      "id": 8,
+      "is_meta": false,
+      "is_active": false
+     },
+     "ignore_int_min": false,
+     "ignore_int_max": true,
+     "formatted": "1 PM"
+    }
+   ],
+   "is_weapon": true,
+   "enhanceable": true,
+   "pods": 10,
+   "critical_hit_probability": 30,
+   "critical_hit_bonus": 5,
+   "max_cast_per_turn": 2,
+   "ap_cost": 2,
+   "range": {
+    "min": 1,
+    "max": 1
+   }
+  },
+  {
+   "ankama_id": 180,
+   "name": "La Baguette des Limbes",
+   "type": {
+    "name": "Baguette",
+    "id": 65
+   },
+   "level": 105,
+   "image_urls": {
+    "icon": "https://api.dofusdu.de/dofus3/v1/img/item/3007-64.png",
+    "sd": "https://api.dofusdu.de/dofus3/v1/img/item/3007-128.png"
+   },
+   "description": "Cette baguette provient des Limbes de Syrastass. La légende raconte qu'elle permet de faire fleurir des champs entiers de pâquerettes à la simple demande de son porteur.",
+   "recipe": [
+    {
+     "item_ankama_id": 14921,
+     "item_subtype": "resources",
+     "quantity": 2
+    },
+    {
+     "item_ankama_id": 315,
+     "item_subtype": "resources",
+     "quantity": 3
+    },
+    {
+     "item_ankama_id": 8384,
+     "item_subtype": "resources",
+     "quantity": 1
+    },
+    {
+     "item_ankama_id": 14512,
+     "item_subtype": "resources",
+     "quantity": 17
+    },
+    {
+     "item_ankama_id": 2805,
+     "item_subtype": "resources",
+     "quantity": 2
+    },
+    {
+     "item_ankama_id": 2620,
+     "item_subtype": "resources",
+     "quantity": 6
+    },
+    {
+     "item_ankama_id": 14517,
+     "item_subtype": "resources",
+     "quantity": 1
+    }
+   ],
+   "conditions": {
+    "is_operand": false,
+    "relation": "and",
+    "children": [
+     {
+      "is_operand": false,
+      "relation": "and",
+      "children": [
+       {
+        "condition": {
+         "operator": "<",
+         "int_value": 12,
+         "element": {
+          "name": "PA",
+          "id": 12
+         }
+        },
+        "is_operand": true
+       },
+       {
+        "condition": {
+         "operator": "<",
+         "int_value": 6,
+         "element": {
+          "name": "PM",
+          "id": 8
+         }
+        },
+        "is_operand": true
+       }
+      ]
+     },
+     {
+      "condition": {
+       "operator": ">",
+       "int_value": 99,
+       "element": {
+        "name": "Sagesse",
+        "id": 10
+       }
+      },
+      "is_operand": true
+     }
+    ]
+   },
+   "effects": [
+    {
+     "int_minimum": 1,
+     "int_maximum": 0,
+     "type": {
+      "name": "PA",
+      "id": 12,
+      "is_meta": false,
+      "is_active": false
+     },
+     "ignore_int_min": false,
+     "ignore_int_max": true,
+     "formatted": "1 PA"
+    },
+    {
+     "int_minimum": 1,
+     "int_maximum": 0,
+     "type": {
+      "name": "PM",
+      "id": 8,
+      "is_meta": false,
+      "is_active": false
+     },
+     "ignore_int_min": false,
+     "ignore_int_max": true,
+     "formatted": "1 PM"
+    },
+    {
+     "int_minimum": 16,
+     "int_maximum": 20,
+     "type": {
+      "name": "dommages Neutre",
+      "id": 195,
+      "is_meta": false,
+      "is_active": true
+     },
+     "ignore_int_min": false,
+     "ignore_int_max": false,
+     "formatted": "16 à 20 dommages Neutre"
+    },
+    {
+     "int_minimum": 1,
+     "int_maximum": 0,
+     "type": {
+      "name": "Portée",
+      "id": 31,
+      "is_meta": false,
+      "is_active": false
+     },
+     "ignore_int_min": false,
+     "ignore_int_max": true,
+     "formatted": "1 Portée"
+    },
+    {
+     "int_minimum": -40,
+     "int_maximum": -11,
+     "type": {
+      "name": "Force",
+      "id": 45,
+      "is_meta": false,
+      "is_active": false
+     },
+     "ignore_int_min": false,
+     "ignore_int_max": false,
+     "formatted": "-40 à -11 Force"
+    },
+    {
+     "int_minimum": 21,
+     "int_maximum": 40,
+     "type": {
+      "name": "Sagesse",
+      "id": 10,
+      "is_meta": false,
+      "is_active": false
+     },
+     "ignore_int_min": false,
+     "ignore_int_max": false,
+     "formatted": "21 à 40 Sagesse"
+    },
+    {
+     "int_minimum": 21,
+     "int_maximum": 40,
+     "type": {
+      "name": "Intelligence",
+      "id": 13,
+      "is_meta": false,
+      "is_active": false
+     },
+     "ignore_int_min": false,
+     "ignore_int_max": false,
+     "formatted": "21 à 40 Intelligence"
+    }
+   ],
+   "is_weapon": true,
+   "enhanceable": true,
+   "pods": 10,
+   "critical_hit_probability": 25,
+   "critical_hit_bonus": 10,
+   "max_cast_per_turn": 1,
+   "ap_cost": 4,
+   "range": {
+    "min": 2,
+    "max": 4
+   }
+  },
+  {
+   "ankama_id": 16182,
+   "name": "Obstructeur mineur",
+   "type": {
+    "name": "Trophée",
+    "id": 23
+   },
+   "level": 50,
+   "image_urls": {
+    "icon": "https://api.dofusdu.de/dofus3/v1/img/item/151190-64.png",
+    "sd": "https://api.dofusdu.de/dofus3/v1/img/item/151190-128.png"
+   },
+   "description": "A défaut de trépasser, vos ennemis ne passeront pas.",
+   "recipe": [
+    {
+     "item_ankama_id": 749,
+     "item_subtype": "resources",
+     "quantity": 1
+    },
+    {
+     "item_ankama_id": 12737,
+     "item_subtype": "resources",
+     "quantity": 1
+    },
+    {
+     "item_ankama_id": 2543,
+     "item_subtype": "resources",
+     "quantity": 1
+    },
+    {
+     "item_ankama_id": 14635,
+     "item_subtype": "resources",
+     "quantity": 10
+    },
+    {
+     "item_ankama_id": 16148,
+     "item_subtype": "resources",
+     "quantity": 10
+    },
+    {
+     "item_ankama_id": 2554,
+     "item_subtype": "resources",
+     "quantity": 5
+    }
+   ],
+   "conditions": {
+    "condition": {
+     "operator": "<",
+     "int_value": 2,
+     "element": {
+      "name": "Bonus de panoplies",
+      "id": 72
+     }
+    },
+    "is_operand": true
+   },
+   "effects": [
+    {
+     "int_minimum": 10,
+     "int_maximum": 0,
+     "type": {
+      "name": "Tacle",
+      "id": 26,
+      "is_meta": false,
+      "is_active": false
+     },
+     "ignore_int_min": false,
+     "ignore_int_max": true,
+     "formatted": "10 Tacle"
+    }
+   ],
+   "is_weapon": false,
+   "enhanceable": true,
+   "pods": 10
+  },
+  {
+   "ankama_id": 34569,
+   "name": "Test Masquer effet",
+   "type": {
+    "name": "",
+    "id": 212
+   },
+   "level": 1,
+   "image_urls": {
+    "icon": "https://api.dofusdu.de/dofus3/v1/img/item/0-64.png",
+    "sd": "https://api.dofusdu.de/dofus3/v1/img/item/0-128.png"
+   },
+   "description": "",
+   "is_weapon": false,
+   "enhanceable": true,
+   "pods": 0
+  },
+  {
+   "ankama_id": 953,
+   "name": "Cape du Tofu Fou",
+   "type": {
+    "name": "Cape",
+    "id": 43
+   },
+   "level": 36,
+   "image_urls": {
+    "icon": "https://api.dofusdu.de/dofus3/v1/img/item/17019-64.png",
+    "sd": "https://api.dofusdu.de/dofus3/v1/img/item/17019-128.png"
+   },
+   "description": "Cette cape, cousue main avec des plumes de Tofus, permet au héros qui la porte de courir plus vite et de s'échapper plus facilement des zones de tacle.",
+   "recipe": [
+    {
+     "item_ankama_id": 12745,
+     "item_subtype": "resources",
+     "quantity": 1
+    },
+    {
+     "item_ankama_id": 301,
+     "item_subtype": "resources",
+     "quantity": 5
+    },
+    {
+     "item_ankama_id": 8557,
+     "item_subtype": "resources",
+     "quantity": 4
+    }
+   ],
+   "effects": [
+    {
+     "int_minimum": 31,
+     "int_maximum": 60,
+     "type": {
+      "name": "Agilité",
+      "id": 36,
+      "is_meta": false,
+      "is_active": false
+     },
+     "ignore_int_min": false,
+     "ignore_int_max": false,
+     "formatted": "31 à 60 Agilité"
+    },
+    {
+     "int_minimum": 2,
+     "int_maximum": 0,
+     "type": {
+      "name": "PM",
+      "id": 8,
+      "is_meta": false,
+      "is_active": false
+     },
+     "ignore_int_min": false,
+     "ignore_int_max": true,
+     "formatted": "2 PM"
+    },
+    {
+     "int_minimum": -1,
+     "int_maximum": 0,
+     "type": {
+      "name": "PA",
+      "id": 12,
+      "is_meta": false,
+      "is_active": false
+     },
+     "ignore_int_min": false,
+     "ignore_int_max": true,
+     "formatted": "-1 PA"
+    },
+    {
+     "int_minimum": -30,
+     "int_maximum": 0,
+     "type": {
+      "name": "Sagesse",
+      "id": 10,
+      "is_meta": false,
+      "is_active": false
+     },
+     "ignore_int_min": false,
+     "ignore_int_max": true,
+     "formatted": "-30 Sagesse"
+    }
+   ],
+   "is_weapon": false,
+   "enhanceable": true,
+   "pods": 10
+  },
+  {
+   "ankama_id": 1039,
+   "name": "Dagues Fourbesques",
+   "type": {
+    "name": "Dague",
+    "id": 93
+   },
+   "level": 67,
+   "image_urls": {
+    "icon": "https://api.dofusdu.de/dofus3/v1/img/item/5011-64.png",
+    "sd": "https://api.dofusdu.de/dofus3/v1/img/item/5011-128.png"
+   },
+   "description": "Ces dagues Sram possèdent une forme particulièrement fourbe. Tellement fourbe qu'on se demande si ce sont vraiment des dagues. Lorsque la réponse vient, il est souvent trop tard...",
+   "recipe": [
+    {
+     "item_ankama_id": 843,
+     "item_subtype": "resources",
+     "quantity": 8
+    },
+    {
+     "item_ankama_id": 9382,
+     "item_subtype": "resources",
+     "quantity": 2
+    },
+    {
+     "item_ankama_id": 14282,
+     "item_subtype": "resources",
+     "quantity": 1
+    },
+    {
+     "item_ankama_id": 12015,
+     "item_subtype": "resources",
+     "quantity": 1
+    },
+    {
+     "item_ankama_id": 2540,
+     "item_subtype": "resources",
+     "quantity": 2
+    }
+   ],
+   "effects": [
+    {
+     "int_minimum": 9,
+     "int_maximum": 14,
+     "type": {
+      "name": "dommages Neutre",
+      "id": 195,
+      "is_meta": false,
+      "is_active": true
+     },
+     "ignore_int_min": false,
+     "ignore_int_max": false,
+     "formatted": "9 à 14 dommages Neutre"
+    },
+    {
+     "int_minimum": 51,
+     "int_maximum": 70,
+     "type": {
+      "name": "Vitalité",
+      "id": 9,
+      "is_meta": false,
+      "is_active": false
+     },
+     "ignore_int_min": false,
+     "ignore_int_max": false,
+     "formatted": "51 à 70 Vitalité"
+    },
+    {
+     "int_minimum": -35,
+     "int_maximum": 0,
+     "type": {
+      "name": "Force",
+      "id": 45,
+      "is_meta": false,
+      "is_active": false
+     },
+     "ignore_int_min": false,
+     "ignore_int_max": true,
+     "formatted": "-35 Force"
+    },
+    {
+     "int_minimum": -35,
+     "int_maximum": 0,
+     "type": {
+      "name": "Intelligence",
+      "id": 13,
+      "is_meta": false,
+      "is_active": false
+     },
+     "ignore_int_min": false,
+     "ignore_int_max": true,
+     "formatted": "-35 Intelligence"
+    },
+    {
+     "int_minimum": 51,
+     "int_maximum": 70,
+     "type": {
+      "name": "Agilité",
+      "id": 36,
+      "is_meta": false,
+      "is_active": false
+     },
+     "ignore_int_min": false,
+     "ignore_int_max": false,
+     "formatted": "51 à 70 Agilité"
+    },
+    {
+     "int_minimum": 11,
+     "int_maximum": 15,
+     "type": {
+      "name": "Sagesse",
+      "id": 10,
+      "is_meta": false,
+      "is_active": false
+     },
+     "ignore_int_min": false,
+     "ignore_int_max": false,
+     "formatted": "11 à 15 Sagesse"
+    },
+    {
+     "int_minimum": 4,
+     "int_maximum": 5,
+     "type": {
+      "name": "Fuite",
+      "id": 59,
+      "is_meta": false,
+      "is_active": false
+     },
+     "ignore_int_min": false,
+     "ignore_int_max": false,
+     "formatted": "4 à 5 Fuite"
+    },
+    {
+     "int_minimum": 7,
+     "int_maximum": 10,
+     "type": {
+      "name": "Dommage Critique",
+      "id": 38,
+      "is_meta": false,
+      "is_active": false
+     },
+     "ignore_int_min": false,
+     "ignore_int_max": false,
+     "formatted": "7 à 10 Dommages Critiques"
+    },
+    {
+     "int_minimum": 4,
+     "int_maximum": 5,
+     "type": {
+      "name": "% Critique",
+      "id": 29,
+      "is_meta": false,
+      "is_active": false
+     },
+     "ignore_int_min": false,
+     "ignore_int_max": false,
+     "formatted": "4 à 5% Critique"
+    }
+   ],
+   "is_weapon": true,
+   "enhanceable": true,
+   "pods": 10,
+   "critical_hit_probability": 30,
+   "critical_hit_bonus": 5,
+   "max_cast_per_turn": 3,
+   "ap_cost": 2,
+   "range": {
+    "min": 1,
+    "max": 1
+   }
+  },
+  {
+   "ankama_id": 1054,
+   "name": "Cruelle Pelle-Truelle",
+   "type": {
+    "name": "Pelle",
+    "id": 52
+   },
+   "level": 53,
+   "image_urls": {
+    "icon": "https://api.dofusdu.de/dofus3/v1/img/item/8015-64.png",
+    "sd": "https://api.dofusdu.de/dofus3/v1/img/item/8015-128.png"
+   },
+   "description": "Croisement entre une pelle et une truelle, la pelle-truelle perdit son caractère utile pour devenir une arme incontournable. Rapide à manier et à ranger grâce à sa petite taille, c'est l'accessoire idéal de tout Enutrof aimant l'alcool.",
+   "recipe": [
+    {
+     "item_ankama_id": 8141,
+     "item_subtype": "resources",
+     "quantity": 2
+    },
+    {
+     "item_ankama_id": 8681,
+     "item_subtype": "resources",
+     "quantity": 1
+    },
+    {
+     "item_ankama_id": 2540,
+     "item_subtype": "resources",
+     "quantity": 1
+    },
+    {
+     "item_ankama_id": 8388,
+     "item_subtype": "resources",
+     "quantity": 3
+    }
+   ],
+   "conditions": {
+    "condition": {
+     "operator": "<",
+     "int_value": 5,
+     "element": {
+      "name": "PM",
+      "id": 8
+     }
+    },
+    "is_operand": true
+   },
+   "effects": [
+    {
+     "int_minimum": 6,
+     "int_maximum": 10,
+     "type": {
+      "name": "dommages Neutre",
+      "id": 195,
+      "is_meta": false,
+      "is_active": true
+     },
+     "ignore_int_min": false,
+     "ignore_int_max": false,
+     "formatted": "6 à 10 dommages Neutre"
+    },
+    {
+     "int_minimum": -60,
+     "int_maximum": 0,
+     "type": {
+      "name": "Force",
+      "id": 45,
+      "is_meta": false,
+      "is_active": false
+     },
+     "ignore_int_min": false,
+     "ignore_int_max": true,
+     "formatted": "-60 Force"
+    },
+    {
+     "int_minimum": -60,
+     "int_maximum": 0,
+     "type": {
+      "name": "Intelligence",
+      "id": 13,
+      "is_meta": false,
+      "is_active": false
+     },
+     "ignore_int_min": false,
+     "ignore_int_max": true,
+     "formatted": "-60 Intelligence"
+    },
+    {
+     "int_minimum": 41,
+     "int_maximum": 60,
+     "type": {
+      "name": "Agilité",
+      "id": 36,
+      "is_meta": false,
+      "is_active": false
+     },
+     "ignore_int_min": false,
+     "ignore_int_max": false,
+     "formatted": "41 à 60 Agilité"
+    },
+    {
+     "int_minimum": 4,
+     "int_maximum": 6,
+     "type": {
+      "name": "Dommage Air",
+      "id": 47,
+      "is_meta": false,
+      "is_active": false
+     },
+     "ignore_int_min": false,
+     "ignore_int_max": false,
+     "formatted": "4 à 6 Dommages Air"
+    },
+    {
+     "int_minimum": 1,
+     "int_maximum": 0,
+     "type": {
+      "name": "PM",
+      "id": 8,
+      "is_meta": false,
+      "is_active": false
+     },
+     "ignore_int_min": false,
+     "ignore_int_max": true,
+     "formatted": "1 PM"
+    }
+   ],
+   "is_weapon": true,
+   "enhanceable": true,
+   "pods": 10,
+   "critical_hit_probability": 30,
+   "critical_hit_bonus": 15,
+   "max_cast_per_turn": 1,
+   "ap_cost": 3,
+   "range": {
+    "min": 1,
+    "max": 1
+   }
+  }
+ ]
+}
