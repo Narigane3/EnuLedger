@@ -1,5 +1,12 @@
 import { Link } from '@inertiajs/react';
-import { BookOpen, FolderGit2, LayoutGrid, Search, Users } from 'lucide-react';
+import {
+    BookOpen,
+    FolderGit2,
+    LayoutGrid,
+    Search,
+    ShoppingCart,
+    Users,
+} from 'lucide-react';
 import AppLogo from '@/components/app-logo';
 import { NavFooter } from '@/components/nav-footer';
 import { NavMain } from '@/components/nav-main';
@@ -16,6 +23,7 @@ import {
 import { dashboard } from '@/routes';
 import { index as catalogIndex } from '@/routes/catalog';
 import { index as charactersIndex } from '@/routes/characters';
+import { index as purchasesIndex } from '@/routes/purchases';
 import type { NavItem } from '@/types';
 
 const mainNavItems: NavItem[] = [
@@ -33,6 +41,11 @@ const mainNavItems: NavItem[] = [
         title: 'Catalogue',
         href: catalogIndex(),
         icon: Search,
+    },
+    {
+        title: 'Achats',
+        href: purchasesIndex(),
+        icon: ShoppingCart,
     },
 ];
 
