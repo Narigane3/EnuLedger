@@ -92,6 +92,7 @@ export type PriceStats = {
     avg: number;
     max: number;
     last: number;
+    /** Ratio (0.16 = 16 %): standard deviation over the mean. */
     volatility: number;
     count: number;
 };

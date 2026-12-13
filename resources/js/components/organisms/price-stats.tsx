@@ -32,7 +32,7 @@ export default function PriceStatsCards({
                         label="Volatilité"
                         hint="Écart-type rapporté à la moyenne"
                     >
-                        {stats.volatility.toLocaleString('fr-FR', {
+                        {(stats.volatility * 100).toLocaleString('fr-FR', {
                             maximumFractionDigits: 1,
                         })}{' '}
                         %
