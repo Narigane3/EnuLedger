@@ -43,6 +43,25 @@ class EloquentEquipmentSetRepository implements EquipmentSetRepository
         $set->delete();
     }
 
+    public function updateStatsSettings(EquipmentSet $set, array $attributes): EquipmentSet
+    {
+        $set->update($attributes);
+
+        return $set;
+    }
+
+    public function findOwned(int $userId, array $ids): Collection
+    {
+        $sets = EquipmentSet::query()
+            ->whereIn('id', $ids)
+            ->whereHas('character', fn ($query) => $query->where('user_id', $userId))
+            ->with('character.server')
+            ->get()
+            ->keyBy('id');
+
+        return collect($ids)->map(fn (int $id) => $sets->get($id))->filter()->values();
+    }
+
     public function nameExists(int $characterId, string $name, ?int $ignoreId = null): bool
     {
         return EquipmentSet::query()

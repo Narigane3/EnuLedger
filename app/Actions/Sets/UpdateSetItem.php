@@ -13,6 +13,7 @@ use App\Domain\Sets\ItemStatus;
 use App\Domain\Sets\ItemStatusMachine;
 use App\Domain\Sets\SetItemChanges;
 use App\Domain\Sets\SetItemRepository;
+use App\Domain\Stats\Events\EquipmentSetChanged;
 use App\Models\SetItem;
 use App\Models\User;
 use Illuminate\Support\Arr;
@@ -75,7 +76,7 @@ class UpdateSetItem
             return $item;
         }
 
-        return DB::transaction(function () use ($item, $attributes, $from, $to, $statusChanged, $relisted, $tax, $actor) {
+        $result = DB::transaction(function () use ($item, $attributes, $from, $to, $statusChanged, $relisted, $tax, $actor) {
             $before = $item->only(self::PRICE_FIELDS);
             $item = $this->items->update($item, $attributes);
 
@@ -112,6 +113,10 @@ class UpdateSetItem
 
             return $item;
         });
+
+        event(new EquipmentSetChanged($item->equipment_set_id, 'item.updated'));
+
+        return $result;
     }
 
     /**

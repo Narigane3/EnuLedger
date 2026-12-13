@@ -8,6 +8,11 @@ use App\Actions\Sets\DeleteEquipmentSet;
 use App\Actions\Sets\ListTransferTargets;
 use App\Actions\Sets\ShowEquipmentSet;
 use App\Actions\Sets\UpdateEquipmentSet;
+use App\Actions\Stats\ComputeSetStats;
+use App\Domain\Stats\ConstraintResult;
+use App\Domain\Stats\ConstraintStatus;
+use App\Domain\Stats\ItemConstraints;
+use App\Domain\Stats\SetStats;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Sets\StoreEquipmentSetRequest;
 use App\Http\Requests\Sets\UpdateEquipmentSetRequest;
@@ -39,18 +44,20 @@ class EquipmentSetController extends Controller
         return to_route('sets.show', $set);
     }
 
-    public function show(EquipmentSet $equipmentSet, ShowEquipmentSet $showSet, ListTransferTargets $transferTargets, ComputeSetLedger $setLedger): Response
+    public function show(EquipmentSet $equipmentSet, ShowEquipmentSet $showSet, ListTransferTargets $transferTargets, ComputeSetLedger $setLedger, ComputeSetStats $computeStats): Response
     {
         Gate::authorize('view', $equipmentSet);
 
         $page = $showSet->handle($equipmentSet);
         $equipmentSet->load(['character.breedClass', 'character.server']);
+        $stats = $computeStats->handle($equipmentSet);
 
         return Inertia::render('sets/show', [
             'character' => CharacterResource::make($equipmentSet->character)->resolve(),
             'set' => EquipmentSetResource::make($equipmentSet)->resolve(),
             'items' => SetItemResource::collection($page['items'])->resolve(),
             'ledger' => $setLedger->handle($equipmentSet)->toArray(),
+            'statsSummary' => $this->statsSummary($stats),
             'transferTargets' => $transferTargets->handle($equipmentSet)
                 ->map(fn (EquipmentSet $target) => [
                     'id' => $target->id,
@@ -86,6 +93,35 @@ class EquipmentSetController extends Controller
         Inertia::flash('toast', ['type' => 'success', 'message' => __('Set deleted.')]);
 
         return to_route('characters.show', $characterId);
+    }
+
+    /**
+     * Level and constraint alerts shown on the set page (only the constraints that are not satisfied).
+     *
+     * @return array{requiredLevel: int, referenceLevel: int, failing: int, constraints: list<array{itemId: int, results: list<array<string, mixed>>}>}
+     */
+    private function statsSummary(SetStats $stats): array
+    {
+        $constraints = [];
+
+        /** @var ItemConstraints $item */
+        foreach ($stats->constraints as $item) {
+            $results = array_values(array_filter(
+                $item->results,
+                fn (ConstraintResult $r) => $r->status !== ConstraintStatus::Ok,
+            ));
+
+            if ($results !== []) {
+                $constraints[] = ['itemId' => $item->setItemId, 'results' => array_map(fn (ConstraintResult $r) => $r->toArray(), $results)];
+            }
+        }
+
+        return [
+            'requiredLevel' => $stats->level['required'],
+            'referenceLevel' => $stats->level['reference'],
+            'failing' => $stats->failing(),
+            'constraints' => $constraints,
+        ];
     }
 
     /** @return array{id: int, name: string, slug: string, group: string, max: int, free: int} */

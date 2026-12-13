@@ -9,6 +9,7 @@ use App\Domain\Sets\ItemHistory;
 use App\Domain\Sets\ItemStatus;
 use App\Domain\Sets\SetItemRepository;
 use App\Domain\Sets\SlotRepository;
+use App\Domain\Stats\Events\EquipmentSetChanged;
 use App\Models\EquipmentSet;
 use App\Models\SetItem;
 use App\Models\User;
@@ -33,12 +34,16 @@ class AddSetItem
             throw SlotCapacityExceeded::forSlot($slot->name, $slot->max_per_set);
         }
 
-        return DB::transaction(function () use ($set, $slot, $used, $actor) {
+        $result = DB::transaction(function () use ($set, $slot, $used, $actor) {
             $item = $this->items->create($set, $slot->id, $used + 1, ['status' => ItemStatus::ToBuy]);
 
             $this->history->record(new ItemEventData($item->id, $actor?->id, ItemEventType::Created, to: ItemStatus::ToBuy));
 
             return $item;
         });
+
+        event(new EquipmentSetChanged($set->id, 'item.added'));
+
+        return $result;
     }
 }

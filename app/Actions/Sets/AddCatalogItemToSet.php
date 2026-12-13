@@ -11,6 +11,7 @@ use App\Domain\Sets\ItemHistory;
 use App\Domain\Sets\ItemStatus;
 use App\Domain\Sets\SetItemRepository;
 use App\Domain\Sets\SlotRepository;
+use App\Domain\Stats\Events\EquipmentSetChanged;
 use App\Models\CatalogItem;
 use App\Models\EquipmentSet;
 use App\Models\SetItem;
@@ -30,11 +31,13 @@ class AddCatalogItemToSet
      * slot, otherwise a new line when the slot has room. The name is copied: later catalogue changes
      * never alter an existing line (CDC F8.9).
      *
+     * @param  bool  $notify  false when the caller dispatches EquipmentSetChanged itself (bulk additions)
+     *
      * @throws CatalogItemNotEquippable
      * @throws ItemAlreadyInSet
      * @throws SlotCapacityExceeded
      */
-    public function handle(EquipmentSet $set, CatalogItem $catalogItem, ?User $actor = null): SetItem
+    public function handle(EquipmentSet $set, CatalogItem $catalogItem, ?User $actor = null, bool $notify = true): SetItem
     {
         $slot = $catalogItem->is_active && $catalogItem->slot_id !== null
             ? $this->slots->find($catalogItem->slot_id)
@@ -48,7 +51,7 @@ class AddCatalogItemToSet
             throw ItemAlreadyInSet::forItem($catalogItem->name);
         }
 
-        return DB::transaction(function () use ($set, $catalogItem, $slot, $actor) {
+        $line = DB::transaction(function () use ($set, $catalogItem, $slot, $actor) {
             $attributes = [
                 'catalog_item_id' => $catalogItem->id,
                 'name' => $catalogItem->name,
@@ -79,5 +82,11 @@ class AddCatalogItemToSet
 
             return $line;
         });
+
+        if ($notify) {
+            event(new EquipmentSetChanged($set->id, 'item.added'));
+        }
+
+        return $line;
     }
 }

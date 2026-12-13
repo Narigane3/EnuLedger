@@ -9,6 +9,7 @@ use App\Domain\Sets\ItemEventType;
 use App\Domain\Sets\ItemHistory;
 use App\Domain\Sets\ItemStatus;
 use App\Domain\Sets\SetItemRepository;
+use App\Domain\Stats\Events\EquipmentSetChanged;
 use App\Models\EquipmentSet;
 use App\Models\SetItem;
 use App\Models\User;
@@ -56,7 +57,7 @@ class TransferSetItem
 
         $slot = $item->slot;
 
-        return DB::transaction(function () use ($item, $source, $target, $sourceCharacter, $targetCharacter, $slot, $actor) {
+        $result = DB::transaction(function () use ($item, $source, $target, $sourceCharacter, $targetCharacter, $slot, $actor) {
             $emptyLine = $this->items->findEmptyLine($target, $slot->id);
 
             if ($emptyLine !== null) {
@@ -111,5 +112,10 @@ class TransferSetItem
 
             return $item;
         });
+
+        event(new EquipmentSetChanged($source->id, 'item.transferred'));
+        event(new EquipmentSetChanged($target->id, 'item.transferred'));
+
+        return $result;
     }
 }

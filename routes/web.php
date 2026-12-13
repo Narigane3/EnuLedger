@@ -9,10 +9,12 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Sets\EquipmentSetController;
 use App\Http\Controllers\Sets\EquipmentSetDuplicateController;
 use App\Http\Controllers\Sets\SetCatalogItemController;
+use App\Http\Controllers\Sets\SetCompareController;
 use App\Http\Controllers\Sets\SetGameSetController;
 use App\Http\Controllers\Sets\SetItemController;
 use App\Http\Controllers\Sets\SetItemHistoryController;
 use App\Http\Controllers\Sets\SetItemTransferController;
+use App\Http\Controllers\Sets\SetStatsController;
 use Illuminate\Support\Facades\Route;
 
 Route::inertia('/', 'welcome')->name('home');
@@ -30,7 +32,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('catalog/{catalogItem}/image', CatalogImageController::class)->whereNumber('catalogItem')->name('catalog.image');
 
     Route::post('characters/{character}/sets', [EquipmentSetController::class, 'store'])->name('characters.sets.store');
+    Route::get('sets/compare', SetCompareController::class)->name('sets.compare');
     Route::get('sets/{equipmentSet}', [EquipmentSetController::class, 'show'])->name('sets.show');
+    Route::get('sets/{equipmentSet}/stats', [SetStatsController::class, 'show'])->name('sets.stats.show');
+    Route::patch('sets/{equipmentSet}/stats-settings', [SetStatsController::class, 'updateSettings'])->name('sets.stats-settings.update');
+    Route::put('sets/{equipmentSet}/characteristics', [SetStatsController::class, 'updateCharacteristics'])->name('sets.characteristics.update');
     Route::patch('sets/{equipmentSet}', [EquipmentSetController::class, 'update'])->name('sets.update');
     Route::delete('sets/{equipmentSet}', [EquipmentSetController::class, 'destroy'])->name('sets.destroy');
     Route::post('sets/{equipmentSet}/duplicate', EquipmentSetDuplicateController::class)->name('sets.duplicate');
