@@ -1,5 +1,5 @@
 import { Link } from '@inertiajs/react';
-import { ArrowRightLeft, History, Search, Trash2 } from 'lucide-react';
+import { ArrowRightLeft, Hammer, History, Search, Trash2 } from 'lucide-react';
 import ConstraintBadge from '@/components/atoms/constraint-badge';
 import ItemImage from '@/components/atoms/item-image';
 import KamasInput from '@/components/molecules/kamas-input';
@@ -8,6 +8,7 @@ import StatusSelect from '@/components/molecules/status-select';
 import { describeNetResale, describeTax } from '@/domain/ledger';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { compare as productionCompare } from '@/routes/production';
 import { index as catalogIndex, show as catalogShow } from '@/routes/catalog';
 import {
     catalogSearchQuery,
@@ -160,6 +161,20 @@ export default function SetItemRow({
                 >
                     <History />
                 </Button>
+                {item.catalogItemId !== null && (
+                    <Button
+                        variant="ghost"
+                        size="icon"
+                        aria-label="Fabriquer ?"
+                        title="Fabriquer ou acheter ?"
+                        data-test="craft-or-buy"
+                        asChild
+                    >
+                        <Link href={productionCompare(item.catalogItemId)}>
+                            <Hammer />
+                        </Link>
+                    </Button>
+                )}
                 {isTransferable(item) && (
                     <Button
                         variant="ghost"
