@@ -18,7 +18,7 @@ class ReferenceDataSeeder extends Seeder
     /** @var list<string> */
     private const CLASSES = [
         'Féca', 'Osamodas', 'Enutrof', 'Sram', 'Xélor', 'Ecaflip', 'Eniripsa', 'Iop', 'Crâ', 'Sadida',
-        'Sacrieur', 'Pandawa', 'Roublard', 'Zobal', 'Steamer', 'Eliotrope', 'Huppermage', 'Ouginak', 'Forgelance',
+        'Sacrieur', 'Pandawa', 'Roublard', 'Zobal', 'Steamer', 'Eliotrope', 'Huppermage', 'Ouginak', 'Forgelance', 'Bellaphone',
     ];
 
     /** @var list<string> */
