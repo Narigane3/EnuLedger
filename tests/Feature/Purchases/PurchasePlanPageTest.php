@@ -209,6 +209,7 @@ class PurchasePlanPageTest extends TestCase
         };
 
         $this->line($set, 'hat', ['name' => 'Chapeau', 'estimated_price' => 100]);
+        $count(); // warm-up: the first request also loads the user's roles (shared isAdmin prop) once
         $small = $count();
 
         foreach (['cloak', 'amulet', 'belt', 'boots', 'weapon', 'shield'] as $slug) {
