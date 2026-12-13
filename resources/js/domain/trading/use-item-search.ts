@@ -4,7 +4,10 @@ import { ITEM_SEARCH_DEBOUNCE_MS, ITEM_SEARCH_MIN_LENGTH } from './rules';
 import type { ItemSearchResult } from './types';
 
 /** Debounced catalogue search for the item field; cancels the previous request. */
-export function useItemSearch(query: string): {
+export function useItemSearch(
+    query: string,
+    slot?: string,
+): {
     results: ItemSearchResult[];
     searching: boolean;
 } {
@@ -29,11 +32,16 @@ export function useItemSearch(query: string): {
             controller.current = current;
             setSearching(true);
 
-            fetch(itemSearch({ query: { q: term } }).url, {
-                signal: current.signal,
-                headers: { Accept: 'application/json' },
-                credentials: 'same-origin',
-            })
+            fetch(
+                itemSearch({
+                    query: slot ? { q: term, slot } : { q: term },
+                }).url,
+                {
+                    signal: current.signal,
+                    headers: { Accept: 'application/json' },
+                    credentials: 'same-origin',
+                },
+            )
                 .then((response) =>
                     response.ok ? response.json() : Promise.resolve([]),
                 )
@@ -55,7 +63,7 @@ export function useItemSearch(query: string): {
             window.clearTimeout(timer);
             controller.current?.abort();
         };
-    }, [query]);
+    }, [query, slot]);
 
     return { results, searching };
 }

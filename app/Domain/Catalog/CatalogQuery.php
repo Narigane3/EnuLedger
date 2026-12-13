@@ -61,9 +61,10 @@ interface CatalogQuery
     /**
      * Active items of ANY category (equipment, resources) whose name matches every word, best match first.
      *
+     * @param  string|null  $slot  slug of an equipment slot: only items that fit it
      * @return Collection<int, CatalogItem>
      */
-    public function searchTradable(string $query, int $limit = 10): Collection;
+    public function searchTradable(string $query, int $limit = 10, ?string $slot = null): Collection;
 
     /** An active item of any category, without relations. */
     public function findTradable(int $id): ?CatalogItem;

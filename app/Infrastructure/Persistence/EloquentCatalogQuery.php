@@ -218,7 +218,7 @@ class EloquentCatalogQuery implements CatalogQuery
         $query->orderBy('name');
     }
 
-    public function searchTradable(string $query, int $limit = 10): Collection
+    public function searchTradable(string $query, int $limit = 10, ?string $slot = null): Collection
     {
         $normalized = CatalogPayloadMapper::searchName(trim($query));
         $words = array_values(array_filter(preg_split('/\s+/', $normalized) ?: []));
@@ -228,6 +228,9 @@ class EloquentCatalogQuery implements CatalogQuery
         }
 
         $items = CatalogItem::query()->where('is_active', true);
+        if ($slot !== null) {
+            $items->whereIn('slot_id', Slot::query()->where('slug', $slot)->select('id'));
+        }
         foreach ($words as $word) {
             $items->whereRaw("search_name like ? escape '!'", ['%'.$this->escapeLike($word).'%']);
         }

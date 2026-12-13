@@ -2,8 +2,10 @@ import { Link } from '@inertiajs/react';
 import { ArrowRightLeft, Hammer, History, Search, Trash2 } from 'lucide-react';
 import ConstraintBadge from '@/components/atoms/constraint-badge';
 import ItemImage from '@/components/atoms/item-image';
+import LevelBadge from '@/components/atoms/level-badge';
 import KamasInput from '@/components/molecules/kamas-input';
 import PrioritySelect from '@/components/molecules/priority-select';
+import SlotItemSearch from '@/components/molecules/slot-item-search';
 import StatusSelect from '@/components/molecules/status-select';
 import { describeNetResale, describeTax } from '@/domain/ledger';
 import { Button } from '@/components/ui/button';
@@ -59,25 +61,41 @@ export default function SetItemRow({
                         </Link>
                     )}
                     <div className="min-w-0 flex-1">
-                        <Input
-                            key={item.name ?? ''}
-                            defaultValue={item.name ?? ''}
-                            maxLength={ITEM_NAME_MAX_LENGTH}
-                            placeholder="Emplacement libre"
-                            aria-label="Nom de l'équipement"
-                            className="h-8 min-w-44"
-                            onBlur={(event) => {
-                                const next = event.target.value.trim();
+                        {isEmptyLine(item) ? (
+                            <SlotItemSearch
+                                setId={setId}
+                                slotSlug={item.slot.slug}
+                                onFreeName={(name) => save('name', name)}
+                            />
+                        ) : (
+                            <div className="flex items-center gap-2">
+                                <Input
+                                    key={item.name ?? ''}
+                                    defaultValue={item.name ?? ''}
+                                    maxLength={ITEM_NAME_MAX_LENGTH}
+                                    placeholder="Emplacement libre"
+                                    aria-label="Nom de l'équipement"
+                                    className="h-8 min-w-44"
+                                    onBlur={(event) => {
+                                        const next = event.target.value.trim();
 
-                                if (next !== (item.name ?? '')) {
-                                    save('name', next === '' ? null : next);
-                                }
-                            }}
-                            onKeyDown={(event) =>
-                                event.key === 'Enter' &&
-                                event.currentTarget.blur()
-                            }
-                        />
+                                        if (next !== (item.name ?? '')) {
+                                            save(
+                                                'name',
+                                                next === '' ? null : next,
+                                            );
+                                        }
+                                    }}
+                                    onKeyDown={(event) =>
+                                        event.key === 'Enter' &&
+                                        event.currentTarget.blur()
+                                    }
+                                />
+                                {item.catalogLevel !== null && (
+                                    <LevelBadge level={item.catalogLevel} />
+                                )}
+                            </div>
+                        )}
 
                         {constraints.length > 0 && (
                             <div className="mt-1">

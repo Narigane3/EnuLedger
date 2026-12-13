@@ -8,6 +8,7 @@ use App\Models\Character;
 use App\Models\MarketOrder;
 use App\Models\PriceObservation;
 use App\Models\Server;
+use App\Models\Slot;
 use App\Models\StockLot;
 use App\Models\User;
 use Database\Seeders\ReferenceDataSeeder;
@@ -376,6 +377,20 @@ class TradingTest extends TestCase
 
         $this->actingAs($this->user)->getJson(route('trading.item-search', ['q' => 'feR a']))->assertJsonCount(1);
         $this->actingAs($this->user)->getJson(route('trading.item-search', ['q' => '']))->assertExactJson([]);
+    }
+
+    public function test_the_item_search_can_be_limited_to_an_equipment_slot(): void
+    {
+        $this->seed(ReferenceDataSeeder::class);
+        $hat = Slot::where('slug', 'hat')->firstOrFail();
+        $cloak = Slot::where('slug', 'cloak')->firstOrFail();
+        CatalogItem::factory()->create(['name' => 'Coiffe Test', 'search_name' => 'coiffe test', 'slot_id' => $hat->id]);
+        CatalogItem::factory()->create(['name' => 'Cape Test', 'search_name' => 'cape test', 'slot_id' => $cloak->id]);
+
+        $names = fn (array $query) => collect($this->actingAs($this->user)->getJson(route('trading.item-search', $query))->json())->pluck('name')->all();
+
+        $this->assertSame(['Coiffe Test'], $names(['q' => 'test', 'slot' => 'hat']));
+        $this->assertEqualsCanonicalizing(['Coiffe Test', 'Cape Test'], $names(['q' => 'test']));
     }
 
     public function test_the_item_search_is_limited_to_ten_results(): void
