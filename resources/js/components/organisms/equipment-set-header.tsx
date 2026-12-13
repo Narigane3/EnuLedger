@@ -15,7 +15,8 @@ import {
 import { Input } from '@/components/ui/input';
 import { SET_NAME_MAX_LENGTH } from '@/domain/sets';
 import type { EquipmentSet } from '@/domain/sets';
-import { destroy, duplicate, update } from '@/routes/sets';
+import ExportLink from '@/components/molecules/export-link';
+import { destroy, duplicate, exportMethod, update } from '@/routes/sets';
 
 export default function EquipmentSetHeader({ set }: { set: EquipmentSet }) {
     return (
@@ -52,7 +53,8 @@ export default function EquipmentSetHeader({ set }: { set: EquipmentSet }) {
                 )}
             </Form>
 
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2">
+                <ExportLink href={exportMethod.url(set.id)} />
                 <Form {...duplicate.form(set.id)}>
                     {({ processing }) => (
                         <Button
