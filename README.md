@@ -314,4 +314,4 @@ Ces points viennent d'hypothèses faites faute de pouvoir les confirmer avec le 
 
 ## Licence
 
-Projet basé sur le starter kit React de Laravel, sous licence [MIT](https://opensource.org/licenses/MIT).
+Projet sous licence MIT (voir [LICENSE](LICENSE)), basé sur le starter kit React de Laravel, lui aussi sous licence MIT.
