@@ -12,6 +12,10 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Import\CharacterExportController;
 use App\Http\Controllers\Import\SetExportController;
 use App\Http\Controllers\Import\StuffImportController;
+use App\Http\Controllers\Production\ProductionCompareController;
+use App\Http\Controllers\Production\ProductionController;
+use App\Http\Controllers\Production\ProductionPlanController;
+use App\Http\Controllers\Production\RecipeController;
 use App\Http\Controllers\Purchases\PurchasePlanController;
 use App\Http\Controllers\Sets\EquipmentSetController;
 use App\Http\Controllers\Sets\EquipmentSetDuplicateController;
@@ -46,6 +50,18 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('characters/{character}/import', [StuffImportController::class, 'store'])->name('characters.import.store');
     Route::get('characters/{character}/export', CharacterExportController::class)->name('characters.export');
     Route::get('sets/{equipmentSet}/export', SetExportController::class)->name('sets.export');
+
+    Route::prefix('production')->name('production.')->group(function () {
+        Route::get('/', [ProductionController::class, 'index'])->name('index');
+        Route::get('recipes', [RecipeController::class, 'index'])->name('recipes.index');
+        Route::get('compare/{catalogItem}', ProductionCompareController::class)->whereNumber('catalogItem')->name('compare');
+        Route::post('plans', [ProductionPlanController::class, 'store'])->name('plans.store');
+        Route::get('plans/{plan}', [ProductionPlanController::class, 'show'])->whereNumber('plan')->name('plans.show');
+        Route::patch('plans/{plan}', [ProductionPlanController::class, 'update'])->whereNumber('plan')->name('plans.update');
+        Route::patch('plans/{plan}/lines/{line}', [ProductionPlanController::class, 'updateLine'])->whereNumber(['plan', 'line'])->name('plans.lines.update');
+        Route::post('plans/{plan}/complete', [ProductionPlanController::class, 'complete'])->whereNumber('plan')->name('plans.complete');
+        Route::delete('plans/{plan}', [ProductionPlanController::class, 'destroy'])->whereNumber('plan')->name('plans.destroy');
+    });
 
     Route::prefix('trading')->name('trading.')->group(function () {
         Route::get('/', [TradingController::class, 'index'])->name('index');
