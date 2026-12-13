@@ -20,6 +20,9 @@ export type SetItem = {
     id: number;
     slot: Pick<SlotInfo, 'id' | 'name' | 'slug' | 'group'>;
     position: number;
+    catalogItemId: number | null;
+    catalogLevel: number | null;
+    imageUrl: string | null;
     name: string | null;
     status: ItemStatus;
     estimatedPrice: number | null;

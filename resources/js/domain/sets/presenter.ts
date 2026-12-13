@@ -82,3 +82,16 @@ export function formatDateTime(iso: string): string {
         timeStyle: 'short',
     });
 }
+
+/** A line the user has not filled yet (no name, nothing from the catalogue). */
+export function isEmptyLine(item: SetItem): boolean {
+    return item.name === null && item.catalogItemId === null;
+}
+
+/** Query of the catalogue pre-filtered on a line's slot, in "add to this set" mode. */
+export function catalogSearchQuery(
+    setId: number,
+    slotSlug: string,
+): { slot: string; for_set: number } {
+    return { slot: slotSlug, for_set: setId };
+}

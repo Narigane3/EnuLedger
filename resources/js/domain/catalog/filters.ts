@@ -16,6 +16,7 @@ export function stateFromFilters(filters: CatalogFilters): SearchState {
         set: filters.set,
         stats: filters.stats.map((s) => ({ stat: s.stat, min: String(s.min) })),
         sort: filters.sort,
+        forSet: filters.for_set,
     };
 }
 
@@ -89,6 +90,10 @@ export function stateToQuery(
         query.sort = state.sort;
     }
 
+    if (state.forSet !== null) {
+        query.for_set = state.forSet;
+    }
+
     if (page !== undefined && page > 1) {
         query.page = page;
     }
@@ -137,7 +142,7 @@ export function removeStatFilter(
     return { ...state, stats: state.stats.filter((_, i) => i !== index) };
 }
 
-/** Clears every filter but keeps the chosen sort. */
+/** Clears every filter but keeps the chosen sort and the "add to set" mode. */
 export function resetFilters(state: SearchState): SearchState {
     return {
         q: '',
@@ -148,5 +153,11 @@ export function resetFilters(state: SearchState): SearchState {
         set: null,
         stats: [],
         sort: state.sort,
+        forSet: state.forSet,
     };
+}
+
+/** Leaves the "add to set" mode but keeps every other filter. */
+export function leaveTargetSet(state: SearchState): SearchState {
+    return { ...state, forSet: null };
 }
