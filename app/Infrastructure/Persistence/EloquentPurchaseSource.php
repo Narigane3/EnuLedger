@@ -51,11 +51,12 @@ class EloquentPurchaseSource implements PurchaseSource
             ->orderBy('set_items.listed_at')
             ->get([
                 'set_items.id as item_id', 'set_items.name', 'set_items.sale_price', 'set_items.tax_paid', 'set_items.listed_at',
-                'equipment_sets.name as set_name', 'characters.name as character_name',
+                'equipment_sets.id as set_id', 'equipment_sets.name as set_name', 'characters.name as character_name',
             ])
             ->map(fn ($row) => new SaleWatch(
                 (int) $row->item_id,
                 (string) ($row->name ?? ''),
+                (int) $row->set_id,
                 (string) $row->set_name,
                 (string) $row->character_name,
                 (int) $row->sale_price,

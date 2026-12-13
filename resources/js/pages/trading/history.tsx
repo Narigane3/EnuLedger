@@ -5,11 +5,13 @@ import PeriodSelector from '@/components/molecules/period-selector';
 import ServerSwitcher from '@/components/molecules/server-switcher';
 import ObservationsTable from '@/components/organisms/observations-table';
 import OrdersTable from '@/components/organisms/orders-table';
+import TradeHistoryTable from '@/components/organisms/trade-history-table';
 import PriceChart from '@/components/organisms/price-chart';
 import PriceObservationDialog from '@/components/organisms/price-observation-dialog';
 import PriceStatsCards from '@/components/organisms/price-stats';
 import { Button } from '@/components/ui/button';
 import type {
+    ClosedOrder,
     ItemStock,
     MarketOrder,
     PriceObservation,
@@ -28,6 +30,7 @@ type Props = {
     observations: PriceObservation[];
     stats: PriceStats | null;
     orders: MarketOrder[];
+    closedOrders: ClosedOrder[];
     stock: ItemStock;
     taxRate?: number;
 };
@@ -40,6 +43,7 @@ export default function TradingHistory({
     observations,
     stats,
     orders,
+    closedOrders,
     stock,
     taxRate = 0,
 }: Props) {
@@ -125,6 +129,13 @@ export default function TradingHistory({
                         serverId={server?.id ?? null}
                         showActions={taxRate > 0}
                     />
+                </section>
+
+                <section className="space-y-3">
+                    <h2 className="text-base font-semibold">
+                        Ventes conclues et ordres retirés
+                    </h2>
+                    <TradeHistoryTable orders={closedOrders} />
                 </section>
             </div>
         </>

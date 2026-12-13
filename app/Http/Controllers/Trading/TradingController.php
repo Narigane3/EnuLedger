@@ -133,6 +133,9 @@ class TradingController extends Controller
         }
         $data['item']['imageUrl'] = $data['item']['catalogItemId'] ? route('catalog.image', $data['item']['catalogItemId'], false) : null;
 
+        $data['orders'] = $this->withImages($data['orders']);
+        $data['closedOrders'] = $this->withImages($data['closedOrders']);
+
         return Inertia::render('trading/history', [
             'server' => ['id' => $server->id, 'name' => $server->name],
             'servers' => Server::query()->orderBy('name')->get(['id', 'name'])->map(fn (Server $s) => ['id' => $s->id, 'name' => $s->name])->values()->all(),

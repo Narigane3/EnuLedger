@@ -146,6 +146,7 @@ class PurchasePlanPageTest extends TestCase
             ->assertInertia(fn (Assert $page) => $page
                 ->has('watchlist', 1)
                 ->where('watchlist.0.name', 'Cape en vente')
+                ->where('watchlist.0.setId', $set->id)
                 ->where('watchlist.0.salePrice', 120000)
                 ->where('watchlist.0.taxPaid', 2400)
                 ->where('watchlist.0.netResale', 117600)
