@@ -6,6 +6,7 @@ use App\Http\Controllers\Catalog\CatalogImageController;
 use App\Http\Controllers\Catalog\GameSetController;
 use App\Http\Controllers\Characters\CharacterController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\Purchases\PurchasePlanController;
 use App\Http\Controllers\Sets\EquipmentSetController;
 use App\Http\Controllers\Sets\EquipmentSetDuplicateController;
 use App\Http\Controllers\Sets\SetCatalogItemController;
@@ -21,6 +22,7 @@ Route::inertia('/', 'welcome')->name('home');
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('dashboard', DashboardController::class)->name('dashboard');
+    Route::get('purchases', PurchasePlanController::class)->name('purchases.index');
 
     Route::resource('characters', CharacterController::class);
 
