@@ -16,6 +16,7 @@ use Illuminate\Support\Carbon;
  * @property int $id
  * @property int $equipment_set_id
  * @property int $slot_id
+ * @property int|null $catalog_item_id
  * @property int $position
  * @property string|null $name
  * @property ItemStatus $status
@@ -31,9 +32,10 @@ use Illuminate\Support\Carbon;
  * @property string|null $notes
  * @property-read EquipmentSet $equipmentSet
  * @property-read Slot $slot
+ * @property-read CatalogItem|null $catalogItem
  */
 #[Fillable([
-    'equipment_set_id', 'slot_id', 'position', 'name', 'status', 'estimated_price', 'priority',
+    'equipment_set_id', 'slot_id', 'catalog_item_id', 'position', 'name', 'status', 'estimated_price', 'priority',
     'purchase_price', 'sale_price', 'tax_rate', 'tax_paid', 'purchased_at', 'listed_at', 'sold_at', 'notes',
 ])]
 class SetItem extends Model
@@ -64,6 +66,12 @@ class SetItem extends Model
     public function slot(): BelongsTo
     {
         return $this->belongsTo(Slot::class);
+    }
+
+    /** @return BelongsTo<CatalogItem, $this> */
+    public function catalogItem(): BelongsTo
+    {
+        return $this->belongsTo(CatalogItem::class);
     }
 
     /** @return HasMany<ItemEvent, $this> */

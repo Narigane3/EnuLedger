@@ -1,11 +1,15 @@
 <?php
 
+use App\Http\Controllers\Catalog\CatalogCompareController;
 use App\Http\Controllers\Catalog\CatalogController;
 use App\Http\Controllers\Catalog\CatalogImageController;
+use App\Http\Controllers\Catalog\GameSetController;
 use App\Http\Controllers\Characters\CharacterController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Sets\EquipmentSetController;
 use App\Http\Controllers\Sets\EquipmentSetDuplicateController;
+use App\Http\Controllers\Sets\SetCatalogItemController;
+use App\Http\Controllers\Sets\SetGameSetController;
 use App\Http\Controllers\Sets\SetItemController;
 use App\Http\Controllers\Sets\SetItemHistoryController;
 use App\Http\Controllers\Sets\SetItemTransferController;
@@ -20,6 +24,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::get('catalog', [CatalogController::class, 'index'])->name('catalog.index');
     Route::get('catalog/sets', [CatalogController::class, 'sets'])->name('catalog.sets');
+    Route::get('catalog/compare', CatalogCompareController::class)->name('catalog.compare');
+    Route::get('catalog/panoplies/{gameSet}', [GameSetController::class, 'show'])->whereNumber('gameSet')->name('catalog.game-sets.show');
     Route::get('catalog/{catalogItem}', [CatalogController::class, 'show'])->whereNumber('catalogItem')->name('catalog.show');
     Route::get('catalog/{catalogItem}/image', CatalogImageController::class)->whereNumber('catalogItem')->name('catalog.image');
 
@@ -30,6 +36,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('sets/{equipmentSet}/duplicate', EquipmentSetDuplicateController::class)->name('sets.duplicate');
 
     Route::post('sets/{equipmentSet}/items', [SetItemController::class, 'store'])->name('sets.items.store');
+    Route::post('sets/{equipmentSet}/catalog-items', [SetCatalogItemController::class, 'store'])->name('sets.catalog-items.store');
+    Route::post('sets/{equipmentSet}/game-sets', [SetGameSetController::class, 'store'])->name('sets.game-sets.store');
     Route::patch('items/{setItem}', [SetItemController::class, 'update'])->name('items.update');
     Route::delete('items/{setItem}', [SetItemController::class, 'destroy'])->name('items.destroy');
     Route::post('items/{setItem}/transfer', SetItemTransferController::class)->name('items.transfer');
