@@ -1,26 +1,47 @@
-import { Head } from '@inertiajs/react';
-import { PlaceholderPattern } from '@/components/ui/placeholder-pattern';
+import { Head, Link } from '@inertiajs/react';
+import Heading from '@/components/heading';
+import CharacterLedgerTable from '@/components/organisms/character-ledger-table';
+import LedgerSummary from '@/components/organisms/ledger-summary';
+import type { CharacterLedgerRow, Ledger } from '@/domain/ledger';
 import { dashboard } from '@/routes';
+import { index as purchasesIndex } from '@/routes/purchases';
 
-export default function Dashboard() {
+export default function Dashboard({
+    total,
+    characters,
+}: {
+    total: Ledger;
+    characters: CharacterLedgerRow[];
+}) {
     return (
         <>
-            <Head title="Dashboard" />
-            <div className="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4">
-                <div className="grid auto-rows-min gap-4 md:grid-cols-3">
-                    <div className="relative aspect-video overflow-hidden rounded-xl border border-sidebar-border/70 dark:border-sidebar-border">
-                        <PlaceholderPattern className="absolute inset-0 size-full stroke-neutral-900/20 dark:stroke-neutral-100/20" />
-                    </div>
-                    <div className="relative aspect-video overflow-hidden rounded-xl border border-sidebar-border/70 dark:border-sidebar-border">
-                        <PlaceholderPattern className="absolute inset-0 size-full stroke-neutral-900/20 dark:stroke-neutral-100/20" />
-                    </div>
-                    <div className="relative aspect-video overflow-hidden rounded-xl border border-sidebar-border/70 dark:border-sidebar-border">
-                        <PlaceholderPattern className="absolute inset-0 size-full stroke-neutral-900/20 dark:stroke-neutral-100/20" />
-                    </div>
-                </div>
-                <div className="relative min-h-[100vh] flex-1 overflow-hidden rounded-xl border border-sidebar-border/70 md:min-h-min dark:border-sidebar-border">
-                    <PlaceholderPattern className="absolute inset-0 size-full stroke-neutral-900/20 dark:stroke-neutral-100/20" />
-                </div>
+            <Head title="Tableau de bord" />
+
+            <div className="space-y-8 p-4">
+                <section className="space-y-4">
+                    <Heading
+                        title="Bilan du compte"
+                        description="Tous personnages confondus. Les montants « théoriques » ne sont pas encore réalisés."
+                    />
+                    <LedgerSummary ledger={total} />
+                    <Link
+                        href={purchasesIndex()}
+                        className="block rounded-xl border p-4 transition-colors hover:bg-accent/40"
+                    >
+                        <p className="font-medium">Prochains achats</p>
+                        <p className="text-sm text-muted-foreground">
+                            Budget, ordre d&apos;achat suggéré et ventes à
+                            surveiller
+                        </p>
+                    </Link>
+                </section>
+
+                <section className="space-y-4">
+                    <h2 className="text-sm font-medium text-muted-foreground">
+                        Par personnage
+                    </h2>
+                    <CharacterLedgerTable characters={characters} />
+                </section>
             </div>
         </>
     );
@@ -29,7 +50,7 @@ export default function Dashboard() {
 Dashboard.layout = {
     breadcrumbs: [
         {
-            title: 'Dashboard',
+            title: 'Tableau de bord',
             href: dashboard(),
         },
     ],

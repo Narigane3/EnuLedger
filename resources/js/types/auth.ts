@@ -5,6 +5,8 @@ export type User = {
     avatar?: string;
     email_verified_at: string | null;
     two_factor_enabled?: boolean;
+    /** True for users with the admin role (shared by the server). */
+    isAdmin?: boolean;
     created_at: string;
     updated_at: string;
     [key: string]: unknown;
