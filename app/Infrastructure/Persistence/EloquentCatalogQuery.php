@@ -104,7 +104,7 @@ class EloquentCatalogQuery implements CatalogQuery
 
     public function findSet(int $id): ?GameSet
     {
-        return GameSet::query()->find($id);
+        return GameSet::query()->with('bonuses')->find($id);
     }
 
     public function searchSets(string $query, int $limit = 10): array
@@ -136,6 +136,32 @@ class EloquentCatalogQuery implements CatalogQuery
             ->whereIn('ankama_id', $ankamaIds)
             ->get()
             ->keyBy('ankama_id');
+    }
+
+    public function findManyItems(array $ids): Collection
+    {
+        return CatalogItem::query()
+            ->whereIn('id', $ids)
+            ->where('is_active', true)
+            ->with(['type', 'slot', 'gameSet', 'effects'])
+            ->get()
+            ->keyBy('id');
+    }
+
+    public function setPiecesBySlot(GameSet $set): Collection
+    {
+        return CatalogItem::query()
+            ->leftJoin('slots', 'slots.id', '=', 'catalog_items.slot_id')
+            ->where('catalog_items.game_set_id', $set->id)
+            ->where('catalog_items.category', 'equipment')
+            ->where('catalog_items.is_active', true)
+            ->orderByRaw('slots.sort_order is null')
+            ->orderBy('slots.sort_order')
+            ->orderBy('catalog_items.level')
+            ->orderBy('catalog_items.name')
+            ->select('catalog_items.*')
+            ->with(['type', 'slot'])
+            ->get();
     }
 
     public function setPieces(GameSet $set): Collection
