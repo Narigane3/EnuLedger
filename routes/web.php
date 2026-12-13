@@ -6,6 +6,9 @@ use App\Http\Controllers\Catalog\CatalogImageController;
 use App\Http\Controllers\Catalog\GameSetController;
 use App\Http\Controllers\Characters\CharacterController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\Import\CharacterExportController;
+use App\Http\Controllers\Import\SetExportController;
+use App\Http\Controllers\Import\StuffImportController;
 use App\Http\Controllers\Sets\EquipmentSetController;
 use App\Http\Controllers\Sets\EquipmentSetDuplicateController;
 use App\Http\Controllers\Sets\SetCatalogItemController;
@@ -30,6 +33,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('catalog/panoplies/{gameSet}', [GameSetController::class, 'show'])->whereNumber('gameSet')->name('catalog.game-sets.show');
     Route::get('catalog/{catalogItem}', [CatalogController::class, 'show'])->whereNumber('catalogItem')->name('catalog.show');
     Route::get('catalog/{catalogItem}/image', CatalogImageController::class)->whereNumber('catalogItem')->name('catalog.image');
+
+    Route::get('characters/{character}/import', [StuffImportController::class, 'create'])->name('characters.import.create');
+    Route::post('characters/{character}/import/preview', [StuffImportController::class, 'preview'])->name('characters.import.preview');
+    Route::post('characters/{character}/import', [StuffImportController::class, 'store'])->name('characters.import.store');
+    Route::get('characters/{character}/export', CharacterExportController::class)->name('characters.export');
+    Route::get('sets/{equipmentSet}/export', SetExportController::class)->name('sets.export');
 
     Route::post('characters/{character}/sets', [EquipmentSetController::class, 'store'])->name('characters.sets.store');
     Route::get('sets/compare', SetCompareController::class)->name('sets.compare');
