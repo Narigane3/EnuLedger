@@ -9,6 +9,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Import\CharacterExportController;
 use App\Http\Controllers\Import\SetExportController;
 use App\Http\Controllers\Import\StuffImportController;
+use App\Http\Controllers\Purchases\PurchasePlanController;
 use App\Http\Controllers\Sets\EquipmentSetController;
 use App\Http\Controllers\Sets\EquipmentSetDuplicateController;
 use App\Http\Controllers\Sets\SetCatalogItemController;
@@ -24,6 +25,7 @@ Route::inertia('/', 'welcome')->name('home');
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('dashboard', DashboardController::class)->name('dashboard');
+    Route::get('purchases', PurchasePlanController::class)->name('purchases.index');
 
     Route::resource('characters', CharacterController::class);
 

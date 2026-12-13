@@ -1,9 +1,10 @@
-import { Head } from '@inertiajs/react';
+import { Head, Link } from '@inertiajs/react';
 import Heading from '@/components/heading';
 import CharacterLedgerTable from '@/components/organisms/character-ledger-table';
 import LedgerSummary from '@/components/organisms/ledger-summary';
 import type { CharacterLedgerRow, Ledger } from '@/domain/ledger';
 import { dashboard } from '@/routes';
+import { index as purchasesIndex } from '@/routes/purchases';
 
 export default function Dashboard({
     total,
@@ -23,6 +24,16 @@ export default function Dashboard({
                         description="Tous personnages confondus. Les montants « théoriques » ne sont pas encore réalisés."
                     />
                     <LedgerSummary ledger={total} />
+                    <Link
+                        href={purchasesIndex()}
+                        className="block rounded-xl border p-4 transition-colors hover:bg-accent/40"
+                    >
+                        <p className="font-medium">Prochains achats</p>
+                        <p className="text-sm text-muted-foreground">
+                            Budget, ordre d&apos;achat suggéré et ventes à
+                            surveiller
+                        </p>
+                    </Link>
                 </section>
 
                 <section className="space-y-4">
