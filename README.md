@@ -249,6 +249,7 @@ Les réglages par utilisateur (taxe HDV, seuils de rentabilité, ancienneté des
 | `composer dev` | Serveur, file d'attente, journaux et Vite. |
 | `php artisan schedule:work` | Tâches planifiées en local. |
 | `php artisan catalog:sync [--force]` | Copie ou met à jour le catalogue du jeu. |
+| `php artisan catalog:images [--category= --set= --min-level= --max-level= --limit=]` | Télécharge les images du catalogue en local (sinon elles arrivent à la demande via la file d'attente). Reprend où elle s'est arrêtée. |
 | `php artisan user:make-admin <email> [--revoke]` | Donne ou retire le rôle administrateur. |
 | `php artisan trash:purge` | Supprime définitivement ce qui est dans la corbeille depuis plus de 30 jours. |
 | `php artisan db:seed --class=ReferenceDataSeeder` | Recrée les classes, serveurs et emplacements manquants. |
