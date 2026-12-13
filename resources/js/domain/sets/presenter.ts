@@ -1,0 +1,66 @@
+import { formatKamas } from './kamas';
+import { STATUS_LABELS } from './status';
+import type { ItemEvent, SetItem, SlotGroup } from './types';
+
+/** Groups lines by slot, keeping the order received (sorted by slot then position). */
+export function groupBySlot(items: SetItem[]): SlotGroup[] {
+    const groups = new Map<number, SlotGroup>();
+
+    for (const item of items) {
+        const group = groups.get(item.slot.id) ?? {
+            slot: item.slot,
+            items: [],
+        };
+
+        group.items.push(item);
+        groups.set(item.slot.id, group);
+    }
+
+    return [...groups.values()];
+}
+
+const FIELD_LABELS: Record<string, string> = {
+    estimated_price: 'Prix estimé',
+    purchase_price: "Prix d'achat",
+    sale_price: 'Prix de vente',
+};
+
+function statusLabel(status: ItemEvent['from']): string {
+    return status ? STATUS_LABELS[status] : '—';
+}
+
+/** One-line French description of a history entry. */
+export function describeEvent(event: ItemEvent): string {
+    const amount = formatKamas(event.amount);
+
+    switch (event.type) {
+        case 'created':
+            return 'Ligne ajoutée';
+        case 'listed':
+            return `Mis en vente à ${amount}`;
+        case 'relisted': {
+            const from = formatKamas(event.meta?.from);
+
+            return `Remis en vente à ${amount}${from ? ` (avant : ${from})` : ''}`;
+        }
+        case 'sold':
+            return `Vendu ${amount}`;
+        case 'withdrawn':
+            return `Retiré de la vente (${statusLabel(event.to)})`;
+        case 'price_changed': {
+            const label = FIELD_LABELS[event.meta?.field ?? ''] ?? 'Prix';
+            const from = formatKamas(event.meta?.from);
+
+            return `${label} : ${from || '—'} → ${amount || '—'}`;
+        }
+        default:
+            return `${statusLabel(event.from)} → ${statusLabel(event.to)}`;
+    }
+}
+
+export function formatDateTime(iso: string): string {
+    return new Date(iso).toLocaleString('fr-FR', {
+        dateStyle: 'short',
+        timeStyle: 'short',
+    });
+}

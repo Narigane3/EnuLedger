@@ -1,16 +1,21 @@
 import { Head, Link } from '@inertiajs/react';
 import Tag from '@/components/atoms/tag';
 import Heading from '@/components/heading';
+import CreateSetForm from '@/components/organisms/create-set-form';
+import EquipmentSetList from '@/components/organisms/equipment-set-list';
 import DeleteCharacterDialog from '@/components/organisms/delete-character-dialog';
 import { Button } from '@/components/ui/button';
 import type { Character } from '@/domain/characters';
 import { describeCharacter } from '@/domain/characters';
+import type { EquipmentSet } from '@/domain/sets';
 import { edit, index, show } from '@/routes/characters';
 
 export default function CharactersShow({
     character,
+    sets,
 }: {
     character: Character;
+    sets: EquipmentSet[];
 }) {
     return (
         <>
@@ -41,10 +46,13 @@ export default function CharactersShow({
                     </p>
                 )}
 
-                <p className="text-sm text-muted-foreground">
-                    Les ensembles d&apos;équipement de ce personnage seront
-                    disponibles prochainement.
-                </p>
+                <section className="space-y-4">
+                    <h2 className="text-sm font-medium text-muted-foreground">
+                        Ensembles d&apos;équipement
+                    </h2>
+                    <EquipmentSetList sets={sets} />
+                    <CreateSetForm characterId={character.id} />
+                </section>
             </div>
         </>
     );
