@@ -5,7 +5,7 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le pr
 
 ## [Non publié]
 
-## [0.1.1] - 2026-12-14
+## [0.1.1] - 2026-12-13
 
 ### Ajouté
 - Commande `php artisan catalog:images` : téléchargement en masse des images du catalogue (filtres `--category`, `--set`, `--min-level`, `--max-level`, `--limit`), qui respecte le limiteur de débit et reprend là où elle s'est arrêtée.
@@ -15,7 +15,7 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le pr
 ### Corrigé
 - La synchronisation du catalogue échouait sur MySQL (`Data too long for column 'formatted'`) : les colonnes `formatted` des bonus de panoplie et des effets d'objets passent en `text`.
 
-## [0.1.0] - 2026-12-14
+## [0.1.0] - 2026-12-13
 
 Première version : l'ensemble du périmètre fonctionnel de la v1 du cahier des charges (lots L1 à L12).
 
