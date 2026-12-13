@@ -12,7 +12,8 @@ return [
         'language' => env('CATALOG_LANGUAGE', 'fr'),
         // Generic client name: no personal data is ever sent to the API.
         'user_agent' => env('CATALOG_USER_AGENT', 'catalog-sync/1.0'),
-        'timeout' => 60,
+        // Seconds. The equipment payload is ~8 MB and the public API is sometimes slow (a 60 s timeout was hit once).
+        'timeout' => (int) env('CATALOG_TIMEOUT', 180),
     ],
 
     // Shared by every process (web, queue, scheduler): a cache store that supports atomic increments.
