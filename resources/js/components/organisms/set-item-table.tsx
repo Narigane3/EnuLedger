@@ -1,11 +1,24 @@
 import { useState } from 'react';
 import AddLineButton from '@/components/molecules/add-line-button';
+import EmptyDofusMessage from '@/components/molecules/empty-dofus-message';
 import SetItemRow from '@/components/molecules/set-item-row';
 import ItemHistoryDialog from '@/components/organisms/item-history-dialog';
 import TransferItemDialog from '@/components/organisms/transfer-item-dialog';
 import { groupBySlot, isEmptyLine, isRemovable } from '@/domain/sets';
 import type { SetItem, SlotInfo, TransferTarget } from '@/domain/sets';
 import type { ConstraintResult } from '@/domain/stats';
+
+/** Slots whose lines are fixed: no "Ajouter" button. */
+const NO_ADD_SLUGS = [
+    'hat',
+    'cloak',
+    'amulet',
+    'ring',
+    'belt',
+    'boots',
+    'weapon',
+    'shield',
+];
 
 const HEADERS = [
     'Équipement',
@@ -36,9 +49,9 @@ export default function SetItemTable({
 
     return (
         <>
-            <div className="mb-24 overflow-x-auto rounded-xl border">
-                <table className="w-full text-sm">
-                    <thead className="bg-muted/50 text-left text-xs text-muted-foreground">
+            <div className="mb-24 rounded-xl border md:overflow-x-auto">
+                <table className="block w-full text-sm md:table">
+                    <thead className="hidden bg-muted/50 text-left text-xs text-muted-foreground md:table-header-group">
                         <tr>
                             {HEADERS.map((header, index) => (
                                 <th
@@ -55,30 +68,36 @@ export default function SetItemTable({
                             groupBySlot(items).find(
                                 (group) => group.slot.id === info.id,
                             )?.items ?? [];
-                        const canAdd = !isRemovable({ slot: info });
+                        const canAdd =
+                            !isRemovable({ slot: info }) &&
+                            !NO_ADD_SLUGS.includes(info.slug);
+                        const isDofus = info.slug === 'dofus';
                         const filled = lines.filter(
                             (line) => !isEmptyLine(line),
                         ).length;
 
-                        if (lines.length === 0 && !canAdd) {
+                        if (lines.length === 0 && !canAdd && !isDofus) {
                             return null;
                         }
 
                         return (
-                            <tbody key={info.id}>
-                                <tr className="border-t bg-muted/30">
+                            <tbody
+                                key={info.id}
+                                className="block md:table-row-group"
+                            >
+                                <tr className="flex items-center justify-between border-t bg-muted/30 md:table-row">
                                     <th
                                         colSpan={6}
-                                        className="px-2 py-1.5 text-left text-xs font-semibold"
+                                        className="flex-1 px-2 py-1.5 text-left text-xs font-semibold md:table-cell"
                                     >
                                         {info.name}
-                                        {info.max > 1 && (
+                                        {(info.max > 1 || isDofus) && (
                                             <span className="ml-2 font-normal text-muted-foreground">
                                                 {filled}/{info.max}
                                             </span>
                                         )}
                                     </th>
-                                    <td className="px-2 py-1 text-right">
+                                    <td className="px-2 py-1 text-right md:table-cell">
                                         {canAdd && (
                                             <AddLineButton
                                                 setId={setId}
@@ -89,14 +108,18 @@ export default function SetItemTable({
                                 </tr>
                                 {lines.length === 0 && (
                                     <tr
-                                        className="border-t"
+                                        className="block border-t md:table-row"
                                         data-test="empty-slot"
                                     >
                                         <td
                                             colSpan={7}
-                                            className="px-2 py-3 text-sm text-muted-foreground"
+                                            className="block px-2 py-3 text-sm text-muted-foreground md:table-cell"
                                         >
-                                            Pas de pièce d'équipement ici
+                                            {isDofus ? (
+                                                <EmptyDofusMessage message="Ce n'est pas l'item que vous recherchez" />
+                                            ) : (
+                                                "Pas de pièce d'équipement ici"
+                                            )}
                                         </td>
                                     </tr>
                                 )}
