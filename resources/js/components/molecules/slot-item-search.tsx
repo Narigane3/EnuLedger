@@ -23,10 +23,12 @@ import { ITEM_SEARCH_MIN_LENGTH, useItemSearch } from '@/domain/trading';
  */
 export default function SlotItemSearch({
     setId,
+    lineId,
     slotSlug,
     onFreeName,
 }: {
     setId: number;
+    lineId: number;
     slotSlug: string;
     onFreeName: (name: string | null) => void;
 }) {
@@ -120,6 +122,7 @@ export default function SlotItemSearch({
                                         addCatalogItemToSet(
                                             setId,
                                             result.catalogItemId,
+                                            lineId,
                                         );
                                     }
 

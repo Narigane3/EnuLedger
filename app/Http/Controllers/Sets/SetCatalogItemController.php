@@ -21,7 +21,7 @@ class SetCatalogItemController extends Controller
         Gate::authorize('update', $equipmentSet);
 
         $catalogItem = CatalogItem::query()->findOrFail($request->catalogItemId());
-        $addItem->handle($equipmentSet, $catalogItem, $request->user());
+        $addItem->handle($equipmentSet, $catalogItem, $request->user(), lineId: $request->setItemId());
 
         Inertia::flash('toast', [
             'type' => 'success',

@@ -111,6 +111,23 @@ class CatalogToSetTest extends TestCase
         $this->assertTrue($this->set->items()->where('catalog_item_id', $ring->id)->exists());
     }
 
+    public function test_the_searched_line_is_filled_even_when_it_is_not_fully_empty(): void
+    {
+        $line = $this->set->items()->where('slot_id', Slot::where('slug', 'cloak')->value('id'))->firstOrFail();
+        $line->update(['estimated_price' => 5000]);
+        $cloak = $this->catalogItem('cloak', ['name' => 'Cape Bouftou']);
+
+        $this->actingAs($this->user)
+            ->post(route('sets.catalog-items.store', $this->set), ['catalog_item_id' => $cloak->id, 'set_item_id' => $line->id])
+            ->assertSessionHasNoErrors();
+
+        $line->refresh();
+        $this->assertSame($cloak->id, $line->catalog_item_id);
+        $this->assertSame('Cape Bouftou', $line->name);
+        $this->assertSame(5000, $line->estimated_price);
+        $this->assertSame(16, $this->set->items()->count());
+    }
+
     public function test_the_same_catalogue_item_cannot_be_added_twice(): void
     {
         $ring = $this->catalogItem('ring');

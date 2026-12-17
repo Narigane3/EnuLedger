@@ -31,14 +31,17 @@ function firstError(errors: Record<string, string>): string {
     return Object.values(errors)[0] ?? 'Ajout impossible.';
 }
 
-/** Adds one catalogue item to a set (the server fills an empty line of its slot). */
+/** Adds one catalogue item to a set (the server fills the given line, else an empty line of its slot). */
 export function addCatalogItemToSet(
     setId: number,
     catalogItemId: number,
+    lineId?: number,
 ): void {
     router.post(
         storeCatalogItem.url(setId),
-        { catalog_item_id: catalogItemId },
+        lineId === undefined
+            ? { catalog_item_id: catalogItemId }
+            : { catalog_item_id: catalogItemId, set_item_id: lineId },
         {
             preserveScroll: true,
             preserveState: true,

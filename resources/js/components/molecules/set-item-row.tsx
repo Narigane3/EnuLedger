@@ -1,5 +1,5 @@
 import { Link } from '@inertiajs/react';
-import { ArrowRightLeft, Hammer, History, Search, Trash2 } from 'lucide-react';
+import { ArrowRightLeft, Hammer, History, Trash2 } from 'lucide-react';
 import ConstraintBadge from '@/components/atoms/constraint-badge';
 import ItemImage from '@/components/atoms/item-image';
 import LevelBadge from '@/components/atoms/level-badge';
@@ -11,9 +11,8 @@ import { describeNetResale, describeTax } from '@/domain/ledger';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { compare as productionCompare } from '@/routes/production';
-import { index as catalogIndex, show as catalogShow } from '@/routes/catalog';
+import { show as catalogShow } from '@/routes/catalog';
 import {
-    catalogSearchQuery,
     isEmptyLine,
     isTransferable,
     ITEM_NAME_MAX_LENGTH,
@@ -64,6 +63,7 @@ export default function SetItemRow({
                         {isEmptyLine(item) ? (
                             <SlotItemSearch
                                 setId={setId}
+                                lineId={item.id}
                                 slotSlug={item.slot.slug}
                                 onFreeName={(name) => save('name', name)}
                             />
@@ -101,27 +101,6 @@ export default function SetItemRow({
                             <div className="mt-1">
                                 <ConstraintBadge results={constraints} />
                             </div>
-                        )}
-
-                        {isEmptyLine(item) && (
-                            <Button
-                                variant="link"
-                                size="sm"
-                                className="h-auto p-0 text-xs"
-                                asChild
-                            >
-                                <Link
-                                    href={catalogIndex({
-                                        query: catalogSearchQuery(
-                                            setId,
-                                            item.slot.slug,
-                                        ),
-                                    })}
-                                    data-test="search-catalog"
-                                >
-                                    <Search /> Chercher dans le catalogue
-                                </Link>
-                            </Button>
                         )}
                     </div>
                 </div>
