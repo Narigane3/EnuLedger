@@ -1,5 +1,6 @@
 import { describeTax } from '@/domain/ledger/presenter';
 import { formatKamas } from './kamas';
+import { FIXED_SLOT_SLUGS } from './rules';
 import { STATUS_LABELS } from './status';
 import type { ItemEvent, SetItem, SlotGroup } from './types';
 
@@ -84,6 +85,11 @@ export function formatDateTime(iso: string): string {
 }
 
 /** A line the user has not filled yet (no name, nothing from the catalogue). */
+/** Equipment lines (hat, cloak, rings...) stay in the set: only the other lines can be removed. */
+export function isRemovable(item: SetItem): boolean {
+    return !(FIXED_SLOT_SLUGS as readonly string[]).includes(item.slot.slug);
+}
+
 export function isEmptyLine(item: SetItem): boolean {
     return item.name === null && item.catalogItemId === null;
 }
