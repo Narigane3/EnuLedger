@@ -116,7 +116,7 @@ class SetSnapshotsTest extends StatsTestCase
         $source = $this->makeSet($user, $character, 'Source');
         $target = $this->makeSet($user, $character, 'Cible');
 
-        $item = CatalogItem::factory()->create(['slot_id' => Slot::where('slug', 'hat')->value('id'), 'level' => 30]);
+        $item = CatalogItem::factory()->create(['slot_id' => Slot::where('slug', 'weapon')->value('id'), 'level' => 30]);
         CatalogItemEffect::create([
             'catalog_item_id' => $item->id, 'position' => 0, 'stat_ankama_id' => 1, 'stat_name' => 'Force',
             'int_minimum' => 20, 'int_maximum' => 0, 'value' => 20, 'formatted' => '20 Force',

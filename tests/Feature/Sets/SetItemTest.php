@@ -65,12 +65,12 @@ class SetItemTest extends TestCase
 
     public function test_a_freed_place_can_be_filled_again(): void
     {
-        $this->actingAs($this->user)->delete(route('items.destroy', $this->item('ring')));
+        $this->actingAs($this->user)->delete(route('items.destroy', $this->item('pet-mount')));
 
-        $this->actingAs($this->user)->post(route('sets.items.store', $this->set), ['slot_id' => $this->slotId('ring')])
+        $this->actingAs($this->user)->post(route('sets.items.store', $this->set), ['slot_id' => $this->slotId('pet-mount')])
             ->assertSessionHasNoErrors();
 
-        $this->assertSame(2, $this->set->items()->where('slot_id', $this->slotId('ring'))->count());
+        $this->assertSame(1, $this->set->items()->where('slot_id', $this->slotId('pet-mount'))->count());
     }
 
     public function test_adding_a_line_validates_the_slot(): void
@@ -241,9 +241,22 @@ class SetItemTest extends TestCase
         $this->assertNotSoftDeleted($item);
     }
 
+    public function test_the_lines_of_the_equipment_slots_cannot_be_removed(): void
+    {
+        foreach (['hat', 'cloak', 'amulet', 'ring', 'belt', 'boots', 'shield'] as $slug) {
+            $item = $this->item($slug);
+
+            $this->actingAs($this->user)->delete(route('items.destroy', $item))->assertSessionHasErrors('slot_id');
+
+            $this->assertNotSoftDeleted($item);
+        }
+
+        $this->assertSame(16, $this->set->items()->count());
+    }
+
     public function test_removing_a_line_soft_deletes_it_and_keeps_its_history(): void
     {
-        $item = $this->item();
+        $item = $this->item('weapon');
         $this->edit($item, ['status' => 'bought', 'purchase_price' => 90000]);
         $events = ItemEvent::where('set_item_id', $item->id)->count();
         $this->assertGreaterThan(0, $events);

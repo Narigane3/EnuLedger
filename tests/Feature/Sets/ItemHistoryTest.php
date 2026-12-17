@@ -34,7 +34,7 @@ class ItemHistoryTest extends TestCase
             Character::factory()->for($this->user)->create(),
             new EquipmentSetData('Stuff 80'),
         );
-        $this->item = $this->set->items()->firstOrFail();
+        $this->item = $this->set->items()->whereHas('slot', fn ($q) => $q->where('slug', 'weapon'))->firstOrFail();
     }
 
     /** @param array<string, mixed> $data */

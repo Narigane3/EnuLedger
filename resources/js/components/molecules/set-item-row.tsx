@@ -14,6 +14,7 @@ import { compare as productionCompare } from '@/routes/production';
 import { show as catalogShow } from '@/routes/catalog';
 import {
     isEmptyLine,
+    isRemovable,
     isTransferable,
     ITEM_NAME_MAX_LENGTH,
     useSetItemActions,
@@ -183,14 +184,16 @@ export default function SetItemRow({
                         <ArrowRightLeft />
                     </Button>
                 )}
-                <Button
-                    variant="ghost"
-                    size="icon"
-                    aria-label="Retirer la ligne"
-                    onClick={remove}
-                >
-                    <Trash2 />
-                </Button>
+                {isRemovable(item) && (
+                    <Button
+                        variant="ghost"
+                        size="icon"
+                        aria-label="Retirer la ligne"
+                        onClick={remove}
+                    >
+                        <Trash2 />
+                    </Button>
+                )}
             </td>
         </tr>
     );
