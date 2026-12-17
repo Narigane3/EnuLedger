@@ -41,10 +41,10 @@ export default function SetItemRow({
     return (
         <tr
             id={`item-${item.id}`}
-            className="scroll-mt-20 border-t"
+            className="block scroll-mt-20 border-t md:table-row"
             data-test="set-item-row"
         >
-            <td className="px-2 py-1.5">
+            <td className="block px-2 py-1.5 before:mb-1 before:block before:text-xs before:text-muted-foreground before:content-['Équipement'] md:table-cell md:before:hidden">
                 <div className="flex items-center gap-2">
                     {item.catalogItemId !== null && item.imageUrl && (
                         <Link
@@ -106,27 +106,27 @@ export default function SetItemRow({
                     </div>
                 </div>
             </td>
-            <td className="px-2 py-1.5">
+            <td className="block px-2 py-1.5 before:mb-1 before:block before:text-xs before:text-muted-foreground before:content-['Statut'] md:table-cell md:before:hidden">
                 <StatusSelect
                     value={item.status}
                     onChange={(status) => save('status', status)}
                 />
             </td>
-            <td className="px-2 py-1.5">
+            <td className="block px-2 py-1.5 before:mb-1 before:block before:text-xs before:text-muted-foreground before:content-['Prix_estimé'] md:table-cell md:before:hidden">
                 <KamasInput
                     label="Prix estimé"
                     value={item.estimatedPrice}
                     onCommit={(value) => save('estimated_price', value)}
                 />
             </td>
-            <td className="px-2 py-1.5">
+            <td className="block px-2 py-1.5 before:mb-1 before:block before:text-xs before:text-muted-foreground before:content-['Prix_d’achat'] md:table-cell md:before:hidden">
                 <KamasInput
                     label="Prix d'achat"
                     value={item.purchasePrice}
                     onCommit={(value) => save('purchase_price', value)}
                 />
             </td>
-            <td className="px-2 py-1.5">
+            <td className="block px-2 py-1.5 before:mb-1 before:block before:text-xs before:text-muted-foreground before:content-['Prix_de_vente'] md:table-cell md:before:hidden">
                 <KamasInput
                     label="Prix de vente"
                     value={item.salePrice}
@@ -144,13 +144,13 @@ export default function SetItemRow({
                         </p>
                     )}
             </td>
-            <td className="px-2 py-1.5">
+            <td className="block px-2 py-1.5 before:mb-1 before:block before:text-xs before:text-muted-foreground before:content-['Priorité'] md:table-cell md:before:hidden">
                 <PrioritySelect
                     value={item.priority}
                     onChange={(priority) => save('priority', priority)}
                 />
             </td>
-            <td className="px-2 py-1.5 text-right whitespace-nowrap">
+            <td className="block px-2 py-1.5 text-right md:table-cell md:whitespace-nowrap">
                 <Button
                     variant="ghost"
                     size="icon"

@@ -41,7 +41,7 @@ export default function SetsShow({
         <>
             <Head title={`${set.name} · ${character.name}`} />
 
-            <div className="space-y-6 p-4">
+            <div className="space-y-6 p-4 pb-16">
                 <EquipmentSetHeader set={set} />
                 <div className="flex flex-wrap items-end justify-between gap-3">
                     <SetTabs setId={set.id} active="equipment" />
