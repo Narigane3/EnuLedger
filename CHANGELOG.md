@@ -10,6 +10,8 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le pr
 
 ### Modifié
 
+- Panneau équipement : le lien « Chercher dans le catalogue » est supprimé ; choisir un objet depuis une ligne la remplit directement (plus de faux message « emplacement plein » quand la ligne avait déjà un prix).
+- Panneau équipement : le champ nom d'un emplacement libre ouvre une fenêtre de recherche avec propositions dynamiques (le texte saisi peut rester un nom libre).
 - PHP 8.5 requis (`composer.json`, CI, image Sail).
 
 ### Corrigé

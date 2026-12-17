@@ -32,12 +32,15 @@ class AddCatalogItemToSet
      * never alter an existing line (CDC F8.9).
      *
      * @param  bool  $notify  false when the caller dispatches EquipmentSetChanged itself (bulk additions)
+     * @param  int|null  $lineId  the line the user searched from: when it is a line of the same slot with no
+     *                            catalogue item, it is filled in place (keeping its status and prices) instead of
+     *                            looking for a fully empty line, which would wrongly report a full slot
      *
      * @throws CatalogItemNotEquippable
      * @throws ItemAlreadyInSet
      * @throws SlotCapacityExceeded
      */
-    public function handle(EquipmentSet $set, CatalogItem $catalogItem, ?User $actor = null, bool $notify = true): SetItem
+    public function handle(EquipmentSet $set, CatalogItem $catalogItem, ?User $actor = null, bool $notify = true, ?int $lineId = null): SetItem
     {
         $slot = $catalogItem->is_active && $catalogItem->slot_id !== null
             ? $this->slots->find($catalogItem->slot_id)
@@ -51,16 +54,26 @@ class AddCatalogItemToSet
             throw ItemAlreadyInSet::forItem($catalogItem->name);
         }
 
-        $line = DB::transaction(function () use ($set, $catalogItem, $slot, $actor) {
+        $line = DB::transaction(function () use ($set, $catalogItem, $slot, $actor, $lineId) {
             $attributes = [
                 'catalog_item_id' => $catalogItem->id,
                 'name' => $catalogItem->name,
                 'status' => ItemStatus::ToBuy,
             ];
 
-            $emptyLine = $this->items->findEmptyLine($set, $slot->id);
+            $target = $lineId === null ? null : $set->items()
+                ->whereKey($lineId)
+                ->where('slot_id', $slot->id)
+                ->whereNull('catalog_item_id')
+                ->first();
+            $emptyLine = $target ?? $this->items->findEmptyLine($set, $slot->id);
 
-            if ($emptyLine !== null) {
+            if ($target !== null) {
+                $line = $this->items->update($target, [
+                    'catalog_item_id' => $catalogItem->id,
+                    'name' => $catalogItem->name,
+                ]);
+            } elseif ($emptyLine !== null) {
                 $line = $this->items->update($emptyLine, $attributes);
             } else {
                 $used = $this->items->countInSlot($set, $slot->id);
