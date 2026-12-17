@@ -7,6 +7,7 @@ use App\Domain\Catalog\Exceptions\CatalogRateLimited;
 use App\Domain\Catalog\Exceptions\CatalogSourceUnavailable;
 use App\Models\CatalogItem;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class DownloadCatalogImage
 {
@@ -36,7 +37,9 @@ class DownloadCatalogImage
         $bytes = $this->source->image($item->image_url);
 
         $extension = pathinfo((string) parse_url($item->image_url, PHP_URL_PATH), PATHINFO_EXTENSION) ?: 'png';
-        $path = trim((string) config('catalog.images.directory'), '/')."/{$item->category}-{$item->ankama_id}.$extension";
+        $directory = trim((string) config('catalog.images.directory'), '/');
+        $typeSlug = Str::slug((string) $item->type?->name) ?: 'other';
+        $path = "$directory/{$item->category}/$typeSlug/{$item->category}-{$item->ankama_id}.$extension";
 
         $disk->put($path, $bytes);
         $item->update(['image_path' => $path]);
