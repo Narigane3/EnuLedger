@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Sets;
 
 use App\Actions\Sets\AddSetItem;
+use App\Actions\Sets\ClearSetItem;
 use App\Actions\Sets\RemoveSetItem;
 use App\Actions\Sets\UpdateSetItem;
 use App\Http\Controllers\Controller;
@@ -29,6 +30,15 @@ class SetItemController extends Controller
         Gate::authorize('update', $setItem);
 
         $updateItem->handle($setItem, $request->toChanges(), $request->user());
+
+        return back();
+    }
+
+    public function clear(SetItem $setItem, ClearSetItem $clearItem): RedirectResponse
+    {
+        Gate::authorize('update', $setItem);
+
+        $clearItem->handle($setItem, request()->user());
 
         return back();
     }

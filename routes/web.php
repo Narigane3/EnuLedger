@@ -112,6 +112,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('sets/{equipmentSet}/catalog-items', [SetCatalogItemController::class, 'store'])->name('sets.catalog-items.store');
     Route::post('sets/{equipmentSet}/game-sets', [SetGameSetController::class, 'store'])->name('sets.game-sets.store');
     Route::patch('items/{setItem}', [SetItemController::class, 'update'])->name('items.update');
+    Route::post('items/{setItem}/clear', [SetItemController::class, 'clear'])->name('items.clear');
     Route::delete('items/{setItem}', [SetItemController::class, 'destroy'])->name('items.destroy');
     Route::post('items/{setItem}/transfer', SetItemTransferController::class)->name('items.transfer');
     Route::get('items/{setItem}/history', SetItemHistoryController::class)->name('items.history');

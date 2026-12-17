@@ -1,5 +1,5 @@
 import { Link } from '@inertiajs/react';
-import { ArrowRightLeft, Hammer, History, Trash2 } from 'lucide-react';
+import { ArrowRightLeft, Eraser, Hammer, History, Trash2 } from 'lucide-react';
 import ConstraintBadge from '@/components/atoms/constraint-badge';
 import ItemImage from '@/components/atoms/item-image';
 import LevelBadge from '@/components/atoms/level-badge';
@@ -36,7 +36,7 @@ export default function SetItemRow({
     /** Conditions of this line that are not satisfied or could not be evaluated. */
     constraints?: ConstraintResult[];
 }) {
-    const { save, remove } = useSetItemActions(item.id);
+    const { save, remove, clear } = useSetItemActions(item.id);
 
     return (
         <tr
@@ -182,6 +182,18 @@ export default function SetItemRow({
                         onClick={() => onTransfer(item)}
                     >
                         <ArrowRightLeft />
+                    </Button>
+                )}
+                {!isEmptyLine(item) && (
+                    <Button
+                        variant="ghost"
+                        size="icon"
+                        aria-label="Retirer l'équipement"
+                        title="Retirer l'équipement de la ligne"
+                        data-test="clear-item"
+                        onClick={clear}
+                    >
+                        <Eraser />
                     </Button>
                 )}
                 {isRemovable(item) && (

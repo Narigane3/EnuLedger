@@ -1,6 +1,6 @@
 import { router } from '@inertiajs/react';
 import { toast } from 'sonner';
-import { destroy, transfer, update } from '@/routes/items';
+import { clear, destroy, transfer, update } from '@/routes/items';
 import { store } from '@/routes/sets/items';
 import type { SetItemField } from './types';
 
@@ -21,6 +21,9 @@ export function useSetItemActions(itemId: number) {
                     onError: (errors) => toast.error(firstError(errors)),
                 },
             );
+        },
+        clear: () => {
+            router.post(clear.url(itemId), {}, { preserveScroll: true });
         },
         remove: () => {
             router.delete(destroy.url(itemId), { preserveScroll: true });

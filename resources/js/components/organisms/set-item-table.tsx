@@ -3,7 +3,7 @@ import AddLineButton from '@/components/molecules/add-line-button';
 import SetItemRow from '@/components/molecules/set-item-row';
 import ItemHistoryDialog from '@/components/organisms/item-history-dialog';
 import TransferItemDialog from '@/components/organisms/transfer-item-dialog';
-import { groupBySlot } from '@/domain/sets';
+import { groupBySlot, isEmptyLine, isRemovable } from '@/domain/sets';
 import type { SetItem, SlotInfo, TransferTarget } from '@/domain/sets';
 import type { ConstraintResult } from '@/domain/stats';
 
@@ -33,11 +33,10 @@ export default function SetItemTable({
 }) {
     const [historyItem, setHistoryItem] = useState<SetItem | null>(null);
     const [transferItem, setTransferItem] = useState<SetItem | null>(null);
-    const slotById = new Map(slots.map((slot) => [slot.id, slot]));
 
     return (
         <>
-            <div className="overflow-x-auto rounded-xl border">
+            <div className="mb-24 overflow-x-auto rounded-xl border">
                 <table className="w-full text-sm">
                     <thead className="bg-muted/50 text-left text-xs text-muted-foreground">
                         <tr>
@@ -51,20 +50,36 @@ export default function SetItemTable({
                             ))}
                         </tr>
                     </thead>
-                    {groupBySlot(items).map(({ slot, items: lines }) => {
-                        const info = slotById.get(slot.id);
+                    {slots.map((info) => {
+                        const lines =
+                            groupBySlot(items).find(
+                                (group) => group.slot.id === info.id,
+                            )?.items ?? [];
+                        const canAdd = !isRemovable({ slot: info });
+                        const filled = lines.filter(
+                            (line) => !isEmptyLine(line),
+                        ).length;
+
+                        if (lines.length === 0 && !canAdd) {
+                            return null;
+                        }
 
                         return (
-                            <tbody key={slot.id}>
+                            <tbody key={info.id}>
                                 <tr className="border-t bg-muted/30">
                                     <th
                                         colSpan={6}
                                         className="px-2 py-1.5 text-left text-xs font-semibold"
                                     >
-                                        {slot.name}
+                                        {info.name}
+                                        {info.max > 1 && (
+                                            <span className="ml-2 font-normal text-muted-foreground">
+                                                {filled}/{info.max}
+                                            </span>
+                                        )}
                                     </th>
                                     <td className="px-2 py-1 text-right">
-                                        {info && (
+                                        {canAdd && (
                                             <AddLineButton
                                                 setId={setId}
                                                 slot={info}
@@ -72,6 +87,19 @@ export default function SetItemTable({
                                         )}
                                     </td>
                                 </tr>
+                                {lines.length === 0 && (
+                                    <tr
+                                        className="border-t"
+                                        data-test="empty-slot"
+                                    >
+                                        <td
+                                            colSpan={7}
+                                            className="px-2 py-3 text-sm text-muted-foreground"
+                                        >
+                                            Pas de pièce d'équipement ici
+                                        </td>
+                                    </tr>
+                                )}
                                 {lines.map((item) => (
                                     <SetItemRow
                                         key={item.id}

@@ -50,6 +50,8 @@ export function describeEvent(event: ItemEvent): string {
     switch (event.type) {
         case 'created':
             return 'Ligne ajoutée';
+        case 'cleared':
+            return `Équipement retiré${event.meta?.name ? ` (${event.meta.name})` : ''}`;
         case 'listed':
             return `Mis en vente à ${amount}${taxSuffix(event)}`;
         case 'relisted': {
@@ -86,7 +88,7 @@ export function formatDateTime(iso: string): string {
 
 /** A line the user has not filled yet (no name, nothing from the catalogue). */
 /** Equipment lines (hat, cloak, rings...) stay in the set: only the other lines can be removed. */
-export function isRemovable(item: SetItem): boolean {
+export function isRemovable(item: { slot: { slug: string } }): boolean {
     return !(FIXED_SLOT_SLUGS as readonly string[]).includes(item.slot.slug);
 }
 
