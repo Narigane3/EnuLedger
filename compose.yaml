@@ -29,7 +29,8 @@ services:
     queue:
         image: 'sail-8.6/app'
         # Same image as laravel.test (built there); `docker compose build` first on a fresh checkout.
-        command: ['php', '/var/www/html/artisan', 'queue:work', '--tries=3', '--sleep=3', '--max-time=3600']
+        # Horizon supervises the queue workers (dashboard at /horizon, admins only); restart it after a deploy with `horizon:terminate`.
+        command: ['php', '/var/www/html/artisan', 'horizon']
         restart: unless-stopped
         extra_hosts:
             - 'host.docker.internal:host-gateway'
