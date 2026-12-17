@@ -46,6 +46,25 @@ services:
             - laravel.test
             - mysql
             - redis
+    scheduler:
+        image: 'sail-8.6/app'
+        # Same image as laravel.test (built there); runs the Laravel scheduler (catalog sync, image backfill, trash purge).
+        command: ['php', '/var/www/html/artisan', 'schedule:work']
+        restart: unless-stopped
+        extra_hosts:
+            - 'host.docker.internal:host-gateway'
+        environment:
+            # The Sail entrypoint switches to this uid (gosu); it fails when it is empty.
+            WWWUSER: '${WWWUSER:-1000}'
+            LARAVEL_SAIL: 1
+        volumes:
+            - '.:/var/www/html'
+        networks:
+            - sail
+        depends_on:
+            - laravel.test
+            - mysql
+            - redis
     mysql:
         image: 'mysql:8.4'
         ports:

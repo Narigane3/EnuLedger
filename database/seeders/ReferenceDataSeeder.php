@@ -39,7 +39,7 @@ class ReferenceDataSeeder extends Seeder
         ['name' => 'Arme', 'slug' => 'weapon', 'group' => 'equipment', 'max' => 1],
         ['name' => 'Bouclier', 'slug' => 'shield', 'group' => 'equipment', 'max' => 1],
         ['name' => 'Familier / Monture', 'slug' => 'pet-mount', 'group' => 'companion', 'max' => 1],
-        ['name' => 'Dofus', 'slug' => 'dofus', 'group' => 'dofus', 'max' => 6],
+        ['name' => 'Dofus & Trophées', 'slug' => 'dofus', 'group' => 'dofus', 'max' => 6],
     ];
 
     public function run(): void

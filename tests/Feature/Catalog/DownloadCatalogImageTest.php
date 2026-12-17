@@ -46,9 +46,9 @@ class DownloadCatalogImageTest extends TestCase
         $action = app(DownloadCatalogImageAction::class);
 
         $this->assertTrue($action->handle($item));
-        $this->assertSame('catalog/images/equipment-44.png', $item->fresh()->image_path);
-        Storage::disk('local')->assertExists('catalog/images/equipment-44.png');
-        $this->assertSame('PNG-BYTES', Storage::disk('local')->get('catalog/images/equipment-44.png'));
+        $this->assertSame('catalog/images/equipment/other/equipment-44.png', $item->fresh()->image_path);
+        Storage::disk('local')->assertExists('catalog/images/equipment/other/equipment-44.png');
+        $this->assertSame('PNG-BYTES', Storage::disk('local')->get('catalog/images/equipment/other/equipment-44.png'));
 
         $this->assertTrue($action->handle($item->fresh()));
         Http::assertSentCount(1);
@@ -61,18 +61,18 @@ class DownloadCatalogImageTest extends TestCase
 
         app(DownloadCatalogImageAction::class)->handle($item);
 
-        $this->assertSame('catalog/images/resource-44.webp', $item->fresh()->image_path);
+        $this->assertSame('catalog/images/resource/other/resource-44.webp', $item->fresh()->image_path);
     }
 
     public function test_it_downloads_again_when_the_stored_file_has_disappeared(): void
     {
         Http::fake([self::URL => Http::response('PNG-BYTES')]);
-        $item = $this->item(['image_path' => 'catalog/images/equipment-44.png']);
+        $item = $this->item(['image_path' => 'catalog/images/equipment/other/equipment-44.png']);
 
         app(DownloadCatalogImageAction::class)->handle($item);
 
         Http::assertSentCount(1);
-        Storage::disk('local')->assertExists('catalog/images/equipment-44.png');
+        Storage::disk('local')->assertExists('catalog/images/equipment/other/equipment-44.png');
     }
 
     public function test_an_item_without_image_url_returns_false_and_sends_nothing(): void

@@ -47,9 +47,11 @@ export type ItemEventType =
     | 'relisted'
     | 'sold'
     | 'withdrawn'
-    | 'transferred';
+    | 'transferred'
+    | 'cleared';
 
 export type ItemEventMeta = {
+    name?: string;
     field?: string;
     from?: number | null;
     to?: number | null;
