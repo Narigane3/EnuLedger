@@ -10,6 +10,7 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le pr
 
 ### Modifié
 
+- Panneau équipement : le champ nom d'un emplacement libre ouvre une fenêtre de recherche avec propositions dynamiques (le texte saisi peut rester un nom libre).
 - PHP 8.5 requis (`composer.json`, CI, image Sail).
 
 ### Corrigé
